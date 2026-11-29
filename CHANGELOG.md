@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.57.2 – 29.11.2026
+- 📸 «Als Story teilen» jetzt auch direkt auf der Favoriten-Karte am Party-Tag und am Tag davor (vorher nur im Countdown, der am Party-Tag verschwindet)
+
 ## v1.57.1 – 29.11.2026
 - Fix: Favorit am selben Tag zeigte «MORGEN!» statt «HEUTE!» (Countdown zählt jetzt Kalendertage)
 - Fix: Wetterwort in der Favoriten-Karte (z. B. «Leichter Schnee») wurde auf Englisch nicht übersetzt

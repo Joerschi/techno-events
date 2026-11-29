@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.57.1 – 29.11.2026
+- Fix: Favorit am selben Tag zeigte «MORGEN!» statt «HEUTE!» (Countdown zählt jetzt Kalendertage)
+- Fix: Wetterwort in der Favoriten-Karte (z. B. «Leichter Schnee») wurde auf Englisch nicht übersetzt
+
 ## v1.57.0 – 28.11.2026
 - 📻 Radio-Statistik: Die App zählt anonym, welcher Sender wie viele Minuten läuft und wie oft er gestartet wird (ab 30 Sekunden). Auswertung auf der Statistik-Seite – so sieht man, welche Sender man austauschen kann. Neue Datei radio.php, neue stats.php
 

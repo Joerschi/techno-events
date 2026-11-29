@@ -971,7 +971,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.57.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.57.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2875,7 +2875,8 @@ function ticketsZeigen() {
   }
   for (const t of kommend) {
     const d = startDatum(t);
-    const tage = Math.ceil((d - jetzt) / 864e5);
+    // Kalendertage zählen (heute 12:00 ist «HEUTE», nicht «MORGEN»)
+    const tage = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate())) / 864e5);
     const offen = t.status === "details_fehlen";
     const card = el("article", "ticket" + (offen ? " offen" : ""));
     card.dataset.key = evKey(t);
@@ -2983,7 +2984,7 @@ async function wetterInHero(ev) {
   if (!w || w.code == null || heroEvent !== ev) return;
   const [icon, text] = WETTER_CODES[w.code] || ["🌡️", "Wetter"];
   const haupt = el("div", "w-haupt");
-  haupt.append(el("b", "", `${text} · ${Math.round(w.min)}° bis ${Math.round(w.max)}°`));
+  haupt.append(el("b", "", `${tr(text)} · ${Math.round(w.min)}° bis ${Math.round(w.max)}°`));
   const zusatz = [];
   if (w.startTemp != null && ev.start) zusatz.push(`um ${ev.start}: ${Math.round(w.startTemp)}°`);
   if (w.regen != null) zusatz.push(`☔ ${w.regen} %`);
@@ -3000,7 +3001,7 @@ async function wetterInKarte(ev, ziel) {
   if (!w || w.code == null) return;
   const [icon, text] = WETTER_CODES[w.code] || ["🌡️", "Wetter"];
   const z = el("div", "wetter-klein");
-  z.append(el("b", "", `${icon} ${text}`), el("span", "", `${Math.round(w.min)}° bis ${Math.round(w.max)}°`));
+  z.append(el("b", "", `${icon} ${tr(text)}`), el("span", "", `${Math.round(w.min)}° bis ${Math.round(w.max)}°`));
   if (w.regen != null) z.append(el("span", "", `☔ ${w.regen} %`));
   const tipp = wetterTipp(ev, w); if (tipp) z.append(el("span", "", tipp));
   ziel.append(z);

@@ -985,7 +985,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.58.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.58.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1756,16 +1756,20 @@ function reinhoerenZeigen(ev) {
   const f = el("div", "");
   f.append(el("p", "", "Hör dir vorher an, wer spielt – und tipp auf 🤍, um einem DJ zu folgen:"));
   const l = el("div", "hoer-liste");
-  for (const name of (ev.lineup || []).slice(0, 8)) {
+  // ohne Lineup: nach dem Event-Namen suchen (Aftermovies, Sets der Reihe)
+  const namen = ev.lineup && ev.lineup.length ? ev.lineup.slice(0, 8) : [ev.name];
+  for (const name of namen) {
     const z = el("div", "hoer-zeile");
     z.append(el("b", "", name));
     const folgt = djs.some(d => djNorm(d) === djNorm(name));
+    const istDj = !!(ev.lineup && ev.lineup.length);
     const herz = el("button", "herz" + (folgt ? " an" : ""), folgt ? "❤️" : "🤍"); herz.type = "button"; herz.title = "Folgen";
     herz.onclick = () => { djUmschalten(name); const jetzt = djs.some(d => djNorm(d) === djNorm(name)); herz.textContent = jetzt ? "❤️" : "🤍"; herz.classList.toggle("an", jetzt); };
-    z.append(herz);
+    if (istDj) z.append(herz);
     const q = encodeURIComponent(name.replace(/\s*[\[(].*?[\])]\s*/g, " ").replace(/\b(live|b2b.*|all night long)\b/ig, "").trim());
     z.append(link("", `https://soundcloud.com/search/sounds?q=${q}`, "SoundCloud ↗"));
     z.append(link("", `https://www.mixcloud.com/search/?q=${q}`, "Mixcloud ↗"));
+    z.append(link("", `https://www.youtube.com/results?search_query=${q}${istDj ? "+set" : ""}`, "YouTube ↗"));
     l.append(z);
   }
   f.append(l);
@@ -2439,10 +2443,8 @@ function eventKarte(ev, rang) {
     const meine = djsVon(ev);
     if (meine.length) k.append(el("div", "dj-alarm", "❤️ Dein DJ spielt: " + meine.join(", ")));
     k.append(el("div", "lineup", ev.lineup.join(" · ")));
-    const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button";
-    h.onclick = () => reinhoerenZeigen(ev);
-    k.append(h);
   }
+  { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(ev); }; k.append(h); }
   const tags = el("div", "tags");
   (ev.genre || []).forEach(g => tags.append(genreChip(g)));
   if (ev.preis) tags.append(el("span", "chip klein", ev.preis));
@@ -2911,6 +2913,7 @@ function ticketsZeigen() {
     b.append(el("div", "to", [t.club, t.stadt].filter(Boolean).join(" · ") || "Ort folgt"));
     if (wetterMoeglich(t)) { const wz = el("div", ""); b.append(wz); wetterInKarte(t, wz); }
     if (t.lineup && t.lineup.length) b.append(el("div", "tl", t.lineup.join(" · ")));
+    if (!offen) { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(t); }; b.append(h); }
     const an = [];
     if (istLive(t)) an.push(`🚗 ${autoKm(t)} km · ${fmtMin(autoMin(t))} ab deinem Standort`);
     else if (t.anreise === "auto" && t.losfahren) an.push(`🚗 Losfahren ca. ${t.losfahren} · ${t.auto_km} km · ${fmtMin(t.auto_min)}`);
@@ -3297,6 +3300,7 @@ function ausblickZeigen() {
     const n = el("div", "n", a.name);
     n.append(el("small", "", [a.club, a.stadt, autoMin(a) ? "🚗 " + fmtMin(autoMin(a)) : ""].filter(Boolean).join(" · ")));
     if (a.lineup && a.lineup.length) n.append(el("small", "", a.lineup.join(" · ")));
+    { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.style.marginTop = "6px"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(a); }; n.append(h); }
     z.append(n);
     const knoepfe = el("div", "");
     knoepfe.style.display = "grid"; knoepfe.style.gap = "6px";

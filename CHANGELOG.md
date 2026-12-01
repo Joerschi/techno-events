@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.58.1 – 01.12.2026
+- 🎧 «Reinhören» wieder überall: auf jeder Event-Karte (auch ohne Lineup → Suche nach dem Event-Namen), neu auch auf Favoriten-Karten und im Ausblick; zusätzlich YouTube-Suche
+
 ## v1.58.0 – 01.12.2026
 - 🪩 Lichtshow nach echtem Club-Video: neue Szenen Rot-Wash, violetter Dunst mit Gegenlicht-Silhouette, weisse LED-Röhren, Blinder-Blitz, warme Amber-Spots; Grün und Laser nur noch als Akzent
 - Weekend vorbei: leere «Top 3»-Box wird ausgeblendet

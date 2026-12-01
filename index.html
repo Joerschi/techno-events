@@ -672,6 +672,18 @@
   body.szene-amber .lichtshow { background: radial-gradient(circle at 40% 9%, rgba(255,220,120,1) 0 1.4%, rgba(255,170,60,.5) 4%, transparent 22%), radial-gradient(circle at 55% 9%, rgba(255,220,120,1) 0 1.4%, rgba(255,170,60,.5) 4%, transparent 22%), radial-gradient(ellipse at 50% 100%, rgba(120,90,30,.35), transparent 60%); animation: rotPuls .9375s ease-out infinite; }
   /* Daydance im Zelt (2. Video): warme orange LED-Konturen an Truss/Bühne + weisse Moving-Heads durch den Dunst */
   body.szene-konturen .lichtshow { background: linear-gradient(178deg, transparent 10%, rgba(255,120,40,.95) 10.6%, transparent 11.4%), linear-gradient(-6deg, transparent 15%, rgba(255,140,60,.85) 15.5%, transparent 16.2%), linear-gradient(115deg, transparent 47%, rgba(240,240,255,.75) 48.5%, transparent 50%), linear-gradient(65deg, transparent 50%, rgba(240,240,255,.6) 51.5%, transparent 53%), radial-gradient(ellipse at 50% 35%, rgba(255,90,60,.35), transparent 70%); animation: rotPuls .9375s ease-out infinite; }
+  /* Strahlen-Fächer wie auf der Mainstage: alle Strahlen in EINER Farbe, synchron auf- und zuklappend */
+  .faecher { position: fixed; inset: 0; z-index: 3; pointer-events: none; display: none; mix-blend-mode: screen; overflow: hidden; }
+  body.szene-faecher .faecher, body.szene-faecher-schnell .faecher { display: block; }
+  .faecher i { position: absolute; left: 50%; bottom: -6%; width: 5px; height: 125%; margin-left: -2px; transform-origin: 50% 100%; background: linear-gradient(0deg, var(--fc, #a64dff), transparent 85%); box-shadow: 0 0 16px var(--fc, #a64dff); border-radius: 3px; opacity: .85; }
+  .faecher i:nth-child(1) { --w: -48deg; } .faecher i:nth-child(2) { --w: -32deg; } .faecher i:nth-child(3) { --w: -16deg; } .faecher i:nth-child(4) { --w: 0deg; }
+  .faecher i:nth-child(5) { --w: 16deg; } .faecher i:nth-child(6) { --w: 32deg; } .faecher i:nth-child(7) { --w: 48deg; }
+  body.szene-faecher .faecher i { animation: faecherAuf 3.75s ease-in-out infinite alternate; }
+  body.szene-faecher-schnell .faecher i { animation: faecherAuf .46875s ease-in-out infinite alternate; }
+  @keyframes faecherAuf { 0% { transform: rotate(calc(var(--w) * .15)); } 100% { transform: rotate(var(--w)); } }
+  body.szene-faecher-schnell .lichtshow { background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--fc, #a64dff) 45%, transparent), transparent 70%); }
+  body.szene-faecher::after, body.szene-faecher-schnell::after { background: rgba(0,0,0,.82) !important; }
+  body.ruhig .faecher i { animation: none !important; }
   body.szene-uv .lichtshow { background: radial-gradient(ellipse at 50% 30%, rgba(130,0,255,.42), rgba(90,0,200,.25) 55%, rgba(60,0,140,.18)); animation: uvAtmen 3.75s ease-in-out infinite alternate; }
   @keyframes uvAtmen { to { opacity: .65; } }
   body.szene-uv .wrap { --glow-staerke: 1; }
@@ -1023,7 +1035,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.61.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.62.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -3753,6 +3765,7 @@ new MutationObserver(() => { if (document.body.classList.contains("beat") && !le
 
 // ======================= LICHTSHOW =======================
 // Wie im Club: alle paar Takte wechselt die Szene – mal dunkel, mal nur grün oder rot, Schwarzlicht, Strobo, Farbwechsel, Spots oder Laser.
+const faecher = el("div", "faecher"); for (let i = 0; i < 7; i++) faecher.append(el("i")); document.body.append(faecher);
 const lichtshow = el("div", "lichtshow"); const lichtRaum = el("div", "licht-raum"); lichtRaum.append(lichtshow); document.body.append(lichtRaum);
 const TAKT_128 = 1875;   // ein Takt (4 Schläge bei 128 BPM) in ms
 let TAKT = TAKT_128;
@@ -3773,27 +3786,43 @@ const STUFEN = {
 };
 function clubStufe() { const s = (Date.now() - clubStart) / 1000; return s < 30 ? 1 : s < 75 ? 2 : 3; }   // Aufwärmen: 30 s gedimmt, ab 75 s volle Show
 function clubStufeSetzen() { const st = clubStufe(), b = document.body.classList; [1, 2, 3].forEach(i => b.toggle("club-" + i, i === st)); return st; }
+// ======================= LICHTSHOW WIE EIN LICHT-JOCKEY =======================
+// Statt zufälliger Szenen: Phrasen wie in der Musik. Pro Phrase EINE Farbe.
+// Groove (Wash ↔ Strahlen-Fächer) → manchmal Breakdown → Build-up (Fächer schnell, Röhren, Strobo) → DROP (Schwarz, Blinder) → neue Farbe
+const SHOW_FARBEN = [["#a64dff", "violett"], ["#ff1e3c", "rotraum"], ["#d6e4ff", "roehren"], ["#00e5ff", "violett"], ["#ffaa33", "amber"], ["#ff10f0", "rotraum"]];
+const show = { farbe: 0, schritte: [], pos: 0 };
+function showFarbe() { const [fc] = SHOW_FARBEN[show.farbe]; document.body.style.setProperty("--fc", fc); }
+function showPlanen(stufe) {
+  const wash = SHOW_FARBEN[show.farbe][1];
+  if (stufe === 1) return [["warm", 4], ["amber", 4], ["violett", 4], ["konturen", 4]];
+  const groove = [[wash, 2], ["faecher", 2], [wash, 2], ["faecher", 2]];
+  if (stufe === 2) return [...groove, ["konturen", 2], ["faecher", 2]];
+  const plan = [...groove, ["faecher", 2], [wash, 2]];
+  if (Math.random() < .35) plan.push(["dunkel", 1], ["violett", 3]);                // Breakdown: kurz Ruhe im Dunst
+  plan.push(["faecher-schnell", 2], ["roehren", 1], ["faecher-schnell", 1], ["strobo", 1]);   // Build-up
+  plan.push(["dunkel", .5], ["blinder", 1], ["faecher-schnell", 1]);                 // DROP
+  return plan;
+}
 function szeneWeiter() {
   clearTimeout(szeneTimer);
   if (!document.body.classList.contains("beat")) return;
   const stufe = clubStufeSetzen();
-  let wahl = SZENEN.filter(([n]) => n !== szene && !(ruhig && (n === "strobo" || n === "laser")) && (stufe === 3 || STUFEN[stufe].includes(n)));
-  if (szene === "dunkel") wahl = wahl.filter(([n]) => n !== "strobo");   // nach dem Dunkel kommt erst Licht, kein Strobo
-  let [n, takte] = wahl[Math.floor(Math.random() * wahl.length)];
-  if (stufe === 3 && szene === "dunkel" && !ruhig && Math.random() < .5) [n, takte] = ["blitze", 4];   // aus dem Schwarz heraus: Farbblitze
+  if (show.pos >= show.schritte.length) {
+    if (show.schritte.length) show.farbe = (show.farbe + 1 + Math.floor(Math.random() * 2)) % SHOW_FARBEN.length;   // neue Phrase, neue Farbe
+    showFarbe(); show.schritte = showPlanen(stufe); show.pos = 0;
+  }
+  let [n, takte] = show.schritte[show.pos++];
+  if (ruhig && (n === "strobo" || n === "blinder" || n === "faecher-schnell")) n = "violett";
   szeneSetzen(n);
-  if (n === "blinder" || n === "strobo") vibrieren(n === "blinder" ? 60 : [25, 40, 25, 40, 25]); else if (n === "blitze") vibrieren(35);
-  document.body.classList.toggle("blitze-b", n === "blitze" && Math.random() < .5);  // zwei Blitz-Muster: Viertel oder Achtel
-  // schnellerer Wechsel: halb so lange wie früher, in der vollen Show manchmal nur ein halber Takt (Hit-Gefühl)
-  const dauer = stufe === 3 && Math.random() < .25 ? .5 : Math.max(.5, takte / 2);
-  szeneTimer = setTimeout(szeneWeiter, dauer * TAKT);
+  if (n === "blinder") { vibrieren([80, 40, 120]); kick(1.3); } else if (n === "strobo") vibrieren([25, 40, 25, 40, 25]);
+  szeneTimer = setTimeout(szeneWeiter, takte * TAKT);
 }
 new MutationObserver(() => {
   const an = document.body.classList.contains("beat");
   if (an && !szene) {
     // war die Musik nur kurz aus (< 1 Min.), geht es auf der gleichen Stufe weiter – sonst wieder gedimmt anfangen
     if (!clubStart || Date.now() - clubAus > 60000) clubStart = Date.now();
-    clubStufeSetzen(); szeneSetzen("warm"); szeneTimer = setTimeout(szeneWeiter, 4 * TAKT);
+    clubStufeSetzen(); show.schritte = []; show.pos = 0; szeneWeiter();
   }
   else if (!an && szene) { clearTimeout(szeneTimer); szeneSetzen(""); clubAus = Date.now(); ["club-1", "club-2", "club-3"].forEach(c => document.body.classList.remove(c)); }
 }).observe(document.body, { attributes: true, attributeFilter: ["class"] });

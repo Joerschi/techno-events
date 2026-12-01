@@ -1,5 +1,10 @@
 # Changelog – Techno Events
 
+## v1.62.0 – 01.12.2026
+- 🪩 Lichtshow neu wie von einem Licht-Jockey: statt vieler zufälliger Szenen läuft sie in Phrasen wie die Musik – pro Phrase EINE Farbe (Violett, Rot, Weiss, Cyan, Amber, Magenta)
+- Ablauf: Groove (Farb-Wash ↔ Strahlen-Fächer) → ab und zu Breakdown im Dunst → Build-up (Fächer schnell, Röhren, Strobo) → DROP (Schwarz, Blinder, Vibration) → neue Farbe
+- Neu: Strahlen-Fächer wie auf der Mainstage – 7 Strahlen in einer Farbe, synchron auf- und zuklappend; läuft im angetippten Tempo mit
+
 ## v1.61.0 – 01.12.2026
 - 🥁 Takt antippen: 4× im Takt auf «128 BPM» oben tippen → Licht, Laser und Maskottchen laufen im echten Tempo (wird gespeichert)
 - 📳 Bass-Vibration bei Blinder, Strobo und Blitzen (Android; Android-App 3.4 mit Vibrations-Erlaubnis)

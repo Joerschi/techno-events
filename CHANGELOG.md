@@ -1,5 +1,12 @@
 # Changelog – Techno Events
 
+## v1.58.0 – 01.12.2026
+- 🪩 Lichtshow nach echtem Club-Video: neue Szenen Rot-Wash, violetter Dunst mit Gegenlicht-Silhouette, weisse LED-Röhren, Blinder-Blitz, warme Amber-Spots; Grün und Laser nur noch als Akzent
+- Weekend vorbei: leere «Top 3»-Box wird ausgeblendet
+- Ampel-Legende (ÖV hin & zurück …) nur noch, wenn auch Ampeln zu sehen sind – überlappte vorher die «Weekend ist durch»-Box
+- «Schon erlebt»: Club-Stempel ragte bei langen Namen aus der Karte
+- Umkreis-Knöpfe 10/25/50/100/Alle passen in eine Zeile
+
 ## v1.57.2 – 29.11.2026
 - 📸 «Als Story teilen» jetzt auch direkt auf der Favoriten-Karte am Party-Tag und am Tag davor (vorher nur im Countdown, der am Party-Tag verschwindet)
 

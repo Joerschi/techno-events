@@ -638,6 +638,8 @@
   body.szene-blinder .lichtshow { background: radial-gradient(circle at 50% 18%, #fff, rgba(220,225,255,.9) 18%, rgba(170,170,255,.45) 45%, transparent 75%); animation: blinderBlitz 1.875s ease-out infinite; }
   @keyframes blinderBlitz { 0% { opacity: 1; } 12% { opacity: .15; } 50% { opacity: .05; } 100% { opacity: 0; } }
   body.szene-amber .lichtshow { background: radial-gradient(circle at 40% 9%, rgba(255,220,120,1) 0 1.4%, rgba(255,170,60,.5) 4%, transparent 22%), radial-gradient(circle at 55% 9%, rgba(255,220,120,1) 0 1.4%, rgba(255,170,60,.5) 4%, transparent 22%), radial-gradient(ellipse at 50% 100%, rgba(120,90,30,.35), transparent 60%); animation: rotPuls .9375s ease-out infinite; }
+  /* Daydance im Zelt (2. Video): warme orange LED-Konturen an Truss/Bühne + weisse Moving-Heads durch den Dunst */
+  body.szene-konturen .lichtshow { background: linear-gradient(178deg, transparent 10%, rgba(255,120,40,.95) 10.6%, transparent 11.4%), linear-gradient(-6deg, transparent 15%, rgba(255,140,60,.85) 15.5%, transparent 16.2%), linear-gradient(115deg, transparent 47%, rgba(240,240,255,.75) 48.5%, transparent 50%), linear-gradient(65deg, transparent 50%, rgba(240,240,255,.6) 51.5%, transparent 53%), radial-gradient(ellipse at 50% 35%, rgba(255,90,60,.35), transparent 70%); animation: rotPuls .9375s ease-out infinite; }
   body.szene-uv .lichtshow { background: radial-gradient(ellipse at 50% 30%, rgba(130,0,255,.42), rgba(90,0,200,.25) 55%, rgba(60,0,140,.18)); animation: uvAtmen 3.75s ease-in-out infinite alternate; }
   @keyframes uvAtmen { to { opacity: .65; } }
   body.szene-uv .wrap { --glow-staerke: 1; }
@@ -985,7 +987,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.58.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.58.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2135,8 +2137,10 @@ async function storyTeilen(ev) {
   g.textAlign = "center";
   g.font = "800 64px Inter, sans-serif"; g.fillStyle = "#fff";
   g.fillText(tage <= 0 ? "" : tr("NOCH"), 540, 470);
-  g.font = "900 300px Unbounded, sans-serif";
-  neonText(g, tage <= 0 ? "HEUTE" : String(tage), 540, tage <= 0 ? 700 : 760, FARBE.gelb, 40);
+  const grossText = tage <= 0 ? tr("HEUTE") : String(tage);
+  let gr = 300; g.font = `900 ${gr}px Unbounded, sans-serif`;
+  while (g.measureText(grossText).width > 900 && gr > 90) { gr -= 10; g.font = `900 ${gr}px Unbounded, sans-serif`; }   // «HEUTE» passt sonst nicht aufs Bild
+  neonText(g, grossText, 540, tage <= 0 ? 640 + gr / 4 : 760, FARBE.gelb, 40);
   g.font = "900 80px Unbounded, sans-serif";
   if (tage > 0) neonText(g, tage === 1 ? "TAG" : "TAGE", 540, 870, FARBE.gelb, 24);
   g.font = "900 82px Unbounded, sans-serif"; g.fillStyle = "#fff";
@@ -3484,7 +3488,7 @@ new MutationObserver(() => { if (document.body.classList.contains("beat") && !le
 const lichtshow = el("div", "lichtshow"); const lichtRaum = el("div", "licht-raum"); lichtRaum.append(lichtshow); document.body.append(lichtRaum);
 const TAKT = 1875;   // ein Takt (4 Schläge bei 128 BPM) in ms
 // Mischung wie im echten Club: viel Dunkel, Rot und Violett, weisse Röhren und Blinder – Grün und Laser nur als Akzent
-const SZENEN = [["warm", 4], ["violett", 8], ["rotraum", 4], ["dunkel", 2], ["roehren", 4], ["laser", 4], ["uv", 4], ["blinder", 2], ["amber", 4], ["rot", 4], ["violett", 4], ["strobo", 2], ["dunkel", 1], ["roehren", 2], ["blitze", 4], ["gruen", 2], ["rotraum", 2], ["farben", 2], ["hell", 2], ["blitze", 2], ["dunkel", 1]];
+const SZENEN = [["warm", 4], ["violett", 8], ["rotraum", 4], ["dunkel", 2], ["roehren", 4], ["laser", 4], ["uv", 4], ["blinder", 2], ["amber", 4], ["konturen", 4], ["rot", 4], ["violett", 4], ["strobo", 2], ["dunkel", 1], ["roehren", 2], ["blitze", 4], ["gruen", 2], ["rotraum", 2], ["farben", 2], ["hell", 2], ["blitze", 2], ["dunkel", 1]];
 let szene = "", szeneTimer = null;
 function szeneSetzen(name) {
   const b = document.body.classList;
@@ -3495,8 +3499,8 @@ function szeneSetzen(name) {
 // Aufwärmen wie in einer echten Disco: erst gedimmtes Licht mit sanften Effekten, nach ~1 Min. mehr, nach ~2½ Min. volle Show
 let clubStart = 0, clubAus = 0;
 const STUFEN = {
-  1: ["warm", "violett", "amber", "rotraum", "uv", "rot", "farben"],
-  2: ["warm", "violett", "amber", "rotraum", "uv", "rot", "farben", "gruen", "hell", "laser", "roehren"]
+  1: ["warm", "violett", "amber", "konturen", "rotraum", "uv", "rot", "farben"],
+  2: ["warm", "violett", "amber", "konturen", "rotraum", "uv", "rot", "farben", "gruen", "hell", "laser", "roehren"]
 };
 function clubStufe() { const s = (Date.now() - clubStart) / 1000; return s < 60 ? 1 : s < 150 ? 2 : 3; }
 function clubStufeSetzen() { const st = clubStufe(), b = document.body.classList; [1, 2, 3].forEach(i => b.toggle("club-" + i, i === st)); return st; }

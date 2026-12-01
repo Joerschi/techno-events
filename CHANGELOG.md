@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.58.2 – 01.12.2026
+- Fix: Story-Bild – «HEUTE» war zu gross und lief über den Rand; die Schrift passt sich jetzt der Breite an
+- 🪩 Neue Szene «Konturen» nach dem Daydance-Video: warme orange LED-Linien wie an Truss und Bühne, dazu weisse Moving-Head-Strahlen
+
 ## v1.58.1 – 01.12.2026
 - 🎧 «Reinhören» wieder überall: auf jeder Event-Karte (auch ohne Lineup → Suche nach dem Event-Namen), neu auch auf Favoriten-Karten und im Ausblick; zusätzlich YouTube-Suche
 

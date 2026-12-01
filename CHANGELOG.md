@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.60.0 – 01.12.2026
+- 🪩 Disco schneller: Lichtszenen wechseln doppelt so oft, in der vollen Show manchmal schon nach einem halben Takt; Aufwärmen 30 s gedimmt, volle Show ab 75 s
+- 🎯 Fokus: Läuft ein Favorit oder startet er in den nächsten 12 Std., springt die App beim Öffnen direkt zu seiner Karte und lässt sie kurz aufleuchten
+
 ## v1.59.2 – 01.12.2026
 - 🔒 Erinnerungsbild zeigt statt des Crew-Codes nur «Mit der Crew» und die Spitznamen – der Code gehört nicht auf ein Bild, das im Status landet
 

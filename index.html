@@ -709,7 +709,7 @@
   /* Nebelmaschine: im Club-Modus pufft ab und zu Disco-Nebel von unten hoch – die Laser leuchten hindurch */
   /* ---- Aufwärmen: Disco startet gedimmt, nach und nach wird es mehr (Stufe 1 → 2 → 3) ---- */
   @property --club { syntax: "<number>"; inherits: true; initial-value: 1; }
-  body { transition: --club 12s ease-in-out; }
+  body { transition: --club 6s ease-in-out; }
   body.club-1 { --club: .3; } body.club-2 { --club: .65; } body.club-3 { --club: 1; }
   body.beat::after { background: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,calc(.3 * var(--club))) 20%, rgba(0,0,0,calc(.6 * var(--club))) 65%, rgba(0,0,0,calc(.9 * var(--club))) 100%); }
   body.beat.club-1 { background: var(--bg) !important; }
@@ -765,6 +765,8 @@
   .stempel { max-width: 62%; white-space: normal; overflow-wrap: anywhere; font-size: clamp(.62rem, 2.6vw, .8rem) !important; margin-right: 6px; }
   .poster-fav { margin: 0 0 10px; } .poster-aus { margin: 0 0 8px; }
   .poster-fav, .poster-aus { height: auto !important; aspect-ratio: auto !important; } .poster-fav svg, .poster-aus svg { width: 100% !important; height: auto !important; display: block; }
+  .fokus { animation: fokusGlow 1s ease-in-out 3; }
+  @keyframes fokusGlow { 50% { box-shadow: 0 0 0 3px var(--laser), 0 0 34px rgba(255,16,240,.8); } }
   .ampel[hidden], #top[hidden], #top-liste[hidden] { display: none !important; }
   .reihe.km5 { display: grid; grid-template-columns: repeat(5, 1fr); } .reihe.km5 .chip { padding-left: 2px; padding-right: 2px; font-size: .78rem; text-align: center; }
   .stempel small { display: block; font: 700 .7rem "Space Mono", monospace; letter-spacing: .1em; }
@@ -1007,7 +1009,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.59.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.60.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -3667,7 +3669,7 @@ const STUFEN = {
   1: ["warm", "violett", "amber", "konturen", "rotraum", "uv", "rot", "farben"],
   2: ["warm", "violett", "amber", "konturen", "rotraum", "uv", "rot", "farben", "gruen", "hell", "laser", "roehren"]
 };
-function clubStufe() { const s = (Date.now() - clubStart) / 1000; return s < 60 ? 1 : s < 150 ? 2 : 3; }
+function clubStufe() { const s = (Date.now() - clubStart) / 1000; return s < 30 ? 1 : s < 75 ? 2 : 3; }   // Aufwärmen: 30 s gedimmt, ab 75 s volle Show
 function clubStufeSetzen() { const st = clubStufe(), b = document.body.classList; [1, 2, 3].forEach(i => b.toggle("club-" + i, i === st)); return st; }
 function szeneWeiter() {
   clearTimeout(szeneTimer);
@@ -3679,14 +3681,16 @@ function szeneWeiter() {
   if (stufe === 3 && szene === "dunkel" && !ruhig && Math.random() < .5) [n, takte] = ["blitze", 4];   // aus dem Schwarz heraus: Farbblitze
   szeneSetzen(n);
   document.body.classList.toggle("blitze-b", n === "blitze" && Math.random() < .5);  // zwei Blitz-Muster: Viertel oder Achtel
-  szeneTimer = setTimeout(szeneWeiter, takte * TAKT);
+  // schnellerer Wechsel: halb so lange wie früher, in der vollen Show manchmal nur ein halber Takt (Hit-Gefühl)
+  const dauer = stufe === 3 && Math.random() < .25 ? .5 : Math.max(.5, takte / 2);
+  szeneTimer = setTimeout(szeneWeiter, dauer * TAKT);
 }
 new MutationObserver(() => {
   const an = document.body.classList.contains("beat");
   if (an && !szene) {
     // war die Musik nur kurz aus (< 1 Min.), geht es auf der gleichen Stufe weiter – sonst wieder gedimmt anfangen
     if (!clubStart || Date.now() - clubAus > 60000) clubStart = Date.now();
-    clubStufeSetzen(); szeneSetzen("warm"); szeneTimer = setTimeout(szeneWeiter, 8 * TAKT);
+    clubStufeSetzen(); szeneSetzen("warm"); szeneTimer = setTimeout(szeneWeiter, 4 * TAKT);
   }
   else if (!an && szene) { clearTimeout(szeneTimer); szeneSetzen(""); clubAus = Date.now(); ["club-1", "club-2", "club-3"].forEach(c => document.body.classList.remove(c)); }
 }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
@@ -3806,7 +3810,18 @@ function zumGeteiltenEvent() {
   }, 600);
 }
 setInterval(() => { if (!document.hidden) { partyLaden(); if (daten.events.some(e => laeuftJetzt(e)) || filter.jetzt) { filterZeigen(); listeZeigen(); } } }, 180000);
+// Läuft ein Favorit oder startet er heute: beim Öffnen direkt dorthin scrollen und kurz aufleuchten lassen
+function fokusEvent() {
+  if (new URLSearchParams(location.search).has("e")) return;   // geteilter Link hat Vorrang
+  const jetzt = new Date();
+  const t = favoriten.filter(f => f.status !== "details_fehlen" && endDatum(f) > jetzt && startDatum(f) - jetzt < 12 * 3600e3).sort((a, b) => startDatum(a) - startDatum(b))[0];
+  if (!t) return;
+  const karte = document.querySelector(`#ticket-liste [data-key="${CSS.escape(evKey(t))}"]`);
+  if (!karte) return;
+  setTimeout(() => { karte.scrollIntoView({ behavior: "smooth", block: "center" }); karte.classList.add("fokus"); setTimeout(() => karte.classList.remove("fokus"), 3200); }, 450);
+}
 start().then(() => {
+  setTimeout(fokusEvent, 300);
   abzeichenPruefen(false);
   crewEinladungPruefen();
   zumGeteiltenEvent();

@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.58.4 – 01.12.2026
+- ⚡ Performance: Kommen Wetter, Zähler und Standort fast gleichzeitig, wird die Seite nur noch einmal pro Bild neu gezeichnet statt mehrmals hintereinander (weniger Ruckeln beim Start)
+
 ## v1.58.3 – 01.12.2026
 - 🖼️ Neon-Titelbilder jetzt auch auf den Favoriten-Karten und im Ausblick – damit sind sie auch zu sehen, wenn das Weekend vorbei ist
 

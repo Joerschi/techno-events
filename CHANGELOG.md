@@ -1,5 +1,10 @@
 # Changelog – Techno Events
 
+## v1.59.1 – 01.12.2026 (Sicherheit)
+- 🔒 Schriften liegen jetzt auf dem eigenen Server (Ordner fonts/, OFL-Lizenz) – keine Verbindung mehr zu Google Fonts (Datenschutz, IP-Adresse)
+- 🔒 Neue eigene Crew-Codes müssen mind. 8 Zeichen mit Zahl haben – leicht erratbare Codes wie «TECHNO» hätten Fremden Namen und Treffpunkte gezeigt (bestehende Codes bleiben gültig)
+- 🔒 Server: Bremse gegen Massen-Anfragen (drossel.php), max. 40 Treffpunkte pro Crew, zusätzliche Sicherheits-Header
+
 ## v1.59.0 – 01.12.2026
 - 🔥 Hype-Barometer: «📈 +5 seit gestern» beim Party-People-Zähler, ab 3 neuen Zusagen in 24 Std. bekommt das Event «🔥 HOT»
 - 🎶 Crew-Track: über 🎶 oben einen SoundCloud-/YouTube-/Spotify-Link mit der Crew teilen – alle sehen ihn 14 Tage oben

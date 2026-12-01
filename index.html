@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="256">
 <meta property="og:type" content="website">
 <meta name="description" content="Alle Techno-Events fürs Wochenende – mit Fahrzeit, Tickets und Crew.">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>/* Schriften liegen auf dem eigenen Server (Datenschutz: keine Verbindung zu Google) */@font-face{font-family:"Unbounded";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Unbounded";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/unbounded-latin-900-normal.woff2) format("woff2")}@font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/space-mono-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-mono-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}</style>
 <style>
   :root {
     --bg: #070403; --panel: #110a06; --panel2: #1a0f08; --blau: #1f5bff; --rot: #ff1e3c; --line: #3a2414; --text: #fff6ee; --muted: #b9ab9e;
@@ -1007,7 +1007,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.59.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.59.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1136,7 +1136,7 @@ const DICT = {
   "Wohnort": "Home town", "Wenn du einen Startort eingibst, wird der Ortsname bei Open-Meteo bzw. transport.opendata.ch gesucht und nur auf deinem Handy gespeichert.": "If you enter a start location, the place name is looked up at Open-Meteo or transport.opendata.ch and saved only on your phone.",
   "Wetter": "Weather", "Für die Vorhersage gehen nur die Koordinaten des Events an Open-Meteo – nie dein Standort.": "For the forecast only the event's coordinates go to Open-Meteo – never your location.",
   "Nutzerzähler": "User counter", "Einmal pro Tag meldet die App anonym «ein Gerät war da» (gehashte Zufallsnummer und ob App oder Browser) an howeverto.me – keine IP, kein Standort, kein Name.": "Once a day the app anonymously reports “a device was here” (hashed random number and app or browser) to howeverto.me – no IP, no location, no name.",
-  "Schriften": "Fonts", "Werden von Google Fonts geladen – dabei sieht Google technisch deine IP-Adresse.": "Loaded from Google Fonts – Google technically sees your IP address.", "Links": "Links",
+  "Schriften": "Fonts", "Liegen direkt bei der App – es wird keine Verbindung zu Google Fonts aufgebaut.": "Hosted with the app – no connection to Google Fonts.", "Links": "Links",
   "Google Maps, Kalender, SBB, WhatsApp und Ticketseiten öffnen fremde Dienste – dort gelten deren Regeln.": "Google Maps, calendar, SBB, WhatsApp and ticket sites are third-party services – their rules apply there.", "Fragen? howeverto.me": "Questions? howeverto.me",
   "❓ So funktioniert's": "❓ How it works", "Alle Techno-Events fürs Wochenende – mit Fahrzeit, Tickets und deiner Crew. So geht's:": "All techno events for the weekend – with drive time, tickets and your crew. Here's how:",
   "⭐ Favoriten": "⭐ Favourites", "Stern ☆": "Star ☆", "bei einem Event antippen – es erscheint ganz oben unter «Meine Favoriten» mit Countdown.": "tap it on an event – it appears at the top under “My favourites” with a countdown.",
@@ -1607,6 +1607,9 @@ function crewDialog(ev, vorgabeCode) {
   ok.onclick = async () => {
     const code = c.value.trim().toUpperCase().replace(/\s+/g, "-");
     if (!/^[A-Z0-9-]{3,40}$/.test(code)) { fehler.textContent = "Crew-Code: mind. 3 Zeichen, nur Buchstaben, Zahlen und -"; return; }
+    // Schutz: ein selbst ausgedachter Code wie «TECHNO» ist leicht zu erraten – dann könnten Fremde Namen und Treffpunkte sehen.
+    // Bestehende Codes und Einladungs-Codes bleiben gültig; neue eigene Codes brauchen 8+ Zeichen mit Zahl.
+    if (code !== crew.code && code !== vorgabeCode && (code.replace(/-/g, "").length < 8 || !/\d/.test(code))) { fehler.textContent = "Zu leicht zu erraten – mind. 8 Zeichen mit einer Zahl, oder «✨ Neue Crew gründen» tippen."; return; }
     crew = { name: n.value.trim().slice(0, 30), code };
     try { localStorage.setItem("te-crew", JSON.stringify(crew)); } catch (e) {}
     schliessen();
@@ -1642,7 +1645,7 @@ function datenschutzZeigen() {
     ["Wohnort", "Wenn du einen Startort eingibst, wird der Ortsname bei Open-Meteo bzw. transport.opendata.ch gesucht und nur auf deinem Handy gespeichert."],
     ["Wetter", "Für die Vorhersage gehen nur die Koordinaten des Events an Open-Meteo – nie dein Standort."],
     ["Nutzerzähler", "Einmal pro Tag meldet die App anonym «ein Gerät war da» (gehashte Zufallsnummer und ob App oder Browser) an howeverto.me – keine IP, kein Standort, kein Name."],
-    ["Schriften", "Werden von Google Fonts geladen – dabei sieht Google technisch deine IP-Adresse."],
+    ["Schriften", "Liegen direkt bei der App – es wird keine Verbindung zu Google Fonts aufgebaut."],
     ["Links", "Google Maps, Kalender, SBB, WhatsApp und Ticketseiten öffnen fremde Dienste – dort gelten deren Regeln."]
   ];
   for (const [t, x] of punkte) { const p = el("p", ""); p.append(el("b", "", t + ": "), document.createTextNode(x)); f.append(p); }
@@ -1991,8 +1994,9 @@ function posterSchriftenLaden() {
   if (posterSchriften) return posterSchriften;
   posterSchriften = (async () => {
     try {
-      let css = await (await fetch("https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Space+Mono:wght@700&display=swap")).text();
-      const urls = [...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(m => m[1]))];
+      // eigene Schriften (fonts/) als data-URL ins Poster einbetten
+      let css = '@font-face{font-family:"Unbounded";font-weight:900;src:url(fonts/unbounded-latin-900-normal.woff2)}@font-face{font-family:"Space Mono";font-weight:700;src:url(fonts/space-mono-latin-700-normal.woff2)}';
+      const urls = ["fonts/unbounded-latin-900-normal.woff2", "fonts/space-mono-latin-700-normal.woff2"];
       for (const u of urls) {
         const b = await (await fetch(u)).blob();
         const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });

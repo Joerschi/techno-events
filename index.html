@@ -683,6 +683,18 @@
   @keyframes faecherAuf { 0% { transform: rotate(calc(var(--w) * .15)); } 100% { transform: rotate(var(--w)); } }
   body.szene-faecher-schnell .lichtshow { background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--fc, #a64dff) 45%, transparent), transparent 70%); }
   body.szene-faecher::after, body.szene-faecher-schnell::after { background: rgba(0,0,0,.82) !important; }
+  /* Pulsieren im Takt: jeder Schlag ein kurzer Licht-Kick in der Phrasen-Farbe, die Strahlen atmen mit (statt nur ein- und ausblenden) */
+  .licht-raum::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--fc, #a64dff) 55%, transparent), transparent 70%); }
+  body.beat:not(.ruhig):not(.szene-dunkel) .licht-raum::after { animation: lichtKick .46875s ease-out infinite; }
+  body.beat.club-1 .licht-raum::after { animation-duration: .9375s; }
+  @keyframes lichtKick { 0% { opacity: .75; } 35% { opacity: .25; } 100% { opacity: 0; } }
+  body.szene-faecher .faecher i { animation: faecherAuf 3.75s ease-in-out infinite alternate, strahlPuls .46875s ease-out infinite; }
+  body.szene-faecher-schnell .faecher i { animation: faecherAuf .46875s ease-in-out infinite alternate, strahlPuls .234375s ease-out infinite; }
+  @keyframes strahlPuls { 0% { opacity: 1; filter: brightness(1.5); } 100% { opacity: .45; filter: none; } }
+  body.beat:not(.ruhig) .lichtshow { animation-composition: replace; }
+  body.beat:not(.ruhig).szene-laserstern .licht-raum, body.beat:not(.ruhig).szene-regenbogen .licht-raum, body.beat:not(.ruhig).szene-seitenfaecher .licht-raum, body.beat:not(.ruhig).szene-kreuz .licht-raum, body.beat:not(.ruhig).szene-zickzack .licht-raum { animation: raumPuls .46875s ease-out infinite; }
+  @keyframes raumPuls { 0% { transform: scale(1.025); } 100% { transform: scale(1); } }
   body.ruhig .faecher i { animation: none !important; }
   /* Aus dem Hallen-Video: Laser-Stern (Strahlen aus einem Punkt), weisse Kreuz-Strahlen, Laser-Fläche – im blau-violetten Dunst */
   @property --sa { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -1078,7 +1090,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.64.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.64.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">

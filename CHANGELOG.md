@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.64.1 – 01.12.2026
+- 🪩 Licht pulsiert im Takt: jeder Schlag ein kurzer Licht-Kick in der Phrasen-Farbe, die Strahlen-Fächer atmen bei jedem Schlag (im Build-up doppelt so schnell), Laser-Looks «pumpen» leicht mit – nicht mehr nur ein- und ausblenden
+
 ## v1.64.0 – 01.12.2026
 - 🪩 Neue Laser-Looks aus deinen Fotos: Seiten-Fächer (feine Laser vom Mittelpunkt nach links und rechts), Zickzack-Laser in Pink mit Cyan-Moving-Heads, bunter Laser-Stern (Grün, Pink, Blau) – der kommt jetzt auch manchmal beim Drop
 - Grün als Phrasen-Farbe dazu

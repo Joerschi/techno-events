@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.63.0 – 01.12.2026
+- 🪩 Neue Looks aus dem Hallen-Video: Laser-Stern (feine Strahlen aus einem hellen Punkt, der wandert), weisse Kreuz-Strahlen (schwenken im Takt), Laser-Fläche von der Seite mit einzelnem weissem Strahl
+- Blau als Hallen-Farbe dazu; der Groove mischt pro Phrase zwei Looks plus Kreuz-Strahlen – abwechslungsreich, aber immer in einer Farbe
+
 ## v1.62.0 – 01.12.2026
 - 🪩 Lichtshow neu wie von einem Licht-Jockey: statt vieler zufälliger Szenen läuft sie in Phrasen wie die Musik – pro Phrase EINE Farbe (Violett, Rot, Weiss, Cyan, Amber, Magenta)
 - Ablauf: Groove (Farb-Wash ↔ Strahlen-Fächer) → ab und zu Breakdown im Dunst → Build-up (Fächer schnell, Röhren, Strobo) → DROP (Schwarz, Blinder, Vibration) → neue Farbe

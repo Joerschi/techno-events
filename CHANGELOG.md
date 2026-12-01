@@ -1,5 +1,11 @@
 # Changelog – Techno Events
 
+## v1.61.0 – 01.12.2026
+- 🥁 Takt antippen: 4× im Takt auf «128 BPM» oben tippen → Licht, Laser und Maskottchen laufen im echten Tempo (wird gespeichert)
+- 📳 Bass-Vibration bei Blinder, Strobo und Blitzen (Android; Android-App 3.4 mit Vibrations-Erlaubnis)
+- 🎆 Drop-Countdown: Fr/Sa um Mitternacht (wenn Musik oder ein Favorit läuft) und an Silvester die letzten 10 Sekunden gross, dann «DROP!» mit Blinder und Vibration
+- 🗳 Crew-Abstimmung «Wohin am Weekend?»: auf jeder Karte «Hier will ich hin», oben die Rangliste der Crew (neue crewinfo.php)
+
 ## v1.60.0 – 01.12.2026
 - 🪩 Disco schneller: Lichtszenen wechseln doppelt so oft, in der vollen Show manchmal schon nach einem halben Takt; Aufwärmen 30 s gedimmt, volle Show ab 75 s
 - 🎯 Fokus: Läuft ein Favorit oder startet er in den nächsten 12 Std., springt die App beim Öffnen direkt zu seiner Karte und lässt sie kurz aufleuchten

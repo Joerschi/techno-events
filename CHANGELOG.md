@@ -1,5 +1,12 @@
 # Changelog – Techno Events
 
+## v1.65.0 – 01.12.2026
+- ⏳ Weekend-Countdown oben (Mo–Fr): Tage/Stunden/Minuten bis Freitag 20 Uhr, «Bald ist Weekend» → «Fast Weekend!» → «Heute geht's los!»
+- 🌙 «Heute Nacht» (Fr/Sa ab 18 Uhr): grosse Karte mit der Party des Abends (dein Favorit/Zusage, sonst Top 3, Hype oder «Für dich») mit Poster, Fahrzeit, «Ich bin dabei» und «Zur Party»
+- 😴🕺 Maskottchen mit Laune: einmal am Tag ein Spruch passend zu Wochentag und Uhrzeit (Sonntag gähnt es, Freitag Partylaune)
+- 🔊 Erster Tipp pro Besuch: kurzer Bass-Hit (nur wenn Sound an)
+- 🎉 Konfetti bei «Ich bin dabei»
+
 ## v1.64.1 – 01.12.2026
 - 🪩 Licht pulsiert im Takt: jeder Schlag ein kurzer Licht-Kick in der Phrasen-Farbe, die Strahlen-Fächer atmen bei jedem Schlag (im Build-up doppelt so schnell), Laser-Looks «pumpen» leicht mit – nicht mehr nur ein- und ausblenden
 

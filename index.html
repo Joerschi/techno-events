@@ -745,6 +745,8 @@
   details.archiv .zeile { align-items: center; }
   .stempel { flex: 0 0 auto; transform: rotate(-9deg); border: 2px solid var(--laser); color: var(--laser); text-shadow: 0 0 6px var(--laser); box-shadow: 0 0 10px rgba(255,16,240,.5), inset 0 0 8px rgba(255,16,240,.35); font: 900 .8rem Unbounded, sans-serif; letter-spacing: .06em; padding: 5px 9px; border-radius: 6px; opacity: .92; text-transform: uppercase; }
   .stempel { max-width: 62%; white-space: normal; overflow-wrap: anywhere; font-size: clamp(.62rem, 2.6vw, .8rem) !important; margin-right: 6px; }
+  .poster-fav { margin: 0 0 10px; } .poster-aus { margin: 0 0 8px; }
+  .poster-fav, .poster-aus { height: auto !important; aspect-ratio: auto !important; } .poster-fav svg, .poster-aus svg { width: 100% !important; height: auto !important; display: block; }
   .ampel[hidden], #top[hidden], #top-liste[hidden] { display: none !important; }
   .reihe.km5 { display: grid; grid-template-columns: repeat(5, 1fr); } .reihe.km5 .chip { padding-left: 2px; padding-right: 2px; font-size: .78rem; text-align: center; }
   .stempel small { display: block; font: 700 .7rem "Space Mono", monospace; letter-spacing: .1em; }
@@ -987,7 +989,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.58.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.58.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2910,6 +2912,7 @@ function ticketsZeigen() {
     card.append(stub);
     const b = el("div", "tbody");
     const laeuft = d <= jetzt;
+    if (!offen) { const pz = poster(t, false, 360); pz.classList.add("poster-fav"); b.append(pz); }   // Titelbild auch bei Favoriten
     b.append(el("span", "cd" + (tage <= 3 ? " bald" : ""), laeuft ? "● LÄUFT GERADE" : tage <= 0 ? "HEUTE!" : tage === 1 ? "MORGEN!" : `IN ${tage} TAGEN`));
     // Am Party-Tag (und am Tag davor) direkt hier: Bild für WhatsApp-Status / Insta-Story
     if (tage <= 1 && !offen) { const sk = el("button", "story-knopf", "📸 Als Story teilen"); sk.type = "button"; sk.onclick = (e) => { e.stopPropagation(); storyTeilen(t); }; queueMicrotask(() => b.append(sk)); }   // ans Ende der Karte
@@ -3301,7 +3304,9 @@ function ausblickZeigen() {
     const dd = el("div", "d", `${d.getDate()}.${d.getMonth() + 1}.`);
     dd.append(el("small", "", TAGE[d.getDay()]));
     z.append(dd);
-    const n = el("div", "n", a.name);
+    const n = el("div", "n");
+    { const pz = poster(a, false, 360); pz.classList.add("poster-aus"); n.append(pz); }   // Titelbild auch im Ausblick
+    n.append(document.createTextNode(a.name));
     n.append(el("small", "", [a.club, a.stadt, autoMin(a) ? "🚗 " + fmtMin(autoMin(a)) : ""].filter(Boolean).join(" · ")));
     if (a.lineup && a.lineup.length) n.append(el("small", "", a.lineup.join(" · ")));
     { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.style.marginTop = "6px"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(a); }; n.append(h); }

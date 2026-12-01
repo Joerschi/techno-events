@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.58.3 – 01.12.2026
+- 🖼️ Neon-Titelbilder jetzt auch auf den Favoriten-Karten und im Ausblick – damit sind sie auch zu sehen, wenn das Weekend vorbei ist
+
 ## v1.58.2 – 01.12.2026
 - Fix: Story-Bild – «HEUTE» war zu gross und lief über den Rand; die Schrift passt sich jetzt der Breite an
 - 🪩 Neue Szene «Konturen» nach dem Daydance-Video: warme orange LED-Linien wie an Truss und Bühne, dazu weisse Moving-Head-Strahlen

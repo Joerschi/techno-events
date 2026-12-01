@@ -494,6 +494,24 @@
   .safer-inhalt ul { margin: 4px 0 0; padding-left: 18px; }
   .safer-inhalt a { color: var(--cyan); }
   .safer-klein { color: var(--muted); font-size: .78rem; margin-top: 10px; }
+  /* Hype, Crew-Track, Treffpunkt, Track-IDs, Sunrise */
+  .hot-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 9px; background: linear-gradient(90deg, #ff6a00, #ff10f0); color: #fff; font: 800 .62rem "Space Mono", monospace; letter-spacing: .05em; vertical-align: 3px; box-shadow: 0 0 10px rgba(255,80,60,.6); }
+  body:not(.ruhig) .hot-tag { animation: hotFlacker 1.875s ease-in-out infinite; }
+  @keyframes hotFlacker { 50% { box-shadow: 0 0 18px rgba(255,16,240,.8); } }
+  .party-zahl small { color: var(--orange); margin-left: 6px; text-shadow: none; }
+  .crew-track { display: flex; align-items: center; justify-content: center; gap: 8px; margin: -2px 0 8px; font: 700 .72rem "Space Mono", monospace; color: var(--muted); }
+  .crew-track a { color: var(--acid); text-decoration: none; border: 1px solid rgba(57,255,20,.45); padding: 2px 9px; border-radius: 10px; }
+  .treff { margin-top: 6px; font-size: .85rem; color: #fff; } .treff b { color: var(--cyan); }
+  .treff-knopf { margin-top: 6px; font: 700 .72rem "Space Mono", monospace; color: var(--cyan); background: none; border: 1px dashed rgba(0,240,255,.5); padding: 4px 9px; cursor: pointer; }
+  .eingabe-gross { width: 100%; box-sizing: border-box; padding: 12px; font: 600 1rem Inter, sans-serif; background: #0d0a12; color: #fff; border: 1px solid var(--line); margin: 6px 0 10px; }
+  .archiv-knoepfe { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .archiv-knoepfe button { font: 700 .72rem "Space Mono", monospace; padding: 5px 9px; background: none; color: var(--cyan); border: 1px solid rgba(0,240,255,.4); cursor: pointer; }
+  .track-zeile { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .track-zeile a { color: var(--cyan); font-size: .82rem; }
+  .sonnenaufgang { position: fixed; inset: 0 0 auto 0; height: 55vh; pointer-events: none; z-index: 1; display: none; background: linear-gradient(180deg, rgba(255,120,50,.30), rgba(255,60,140,.14) 45%, transparent); }
+  body.zeit-sunrise .sonnenaufgang { display: block; }
+  body:not(.ruhig).zeit-sunrise .sonnenaufgang { animation: sonneAtmen 8s ease-in-out infinite alternate; }
+  @keyframes sonneAtmen { from { opacity: .7; } to { opacity: 1; } }
   .kopf { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 16px); margin: 6px 0 4px; }
   .kopf h1 { text-align: center; }
   .kopf h1 .t1 { font-size: clamp(1.9rem, 9.4vw, 3rem); }
@@ -989,7 +1007,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.58.4<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.59.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1087,7 +1105,7 @@ const DICT = {
   "Genre & Stadt": "Genre & city", "Sound": "Sound", "Stadt": "City", "Meine DJs": "My DJs", "alle": "all", "Kalender": "Calendar", "Navi": "Navi", "Crew": "Crew", "Tickets": "Tickets", "Ticket": "Ticket",
   "🎧 Reinhören": "🎧 Listen", "🙋 Ich bin dabei": "🙋 I'm in", "Zusage zurückziehen": "Withdraw", "🚗 Ich fahre": "🚗 I'm driving", "🙋 Suche Mitfahrt": "🙋 Need a ride", "🙋 Suche Mitfahrt ✓": "🙋 Need a ride ✓",
   "Keine Events mit diesen Filtern – grösseren Umkreis wählen?": "No events with these filters – try a bigger radius?",
-  "Wo feierst du?": "Where are you partying?", "🫶 Safer Clubbing": "🫶 Safer clubbing", "IM NOTFALL": "IN AN EMERGENCY", "AUFEINANDER ACHTEN": "LOOK OUT FOR EACH OTHER", "INFOS & DRUG CHECKING": "INFO & DRUG CHECKING", "Sanität": "Ambulance", "Polizei": "Police", "Notruf EU": "EU emergency", "Notruf": "Emergency", "Giftnotruf": "Poison hotline", "Genug Wasser trinken und Pausen an der frischen Luft machen": "Drink enough water and take breaks in the fresh air", "Auf deine Crew achten – niemand geht allein heim": "Look out for your crew – nobody goes home alone", "Awareness-Team oder Personal im Club ansprechen, wenn es jemandem nicht gut geht": "Talk to the awareness team or club staff if someone isn't feeling well", "Im Notfall sofort Hilfe rufen und offen sagen, was genommen wurde": "In an emergency, call for help right away and say openly what was taken", "Anonym und kostenlos. Aktuelle Zeiten und Warnungen auf den Seiten der Angebote.": "Anonymous and free. Current hours and warnings on the services' websites.", "– Drug Checking (DIZ), Substanzwarnungen": "– drug checking (DIZ), substance warnings", "– Drug Checking & Beratung (Contact Nightlife)": "– drug checking & advice (Contact Nightlife)", "– Drug Checking (DIBS), Warnungen": "– drug checking (DIBS), warnings", "– Infos & Beratung von Party People für Party People": "– info & advice by party people for party people", "🎧 Was hörst du gern?": "🎧 What do you like to hear?", "Tipp 1–3 Sounds an – passende Partys rutschen nach oben.": "Tap 1–3 sounds – matching parties move to the top.", "✓ Fertig": "✓ Done", "Später": "Later", "Abbrechen": "Cancel", "ändern": "change", "💚 Für dich:": "💚 For you:", "FÜR DICH": "FOR YOU", "Maximal 3 – nimm erst einen raus": "Max. 3 – remove one first", "💚 Passende Partys stehen jetzt oben": "💚 Matching parties are now at the top", "Partys, die gerade laufen": "Parties happening right now", "Sag uns, wo du bist – dann siehst du die Partys in deiner Nähe.": "Tell us where you are – and see the parties near you.", "📍 Meinen Standort verwenden": "📍 Use my location", "🏠 Wohnort eingeben": "🏠 Enter my town", "📍 Standort blockiert – wähl einfach deine Region:": "📍 Location blocked – just pick your region:", "📍 Standort nicht gefunden – wähl einfach deine Region:": "📍 Location not found – just pick your region:", "Schweiz": "Switzerland", "München": "Munich", "Dieses Weekend ist durch 🥲": "This weekend is over 🥲", "Donnerstag früh kommen die nächsten Partys. Schau so lange in den Ausblick oder in deine Favoriten.": "The next parties drop on Thursday morning. Until then, check the outlook or your favourites.", "Noch nichts gemerkt – tipp auf ☆ bei einem Event.": "Nothing saved yet – tap ☆ on an event.",
+  "Wo feierst du?": "Where are you partying?", "🔥 HOT": "🔥 HOT", "🎶 Crew-Track": "🎶 Crew track", "Teil einen Track oder ein Set mit deiner Crew – alle sehen ihn oben in der App (14 Tage lang).": "Share a track or set with your crew – everyone sees it at the top of the app (for 14 days).", "🎶 Mit Crew teilen": "🎶 Share with crew", "SoundCloud, Mixcloud, YouTube, Spotify, Apple Music oder Bandcamp": "SoundCloud, Mixcloud, YouTube, Spotify, Apple Music or Bandcamp", "🎶 Track ist bei deiner Crew": "🎶 Track sent to your crew", "Wo und wann trifft sich die Crew? Alle aus deiner Crew sehen es auf der Karte.": "Where and when does the crew meet? Everyone in your crew sees it on the card.", "z. B. Bahnhof Luzern, 21:30": "e.g. Lucerne station, 21:30", "📍 Treffpunkt speichern": "📍 Save meeting point", "📍 Treffpunkt steht": "📍 Meeting point set", "Treffpunkt gelöscht": "Meeting point removed", "📍 Treffpunkt:": "📍 Meeting point:", "📍 Treffpunkt ändern": "📍 Change meeting point", "📍 Treffpunkt festlegen": "📍 Set meeting point", "🎵 Geiler Track! Merken": "🎵 Great track! Save it", "🥐 Frühstück in der Nähe": "🥐 Breakfast nearby", "📸 Erinnerungsbild": "📸 Memory picture", "Deine gemerkten Momente – finde heraus, welcher Track das war:": "Your saved moments – find out which track it was:", "Tipp: Frag in der Crew-Gruppe, wer den Track kennt – oder schau, ob das Set später online kommt.": "Tip: ask your crew chat who knows the track – or check if the set goes online later.", "WIR WAREN": "WE WERE", "DABEI ✓": "THERE ✓", "ich": "me", "Guten Morgen, Sunrise-Raver! 🌅": "Good morning, sunrise raver! 🌅", "⚠️ Keine Verbindung": "⚠️ No connection", "Dauer-Raver": "Non-stop raver", "3 Wochenenden in Folge": "3 weekends in a row", "Sunrise-Raver": "Sunrise raver", "Am Wochenende zwischen 5 und 9 Uhr in der App": "In the app between 5 and 9 am on a weekend", "Track-Jäger": "Track hunter", "3 Tracks in der Party gemerkt": "Saved 3 tracks at a party", "Treffpunkt-Boss": "Meeting-point boss", "Treffpunkt für die Crew festgelegt": "Set a meeting point for the crew", "Crew-DJ": "Crew DJ", "Track mit der Crew geteilt": "Shared a track with the crew", "Erinnerungs-Sammler": "Memory collector", "Erinnerungsbild geteilt": "Shared a memory picture", "🫶 Safer Clubbing": "🫶 Safer clubbing", "IM NOTFALL": "IN AN EMERGENCY", "AUFEINANDER ACHTEN": "LOOK OUT FOR EACH OTHER", "INFOS & DRUG CHECKING": "INFO & DRUG CHECKING", "Sanität": "Ambulance", "Polizei": "Police", "Notruf EU": "EU emergency", "Notruf": "Emergency", "Giftnotruf": "Poison hotline", "Genug Wasser trinken und Pausen an der frischen Luft machen": "Drink enough water and take breaks in the fresh air", "Auf deine Crew achten – niemand geht allein heim": "Look out for your crew – nobody goes home alone", "Awareness-Team oder Personal im Club ansprechen, wenn es jemandem nicht gut geht": "Talk to the awareness team or club staff if someone isn't feeling well", "Im Notfall sofort Hilfe rufen und offen sagen, was genommen wurde": "In an emergency, call for help right away and say openly what was taken", "Anonym und kostenlos. Aktuelle Zeiten und Warnungen auf den Seiten der Angebote.": "Anonymous and free. Current hours and warnings on the services' websites.", "– Drug Checking (DIZ), Substanzwarnungen": "– drug checking (DIZ), substance warnings", "– Drug Checking & Beratung (Contact Nightlife)": "– drug checking & advice (Contact Nightlife)", "– Drug Checking (DIBS), Warnungen": "– drug checking (DIBS), warnings", "– Infos & Beratung von Party People für Party People": "– info & advice by party people for party people", "🎧 Was hörst du gern?": "🎧 What do you like to hear?", "Tipp 1–3 Sounds an – passende Partys rutschen nach oben.": "Tap 1–3 sounds – matching parties move to the top.", "✓ Fertig": "✓ Done", "Später": "Later", "Abbrechen": "Cancel", "ändern": "change", "💚 Für dich:": "💚 For you:", "FÜR DICH": "FOR YOU", "Maximal 3 – nimm erst einen raus": "Max. 3 – remove one first", "💚 Passende Partys stehen jetzt oben": "💚 Matching parties are now at the top", "Partys, die gerade laufen": "Parties happening right now", "Sag uns, wo du bist – dann siehst du die Partys in deiner Nähe.": "Tell us where you are – and see the parties near you.", "📍 Meinen Standort verwenden": "📍 Use my location", "🏠 Wohnort eingeben": "🏠 Enter my town", "📍 Standort blockiert – wähl einfach deine Region:": "📍 Location blocked – just pick your region:", "📍 Standort nicht gefunden – wähl einfach deine Region:": "📍 Location not found – just pick your region:", "Schweiz": "Switzerland", "München": "Munich", "Dieses Weekend ist durch 🥲": "This weekend is over 🥲", "Donnerstag früh kommen die nächsten Partys. Schau so lange in den Ausblick oder in deine Favoriten.": "The next parties drop on Thursday morning. Until then, check the outlook or your favourites.", "Noch nichts gemerkt – tipp auf ☆ bei einem Event.": "Nothing saved yet – tap ☆ on an event.",
   "Der Ausblick kommt mit der nächsten Ausgabe.": "Coming up arrives with the next edition.", "Die Top 3 kommen mit der nächsten Ausgabe.": "The top 3 arrive with the next edition.",
   "Jeden Donnerstag früh erscheinen hier alle Techno-Events der nächsten drei Wochenenden.": "Every Thursday morning, all techno events for the next three weekends appear here.",
   "Noch keine Favoriten": "No favourites yet", "Tippe bei einem Event auf ☆ – dann erscheint es hier mit Countdown. Gespeichert nur auf deinem Handy.": "Tap ☆ on an event – it shows up here with a countdown. Saved only on your phone.",
@@ -1169,6 +1187,7 @@ const DICT = {
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
 const REGELN = [
+  [/^📈 \+(\d+) seit gestern$/, "📈 +$1 since yesterday"], [/^🎵 Gemerkt: (.+)$/, "🎵 Saved: $1"], [/^🎶 Crew-Track von (.+)$/, "🎶 Crew track by $1"], [/^▶ anhören$/, "▶ listen"], [/^🎵 (\d+) Track-IDs?$/, "🎵 $1 track IDs"], [/^📍 Treffpunkt · /, "📍 Meeting point · "], [/^🎵 Track-IDs · /, "🎵 Track IDs · "],
   [/^🔥 (\d+) Party People gehen hin$/, "🔥 $1 party people are going"], [/^Läuft jetzt (\d+)$/, "On now $1"], [/^● noch (\d+) h ?(\d*)$/, (m, h, mi) => `● ${h} h${mi ? " " + mi : ""} left`], [/^● noch (\d+) Min\.$/, "● $1 min left"],
   [/^Hey (.+), neue Events für dich & (.+)!$/, "Hey $1, new events for you & $2!"], [/^Hey (.+), neue Events für dich!$/, "Hey $1, new events for you!"], [/^Hey Party People, neue Events für euch!$/, "Hey Party People, new events for you!"], [/^(\d+) von (\d+)$/, "$1 of $2"], [/^(\d+) kommend$/, "$1 upcoming"], [/^IN (\d+) TAGEN$/, "IN $1 DAYS"], [/^✓ Schon erlebt \((\d+)\)$/, "✓ Been there ($1)"],
   [/^🔥 (\d+) dabei$/, "🔥 $1 going"], [/^(\d+) dabei$/, "$1 going"], [/^🚗 (\d+) freie Plätze$/, "🚗 $1 free seats"], [/^🙋 (\d+) sucht Mitfahrt$/, "🙋 $1 need a ride"],
@@ -1477,10 +1496,14 @@ function crewZeile(ev) {
   const fahrtIcon = p => p.fahrt && p.fahrt.startsWith("fahre:") ? ` 🚗${p.fahrt.slice(6)}` : p.fahrt === "suche" ? " 🙋" : "";
   z.append(document.createTextNode(" " + liste.map(p => (p.ich === ichHash ? "du" : p.name) + fahrtIcon(p)).join(" · ")));
   const fahrer = liste.filter(p => p.fahrt && p.fahrt.startsWith("fahre:")), sucher = liste.filter(p => p.fahrt === "suche");
+  const tr_ = crewInfo.treff[evKey(ev)];
+  if (tr_) { const t = el("div", "treff"); t.append(el("b", "", "📍 Treffpunkt: "), document.createTextNode(tr_.wert + (tr_.name ? ` (${tr_.name})` : ""))); z.append(t); }
+  if (zusagen.has(evKey(ev))) { const tb = el("button", "treff-knopf", tr_ ? "📍 Treffpunkt ändern" : "📍 Treffpunkt festlegen"); tb.type = "button"; tb.onclick = (e) => { e.stopPropagation(); treffDialog(ev); }; z.append(tb); }
   if (fahrer.length || sucher.length) z.append(el("div", "fahrt-info", [fahrer.length ? `🚗 ${fahrer.reduce((s, p) => s + (+p.fahrt.slice(6) || 0), 0)} freie Plätze` : "", sucher.length ? `🙋 ${sucher.length} sucht Mitfahrt` : ""].filter(Boolean).join(" · ")));
   return z;
 }
 async function crewLaden() {
+  crewInfoLaden();
   if (!crew.code) { crewZusagen = {}; crewLaden.letzt = null; return; }
   const keys = [...new Set([...daten.events, ...(daten.ausblick || []), ...favoriten].map(evKey))].slice(0, 80);
   try {
@@ -1614,6 +1637,7 @@ function datenschutzZeigen() {
     ["Standort", "Wird nicht gespeichert. Für Fahrzeit und Ortsnamen gehen die Koordinaten kurz an OpenStreetMap-Dienste (OSRM, Nominatim) bzw. transport.opendata.ch."],
     ["Crew-Zusagen (freiwillig)", "Nur Spitzname, Crew-Code, Event und eine zufällige Geräte-Nummer – auf dem Server von howeverto.me. Nach dem Event automatisch gelöscht. Der Hoster führt technisch übliche Zugriffsprotokolle."],
     ["«Party People gehen hin»", "Wenn du «Ich bin dabei» tippst, zählt die App dich anonym mit: nur das Event und eine verschlüsselte Zufallsnummer (kein Name, kein Standort) auf howeverto.me. Nach dem Event automatisch gelöscht."],
+    ["Crew-Track & Treffpunkt", "Geteilte Tracks und Treffpunkte sehen nur Leute mit deinem Crew-Code. Treffpunkte werden nach dem Event gelöscht, Tracks nach 14 Tagen."],
     ["Radio-Statistik", "Damit schwache Sender ausgetauscht werden können, zählt die App anonym, welcher Sender wie viele Minuten läuft – nur Sendername und Minuten, ohne Geräte-Nummer."],
     ["Wohnort", "Wenn du einen Startort eingibst, wird der Ortsname bei Open-Meteo bzw. transport.opendata.ch gesucht und nur auf deinem Handy gespeichert."],
     ["Wetter", "Für die Vorhersage gehen nur die Koordinaten des Events an Open-Meteo – nie dein Standort."],
@@ -2075,6 +2099,8 @@ function nachtModus(t) {
   if (standort.aktiv) n.append(link("", `https://www.google.com/maps/dir/?api=1&destination=${standort.name ? encodeURIComponent(standort.name) : standort.lat + "," + standort.lon}&travelmode=driving`, "🏠 Navi nach Hause"));
   if (startBeiBasis() && t.oev_letzte && t.oev_letzte.sbb) n.append(link("", t.oev_letzte.sbb, "🚆 Verbindung im SBB-Fahrplan"));
   else if (standort.aktiv) n.append(link("", `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent([t.club, t.adresse || t.stadt].filter(Boolean).join(", "))}&destination=${standort.lat},${standort.lon}&travelmode=transit`, "🚆 ÖV-Verbindung nach Hause"));
+  if (laeuft) { const tm = el("button", "zu-gross", "🎵 Geiler Track! Merken"); tm.type = "button"; tm.style.color = "#39ff14"; tm.onclick = () => trackMerken(t); n.append(tm); }
+  if (document.body.classList.contains("zeit-sunrise")) n.append(link("", "https://www.google.com/maps/search/Fr%C3%BChst%C3%BCck/", "🥐 Frühstück in der Nähe"));
   n.append(link("", "https://www.google.com/maps/search/Taxi/", "🚕 Taxi in der Nähe"));
   n.append(link("", "https://m.uber.com/ul/?action=setPickup&pickup=my_location", "🚘 Uber öffnen"));
   const zu = el("button", "zu-gross", "✕ Nacht-Modus beenden"); zu.type = "button";
@@ -2195,7 +2221,13 @@ const ABZEICHEN = [
   ["genre", "🎧", "Genre-Hopper", "4 verschiedene Sound-Gruppen", l => new Set(l.flatMap(familien)).size >= 4],
   ["crew", "👥", "Crew-Member", "In einer Crew", () => !!crew.code],
   ["dabei", "🙋", "Zusage-König", "5× «Ich bin dabei»", () => zusagen.size >= 5],
-  ["winter", "❄️", "Winter-Party", "Open-Air bei Kälte (Nov–Feb)", l => l.some(e => e.openair && /-(11|12|01|02)-/.test(e.datum))]
+  ["winter", "❄️", "Winter-Party", "Open-Air bei Kälte (Nov–Feb)", l => l.some(e => e.openair && /-(11|12|01|02)-/.test(e.datum))],
+  ["serie", "📆", "Dauer-Raver", "3 Wochenenden in Folge", l => { const w = [...new Set(l.map(e => weKey(e)))].sort(); for (let i = 2; i < w.length; i++) if ((new Date(w[i]) - new Date(w[i - 2])) / 864e5 <= 15) return true; return false; }],
+  ["sunrise", "☀️", "Sunrise-Raver", "Am Wochenende zwischen 5 und 9 Uhr in der App", () => { try { return !!localStorage.getItem("te-sunrise"); } catch (e) { return false; } }],
+  ["trackid", "🎵", "Track-Jäger", "3 Tracks in der Party gemerkt", () => trackIds.length >= 3],
+  ["treff", "📍", "Treffpunkt-Boss", "Treffpunkt für die Crew festgelegt", () => { try { return !!localStorage.getItem("te-hat-treff"); } catch (e) { return false; } }],
+  ["dj", "🎶", "Crew-DJ", "Track mit der Crew geteilt", () => { try { return !!localStorage.getItem("te-hat-track"); } catch (e) { return false; } }],
+  ["erinnerung", "📸", "Erinnerungs-Sammler", "Erinnerungsbild geteilt", () => { try { return !!localStorage.getItem("te-hat-erinnerung"); } catch (e) { return false; } }]
 ];
 function abzeichenPruefen(stumm) {
   const l = erlebte(), hat = ABZEICHEN.filter(a => a[4](l)).map(a => a[0]);
@@ -2362,8 +2394,13 @@ function halloZeigen() {
   if (!crew.name) { h.hidden = true; return; }
   const gruss = el("span"); gruss.append(document.createTextNode("Hey "), el("b", "", crew.name), document.createTextNode(" 👋"));
   h.append(gruss);
-  if (crew.code) { const c = el("button", "", "👥 " + crew.code); c.type = "button"; c.title = "Crew"; c.onclick = () => crewDialog(null); h.append(c); }
+  if (crew.code) { const c = el("button", "", "👥 " + crew.code); c.type = "button"; c.title = "Crew"; c.onclick = () => crewDialog(null); h.append(c);
+    const tk = el("button", "", "🎶"); tk.type = "button"; tk.title = "Track mit der Crew teilen"; tk.onclick = crewTrackDialog; h.append(tk); }
   h.hidden = false;
+  let ct = document.getElementById("crew-track");
+  if (!ct) { ct = el("div", "crew-track"); ct.id = "crew-track"; h.after(ct); }
+  ct.textContent = ""; ct.hidden = !(crew.code && crewInfo.track);
+  if (!ct.hidden) { ct.append(document.createTextNode(`🎶 Crew-Track von ${crewInfo.track.name}`)); ct.append(link("", crewInfo.track.url, "▶ anhören")); }
 }
 
 // ---- Anreise-Block für Event-Karten ----
@@ -2440,6 +2477,7 @@ function eventKarte(ev, rang) {
   const titel = el("div", "titel", ev.name);
   if (zusagen.has(evKey(ev))) titel.append(el("span", "dabei-tag", "DABEI ✓"));
   else if (!rang && fuerDich(ev)) titel.append(el("span", "fuer-dich-tag", "FÜR DICH"));
+  if ((partyNeu[evKey(ev)] || 0) >= 3) titel.append(el("span", "hot-tag", "🔥 HOT"));
   k.append(titel);
   if (laeuftJetzt(ev)) oben.querySelector(".zeit").append(el("span", "noch", "● " + nochText(ev)));
   const ort = el("div", "ort", [ev.club, ev.stadt].filter(Boolean).join(" · "));
@@ -2773,7 +2811,7 @@ async function torRegion(k) {
 // ======================= PARTY PEOPLE ZÄHLER =======================
 // Anonym für alle: wer «Ich bin dabei» tippt, zählt mit. Nur Event + gehashte Zufallsnummer, nach dem Event gelöscht.
 const PARTY_URL = "https://howeverto.me/techno/dabei.php";
-let partyZahlen = {};
+let partyZahlen = {}, partyNeu = {};
 async function partyMelden(ev, an) {
   try {
     await fetch(PARTY_URL, { method: "POST", headers: { "Content-Type": "application/json" },
@@ -2787,9 +2825,9 @@ async function partyLaden() {
   try {
     const r = await fetch(`${PARTY_URL}?keys=${encodeURIComponent(keys.join(","))}`, { cache: "no-store" });
     if (!r.ok) return;
-    const j = await r.json(); const neu = j.zahlen || {};
-    if (JSON.stringify(neu) === JSON.stringify(partyZahlen)) return;
-    partyZahlen = neu; allesNeuZeichnen();
+    const j = await r.json(); const neu = j.zahlen || {}, neu24 = j.neu24 || {};
+    if (JSON.stringify([neu, neu24]) === JSON.stringify([partyZahlen, partyNeu])) return;
+    partyZahlen = neu; partyNeu = neu24; allesNeuZeichnen();
   } catch (e) {}
 }
 // bestehende Zusagen einmalig nachmelden (Zusagen von vor diesem Update)
@@ -2802,7 +2840,10 @@ function partyNachmelden() {
 function partyZeile(ev) {
   const n = partyZahlen[evKey(ev)] || 0;
   if (n < 3) return null;   // erst ab 3 – «1 geht hin» wäre eher traurig als motivierend
-  return el("div", "party-zahl", `🔥 ${n} Party People gehen hin`);
+  const z = el("div", "party-zahl", `🔥 ${n} Party People gehen hin`);
+  const neu = partyNeu[evKey(ev)] || 0;
+  if (neu >= 2) z.append(el("small", "", `📈 +${neu} seit gestern`));   // Hype-Barometer
+  return z;
 }
 
 // ======================= LÄUFT JETZT =======================
@@ -2884,6 +2925,111 @@ function saferZeigen() {
   box.append(i); box.open = offen;
 }
 
+// ======================= CREW-INFOS: Crew-Track & Treffpunkte =======================
+const CREWINFO_URL = "https://howeverto.me/techno/crewinfo.php";
+let crewInfo = { track: null, treff: {} };
+async function crewInfoLaden() {
+  if (!crew.code) { crewInfo = { track: null, treff: {} }; return; }
+  try {
+    const r = await fetch(`${CREWINFO_URL}?crew=${encodeURIComponent(crew.code)}`, { cache: "no-store" });
+    if (!r.ok) return;
+    const j = await r.json(); const neu = { track: j.track || null, treff: j.treff || {} };
+    if (JSON.stringify(neu) === JSON.stringify(crewInfo)) return;
+    crewInfo = neu; halloZeigen(); allesNeuZeichnen();
+  } catch (e) {}
+}
+async function crewInfoSenden(daten_) {
+  try {
+    const r = await fetch(CREWINFO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ crew: crew.code, name: crew.name || "" }, daten_)) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { zeigeToast("⚠️ " + (j.fehler || "Hat nicht geklappt")); return false; }
+    crewInfoLaden(); return true;
+  } catch (e) { zeigeToast("⚠️ Keine Verbindung"); return false; }
+}
+function crewTrackDialog() {
+  const f = el("div", "");
+  f.append(el("p", "", "Teil einen Track oder ein Set mit deiner Crew – alle sehen ihn oben in der App (14 Tage lang)."));
+  const i = el("input", "eingabe-gross"); i.type = "url"; i.placeholder = "https://soundcloud.com/…"; i.value = crewInfo.track ? crewInfo.track.url : "";
+  const ok = el("button", "btn dabei", "🎶 Mit Crew teilen"); ok.type = "button"; ok.style.display = "flex";
+  ok.onclick = async () => { if (await crewInfoSenden({ art: "track", wert: i.value.trim() })) { document.querySelector(".popup-hg, .popup")?.remove(); zeigeToast("🎶 Track ist bei deiner Crew"); try { localStorage.setItem("te-hat-track", "1"); } catch (e) {} } };
+  f.append(i, el("small", "", "SoundCloud, Mixcloud, YouTube, Spotify, Apple Music oder Bandcamp"), ok);
+  popup("🎶 Crew-Track", f);
+}
+function treffDialog(ev) {
+  const f = el("div", "");
+  f.append(el("p", "", "Wo und wann trifft sich die Crew? Alle aus deiner Crew sehen es auf der Karte."));
+  const i = el("input", "eingabe-gross"); i.maxLength = 80; i.placeholder = "z. B. Bahnhof Luzern, 21:30"; i.value = (crewInfo.treff[evKey(ev)] || {}).wert || "";
+  const ok = el("button", "btn dabei", "📍 Treffpunkt speichern"); ok.type = "button"; ok.style.display = "flex";
+  ok.onclick = async () => { if (await crewInfoSenden({ art: "treff", event_key: evKey(ev), datum: ev.datum, wert: i.value.trim() })) { document.querySelector(".popup-hg, .popup")?.remove(); zeigeToast(i.value.trim() ? "📍 Treffpunkt steht" : "Treffpunkt gelöscht"); try { localStorage.setItem("te-hat-treff", "1"); } catch (e) {} } };
+  f.append(i, ok);
+  popup("📍 Treffpunkt · " + ev.name, f);
+}
+
+// ======================= TRACK-IDs: «geiler Track!» merken =======================
+let trackIds = []; try { trackIds = JSON.parse(localStorage.getItem("te-tracks") || "[]"); } catch (e) {} if (!Array.isArray(trackIds)) trackIds = [];
+function trackMerken(ev) {
+  const d = new Date(), zeit = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  trackIds.push({ k: evKey(ev), name: ev.name, zeit, dj: (ev.lineup || [])[0] || "" });
+  trackIds = trackIds.slice(-60);
+  try { localStorage.setItem("te-tracks", JSON.stringify(trackIds)); } catch (e) {}
+  zeigeToast(`🎵 Gemerkt: ${zeit}`); kick(1); hihat();
+}
+function tracksVon(ev) { return trackIds.filter(t => t.k === evKey(ev)); }
+function tracksDialog(ev) {
+  const f = el("div", "");
+  f.append(el("p", "", "Deine gemerkten Momente – finde heraus, welcher Track das war:"));
+  for (const t of tracksVon(ev)) {
+    const z = el("div", "track-zeile");
+    z.append(el("b", "", "🎵 " + t.zeit));
+    const q = encodeURIComponent(`${ev.name} ${(ev.lineup || []).slice(0, 2).join(" ")}`);
+    const lk = el("span");
+    lk.append(link("", `https://www.1001tracklists.com/search/result.php?main_search=${q}`, "1001Tracklists ↗"), document.createTextNode("  "), link("", `https://www.youtube.com/results?search_query=${q}+set`, "YouTube ↗"));
+    z.append(lk); f.append(z);
+  }
+  f.append(el("p", "safer-klein", "Tipp: Frag in der Crew-Gruppe, wer den Track kennt – oder schau, ob das Set später online kommt."));
+  popup("🎵 Track-IDs · " + ev.name, f);
+}
+
+// ======================= ERINNERUNGSBILD «Wir waren dabei» =======================
+async function erinnerungsBild(t) {
+  try { await document.fonts.ready; } catch (e) {}
+  const c = leinwand(), g = c.getContext("2d"); hintergrund(g); kopfUndFuss(g);
+  g.textAlign = "center";
+  g.font = "900 120px Unbounded, sans-serif";
+  let gr = 120; while (g.measureText(tr("WIR WAREN")).width > 940 && gr > 60) { gr -= 8; g.font = `900 ${gr}px Unbounded, sans-serif`; }
+  neonText(g, tr("WIR WAREN"), 540, 470, FARBE.laser, 34);
+  neonText(g, tr("DABEI ✓"), 540, 470 + gr * 1.1, FARBE.laser, 34);
+  g.font = "900 78px Unbounded, sans-serif"; g.fillStyle = "#fff";
+  let y = 800; for (const z of zeilen(g, (t.name || "").toUpperCase(), 940).slice(0, 3)) { g.fillText(z, 540, y); y += 92; }
+  g.font = "700 46px Inter, sans-serif"; g.fillStyle = FARBE.cyan;
+  g.fillText(`${kurzDatum(t)} · ${[t.club, t.stadt].filter(Boolean).join(", ").slice(0, 40)}`, 540, y + 20);
+  if (t.bewertung) { g.font = "700 70px Inter, sans-serif"; g.fillStyle = FARBE.gelb; g.fillText("★".repeat(t.bewertung), 540, y + 120); }
+  const liste = crew.code && crewZusagen[evKey(t)];
+  const namen = liste && liste.length ? liste.map(p => p.ich === ichHash ? (crew.name || tr("ich")) : p.name) : (crew.name ? [crew.name] : []);
+  if (namen.length) {
+    g.font = "900 52px Unbounded, sans-serif"; neonText(g, crew.code ? "👥 " + crew.code : "👋", 540, y + 250, FARBE.orange, 22);
+    g.font = "700 44px 'Space Mono', monospace"; g.fillStyle = FARBE.acid; let yy = y + 330;
+    for (const z of zeilen(g, namen.join(" · "), 940).slice(0, 3)) { g.fillText(z, 540, yy); yy += 58; }
+  }
+  try { localStorage.setItem("te-hat-erinnerung", "1"); } catch (e) {}
+  await bildTeilen(c, "wir-waren-dabei.png", `${t.name} – wir waren dabei 🔥 ${location.origin}`);
+}
+
+// ======================= SUNRISE =======================
+// Wochenende 5–9 Uhr: die App bekommt Morgenrot, das Maskottchen grüsst die Sunrise-Raver
+function sunrisePruefen() {
+  const d = new Date(), h = d.getHours(), wt = d.getDay();
+  const an = h >= 5 && h < 9 && (wt === 6 || wt === 0);
+  const war = document.body.classList.contains("zeit-sunrise");
+  document.body.classList.toggle("zeit-sunrise", an);
+  if (an && !war) {
+    try { localStorage.setItem("te-sunrise", "1"); } catch (e) {}
+    setTimeout(() => maskottchenSagt(tr("Guten Morgen, Sunrise-Raver! 🌅"), 6000), 2500);
+  }
+}
+document.body.append(el("div", "sonnenaufgang"));
+sunrisePruefen(); setInterval(sunrisePruefen, 300000);
+
 // ======================= TICKETS =======================
 let tickets = [];
 function ticketsZeigen() {
@@ -2953,6 +3099,10 @@ function ticketsZeigen() {
       const bw = el("button", "bewerten", t.bewertung ? "★".repeat(t.bewertung) : "⭐ Wie war's?"); bw.type = "button";
       bw.onclick = () => bewertenDialog(t);
       info.append(bw);
+      const ak = el("div", "archiv-knoepfe");
+      const eb = el("button", "", "📸 Erinnerungsbild"); eb.type = "button"; eb.onclick = () => erinnerungsBild(t); ak.append(eb);
+      const tv = tracksVon(t); if (tv.length) { const tb = el("button", "", `🎵 ${tv.length} Track-ID${tv.length > 1 ? "s" : ""}`); tb.type = "button"; tb.onclick = () => tracksDialog(t); ak.append(tb); }
+      info.append(ak);
       det.append(z);
     }
     liste.append(det);

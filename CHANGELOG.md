@@ -1,5 +1,15 @@
 # Changelog – Techno Events
 
+## v1.59.0 – 01.12.2026
+- 🔥 Hype-Barometer: «📈 +5 seit gestern» beim Party-People-Zähler, ab 3 neuen Zusagen in 24 Std. bekommt das Event «🔥 HOT»
+- 🎶 Crew-Track: über 🎶 oben einen SoundCloud-/YouTube-/Spotify-Link mit der Crew teilen – alle sehen ihn 14 Tage oben
+- 📍 Treffpunkt: bei Events mit Crew-Zusage Ort und Zeit festlegen, die ganze Crew sieht ihn auf der Karte
+- 🎵 Track-IDs: im Nacht-Modus «Geiler Track! Merken» – danach bei «Schon erlebt» mit Suche auf 1001Tracklists/YouTube
+- 📸 Erinnerungsbild «Wir waren dabei» mit Event, Bewertung und allen Crew-Namen zum Teilen
+- 🌅 Sunrise-Modus: am Wochenende 5–9 Uhr Morgenrot, Gruss vom Maskottchen, im Nacht-Modus «Frühstück in der Nähe»
+- 🎖 6 neue Abzeichen: Dauer-Raver, Sunrise-Raver, Track-Jäger, Treffpunkt-Boss, Crew-DJ, Erinnerungs-Sammler
+- Server: neue crewinfo.php, neue dabei.php
+
 ## v1.58.4 – 01.12.2026
 - ⚡ Performance: Kommen Wetter, Zähler und Standort fast gleichzeitig, wird die Seite nur noch einmal pro Bild neu gezeichnet statt mehrmals hintereinander (weniger Ruckeln beim Start)
 

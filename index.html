@@ -708,6 +708,25 @@
       linear-gradient(calc(-12deg + var(--sa)), transparent 49.6%, rgba(240,240,255,.9) 50%, transparent 50.4%),
       radial-gradient(ellipse at 50% 60%, rgba(110,90,255,.3), transparent 75%);
     animation: sternDreh 3.75s ease-in-out infinite alternate; }
+  /* Aus deinen Laser-Fotos: Seiten-Fächer (feine Laser nach links und rechts), Zickzack-Laser mit Moving-Heads, bunter Laser-Stern */
+  body.szene-seitenfaecher .lichtshow { background:
+      repeating-conic-gradient(from calc(240deg + var(--sa)) at 50% 50%, color-mix(in srgb, var(--fc, #00e5ff) 90%, #fff) 0 .35deg, transparent .55deg 4.5deg) 0 0 / 100% 100%,
+      radial-gradient(circle at 50% 50%, #fff 0 .6%, transparent 3%),
+      radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--fc, #00e5ff) 30%, transparent), transparent 65%);
+    -webkit-mask: conic-gradient(from 0deg at 50% 50%, transparent 0 62deg, #000 68deg 112deg, transparent 118deg 242deg, #000 248deg 292deg, transparent 298deg);
+    mask: conic-gradient(from 0deg at 50% 50%, transparent 0 62deg, #000 68deg 112deg, transparent 118deg 242deg, #000 248deg 292deg, transparent 298deg); animation: sternDreh 1.875s ease-in-out infinite alternate; }
+  body.szene-zickzack .lichtshow { background:
+      linear-gradient(calc(18deg + var(--k)), transparent 49.8%, rgba(255,40,200,1) 50%, transparent 50.35%) 0 0 / 50% 100% no-repeat,
+      linear-gradient(calc(-18deg - var(--k)), transparent 49.8%, rgba(255,40,200,1) 50%, transparent 50.35%) 100% 0 / 50% 100% no-repeat,
+      linear-gradient(calc(150deg + var(--k)), transparent 47%, rgba(0,240,255,.55) 49%, transparent 51%),
+      linear-gradient(calc(30deg - var(--k)), transparent 47%, rgba(0,240,255,.45) 49%, transparent 51%),
+      radial-gradient(ellipse at 50% 60%, rgba(120,60,255,.45), transparent 75%);
+    animation: kreuzSchwenk 1.875s ease-in-out infinite alternate; }
+  body.szene-regenbogen .lichtshow { background:
+      radial-gradient(circle at var(--sx) 42%, #fff 0 .9%, rgba(255,255,255,.7) 2%, transparent 7%),
+      repeating-conic-gradient(from var(--sa) at var(--sx) 42%, #39ff14 0 .45deg, transparent .6deg 7deg, #ff2a6d 7deg 7.45deg, transparent 7.6deg 14deg, #5a8cff 14deg 14.45deg, transparent 14.6deg 21deg),
+      radial-gradient(ellipse at var(--sx) 42%, rgba(255,40,160,.35), transparent 70%);
+    animation: sternDreh 1.875s ease-in-out infinite alternate; }
   body.szene-uv .lichtshow { background: radial-gradient(ellipse at 50% 30%, rgba(130,0,255,.42), rgba(90,0,200,.25) 55%, rgba(60,0,140,.18)); animation: uvAtmen 3.75s ease-in-out infinite alternate; }
   @keyframes uvAtmen { to { opacity: .65; } }
   body.szene-uv .wrap { --glow-staerke: 1; }
@@ -1059,7 +1078,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.63.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.64.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -3813,19 +3832,20 @@ function clubStufeSetzen() { const st = clubStufe(), b = document.body.classList
 // ======================= LICHTSHOW WIE EIN LICHT-JOCKEY =======================
 // Statt zufälliger Szenen: Phrasen wie in der Musik. Pro Phrase EINE Farbe.
 // Groove (Wash ↔ Strahlen-Fächer) → manchmal Breakdown → Build-up (Fächer schnell, Röhren, Strobo) → DROP (Schwarz, Blinder) → neue Farbe
-const SHOW_FARBEN = [["#5a6bff", "violett"], ["#a64dff", "violett"], ["#ff1e3c", "rotraum"], ["#d6e4ff", "roehren"], ["#00e5ff", "violett"], ["#ffaa33", "amber"], ["#ff10f0", "rotraum"]];
+const SHOW_FARBEN = [["#5a6bff", "violett"], ["#a64dff", "violett"], ["#ff1e3c", "rotraum"], ["#d6e4ff", "roehren"], ["#00e5ff", "violett"], ["#ffaa33", "amber"], ["#ff10f0", "rotraum"], ["#39ff14", "gruen"]];
 const show = { farbe: 0, schritte: [], pos: 0 };
 function showFarbe() { const [fc] = SHOW_FARBEN[show.farbe]; document.body.style.setProperty("--fc", fc); }
 function showPlanen(stufe) {
   const wash = SHOW_FARBEN[show.farbe][1];
   if (stufe === 1) return [["warm", 4], ["amber", 4], ["violett", 4], ["konturen", 4]];
-  const muster = [["faecher", "laserstern"], ["kreuz", "faecher"], ["laserstern", "flaeche"], ["flaeche", "kreuz"]][Math.floor(Math.random() * 4)];
+  const MUSTER = [["faecher", "laserstern"], ["kreuz", "faecher"], ["laserstern", "flaeche"], ["flaeche", "kreuz"], ["seitenfaecher", "zickzack"], ["regenbogen", "seitenfaecher"], ["zickzack", "laserstern"]];
+  const muster = MUSTER[Math.floor(Math.random() * MUSTER.length)];
   const groove = [[wash, 2], [muster[0], 2], [muster[1], 2], ["kreuz", 1], [muster[0], 1]];
   if (stufe === 2) return [...groove, ["konturen", 2], ["laserstern", 2]];
   const plan = [...groove, ["flaeche", 2], [wash, 2]];
   if (Math.random() < .35) plan.push(["dunkel", 1], ["violett", 3]);                // Breakdown: kurz Ruhe im Dunst
   plan.push(["faecher-schnell", 2], ["roehren", 1], ["faecher-schnell", 1], ["strobo", 1]);   // Build-up
-  plan.push(["dunkel", .5], ["blinder", 1], ["faecher-schnell", 1]);                 // DROP
+  plan.push(["dunkel", .5], ["blinder", 1], [Math.random() < .5 ? "regenbogen" : "faecher-schnell", 1]);   // DROP
   return plan;
 }
 function szeneWeiter() {

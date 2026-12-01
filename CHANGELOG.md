@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.64.0 – 01.12.2026
+- 🪩 Neue Laser-Looks aus deinen Fotos: Seiten-Fächer (feine Laser vom Mittelpunkt nach links und rechts), Zickzack-Laser in Pink mit Cyan-Moving-Heads, bunter Laser-Stern (Grün, Pink, Blau) – der kommt jetzt auch manchmal beim Drop
+- Grün als Phrasen-Farbe dazu
+
 ## v1.63.0 – 01.12.2026
 - 🪩 Neue Looks aus dem Hallen-Video: Laser-Stern (feine Strahlen aus einem hellen Punkt, der wandert), weisse Kreuz-Strahlen (schwenken im Takt), Laser-Fläche von der Seite mit einzelnem weissem Strahl
 - Blau als Hallen-Farbe dazu; der Groove mischt pro Phrase zwei Looks plus Kreuz-Strahlen – abwechslungsreich, aber immer in einer Farbe

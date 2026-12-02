@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.67.4 – 02.12.2026
+- Weekend-Countdown zentriert, Untertitel kürzer («Fr 20:00 · neue Partys ab Do.») – passt jetzt in eine Zeile
+
 ## v1.67.3 – 02.12.2026
 - Fix: Der neue 📸-Knopf «Mein Moment» lag halb verdeckt hinter dem Maskottchen und sah aus wie ein zweites Maskottchen – sitzt jetzt links daneben
 

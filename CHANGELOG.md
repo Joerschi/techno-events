@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.67.2 – 02.12.2026
+- Fix: «Geister-Kopfhörer» hinter dem Maskottchen beim Wippen (Grafik-Filter auf dem animierten Bild hinterliess auf manchen Android-Handys einen alten Bildstand) – Leuchten jetzt als eigene Ebene dahinter
+
 ## v1.67.1 – 02.12.2026
 - Party-Modus ohne Startort: statt dass «Navi nach Hause» und «ÖV nach Hause» einfach fehlen, gibt es jetzt «🏠 Heimweg planen – Startort festlegen»; Knopf heisst «Party-Modus beenden»
 

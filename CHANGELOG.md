@@ -1,5 +1,12 @@
 # Changelog – Techno Events
 
+## v1.67.0 – 02.12.2026
+- 🙌 Crowd-Silhouette: im Club-Modus unten eine dunkle Menge mit erhobenen Händen, die im Takt wippt – bei Blinder/Strobo angestrahlt
+- 🌫 CO₂-Kanonen: beim Drop schiessen links und rechts weisse Nebelsäulen hoch
+- 📸 «Mein Moment»: Knopf im Club-Modus – Neon-Bild mit Uhrzeit, Laserstrahlen in der aktuellen Farbe und Event bzw. Sender, für die Story
+- 🎧 Crew-Radio: die Crew sieht, welchen Sender du hörst («🎧 Bassi: TEKnival») und kann mit einem Tipp mithören (neue crewinfo.php)
+- 🎬 Party Wrapped: im Party-Jahr als Story-Folien wie bei Spotify – antippen zum Weiterblättern, am Ende teilen
+
 ## v1.66.0 – 02.12.2026
 - 🪩 Aus dem Warehouse-Video (Charlotte de Witte): Laser-Netz über der Crowd – einfarbig in Weiss oder Rot, schwenkt langsam; Duo-Fächer in Pink und Cyan vom Boden nach oben; Weiss als eigene Phrasen-Farbe
 - Countdown zeigt zwischen zwei Ausgaben «neue Partys kommen Donnerstag früh» statt «0 Partys»

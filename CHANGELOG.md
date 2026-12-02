@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.67.3 – 02.12.2026
+- Fix: Der neue 📸-Knopf «Mein Moment» lag halb verdeckt hinter dem Maskottchen und sah aus wie ein zweites Maskottchen – sitzt jetzt links daneben
+
 ## v1.67.2 – 02.12.2026
 - Fix: «Geister-Kopfhörer» hinter dem Maskottchen beim Wippen (Grafik-Filter auf dem animierten Bild hinterliess auf manchen Android-Handys einen alten Bildstand) – Leuchten jetzt als eigene Ebene dahinter
 

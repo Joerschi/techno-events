@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.66.0 – 02.12.2026
+- 🪩 Aus dem Warehouse-Video (Charlotte de Witte): Laser-Netz über der Crowd – einfarbig in Weiss oder Rot, schwenkt langsam; Duo-Fächer in Pink und Cyan vom Boden nach oben; Weiss als eigene Phrasen-Farbe
+- Countdown zeigt zwischen zwei Ausgaben «neue Partys kommen Donnerstag früh» statt «0 Partys»
+
 ## v1.65.0 – 01.12.2026
 - ⏳ Weekend-Countdown oben (Mo–Fr): Tage/Stunden/Minuten bis Freitag 20 Uhr, «Bald ist Weekend» → «Fast Weekend!» → «Heute geht's los!»
 - 🌙 «Heute Nacht» (Fr/Sa ab 18 Uhr): grosse Karte mit der Party des Abends (dein Favorit/Zusage, sonst Top 3, Hype oder «Für dich») mit Poster, Fahrzeit, «Ich bin dabei» und «Zur Party»

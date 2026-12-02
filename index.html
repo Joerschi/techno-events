@@ -1153,7 +1153,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.67.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.67.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1316,7 +1316,7 @@ const DICT = {
   "📸 Als Bild teilen": "📸 Share as image", "📸 Dein Bild": "📸 Your image", "⬇ Bild speichern": "⬇ Save image", "Speichern und dann als WhatsApp-Status oder Instagram-Story posten.": "Save it, then post it as a WhatsApp status or Instagram story.",
   "Hör dir vorher an, wer spielt – und tipp auf 🤍, um einem DJ zu folgen:": "Listen to who's playing – and tap 🤍 to follow a DJ:", "Kurze Notiz (z. B. bestes Set ever!)": "Short note (e.g. best set ever!)",
   "🌙 Letzter Zug heim": "🌙 Last train home", "🌅 Erster Zug am Morgen": "🌅 First train in the morning", "🚇 ÖV": "🚇 Public transport", "🏁 Ende": "🏁 End", "👥 Crew": "👥 Crew", "🏠 Navi nach Hause": "🏠 Navi home",
-  "🚆 Verbindung im SBB-Fahrplan": "🚆 Connection in the SBB timetable", "🚆 ÖV-Verbindung nach Hause": "🚆 Public transport home", "🚕 Taxi in der Nähe": "🚕 Taxi nearby", "🚘 Uber öffnen": "🚘 Open Uber", "✕ Nacht-Modus beenden": "✕ Exit night mode",
+  "🚆 Verbindung im SBB-Fahrplan": "🚆 Connection in the SBB timetable", "🚆 ÖV-Verbindung nach Hause": "🚆 Public transport home", "🏠 Heimweg planen – Startort festlegen": "🏠 Plan the way home – set your start point", "🚕 Taxi in der Nähe": "🚕 Taxi nearby", "🚘 Uber öffnen": "🚘 Open Uber", "✕ Party-Modus beenden": "✕ Exit party mode",
   "★ Favorit – nur auf deinem Handy gespeichert": "★ Favourite – saved only on your phone", "Aus den Favoriten entfernt": "Removed from favourites", "★ Deine Tickets sind jetzt deine Favoriten": "★ Your tickets are now your favourites",
   "✓ Aktualisiert": "✓ Updated", "Keine Verbindung – zeige gespeicherte Daten": "No connection – showing saved data", "✓ Link kopiert – ab in den Crew-Chat!": "✓ Link copied – off to the crew chat!",
   "✓ Text kopiert – falls WhatsApp nicht aufgeht: öffnen & einfügen": "✓ Text copied – if WhatsApp doesn't open: open it & paste", "WhatsApp öffnet sich …": "Opening WhatsApp …",
@@ -2251,11 +2251,16 @@ function nachtModus(t) {
   if (standort.aktiv) n.append(link("", `https://www.google.com/maps/dir/?api=1&destination=${standort.name ? encodeURIComponent(standort.name) : standort.lat + "," + standort.lon}&travelmode=driving`, "🏠 Navi nach Hause"));
   if (startBeiBasis() && t.oev_letzte && t.oev_letzte.sbb) n.append(link("", t.oev_letzte.sbb, "🚆 Verbindung im SBB-Fahrplan"));
   else if (standort.aktiv) n.append(link("", `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent([t.club, t.adresse || t.stadt].filter(Boolean).join(", "))}&destination=${standort.lat},${standort.lon}&travelmode=transit`, "🚆 ÖV-Verbindung nach Hause"));
+  if (!standort.aktiv) {   // ohne Startort gibt es kein «nach Hause» – darum hier direkt festlegen
+    const hw = el("button", "zu-gross", "🏠 Heimweg planen – Startort festlegen"); hw.type = "button"; hw.style.color = "#00f0ff";
+    hw.onclick = () => { n.remove(); standortDialog(); };
+    n.append(hw);
+  }
   if (laeuft) { const tm = el("button", "zu-gross", "🎵 Geiler Track! Merken"); tm.type = "button"; tm.style.color = "#39ff14"; tm.onclick = () => trackMerken(t); n.append(tm); }
   if (document.body.classList.contains("zeit-sunrise")) n.append(link("", "https://www.google.com/maps/search/Fr%C3%BChst%C3%BCck/", "🥐 Frühstück in der Nähe"));
   n.append(link("", "https://www.google.com/maps/search/Taxi/", "🚕 Taxi in der Nähe"));
   n.append(link("", "https://m.uber.com/ul/?action=setPickup&pickup=my_location", "🚘 Uber öffnen"));
-  const zu = el("button", "zu-gross", "✕ Nacht-Modus beenden"); zu.type = "button";
+  const zu = el("button", "zu-gross", "✕ Party-Modus beenden"); zu.type = "button";
   zu.onclick = () => n.remove();
   n.append(zu);
   document.body.append(n);

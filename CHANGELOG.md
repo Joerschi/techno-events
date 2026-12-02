@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.67.1 – 02.12.2026
+- Party-Modus ohne Startort: statt dass «Navi nach Hause» und «ÖV nach Hause» einfach fehlen, gibt es jetzt «🏠 Heimweg planen – Startort festlegen»; Knopf heisst «Party-Modus beenden»
+
 ## v1.67.0 – 02.12.2026
 - 🙌 Crowd-Silhouette: im Club-Modus unten eine dunkle Menge mit erhobenen Händen, die im Takt wippt – bei Blinder/Strobo angestrahlt
 - 🌫 CO₂-Kanonen: beim Drop schiessen links und rechts weisse Nebelsäulen hoch

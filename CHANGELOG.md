@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.68.0 – 02.12.2026
+- 📰 Live-Laufleiste: statt nur Genres läuft oben, was gerade los ist – «● Läuft gerade», «🌙 Heute» mit Startzeiten, Top 3, 🔥 Hot, Daydance, Anzahl Partys, Tage bis zum Weekend, 📻 On Air und Crew-Track – in zufälliger Reihenfolge, dazwischen Genres; aktualisiert sich alle 2 Minuten
+
 ## v1.67.4 – 02.12.2026
 - Weekend-Countdown zentriert, Untertitel kürzer («Fr 20:00 · neue Partys ab Do.») – passt jetzt in eine Zeile
 

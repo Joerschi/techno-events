@@ -11,5 +11,21 @@
 {"name": "Trübsee", "adresse": "Trübsee, 6390 Engelberg (Gondel ab Talstation Titlis)", "stadt": "Engelberg", "lat": 46.816036, "lon": 8.39561, "auto_km": 27, "auto_min": 33, "oev_halt": "Engelberg"},
 {"name": "Club Bellevue", "adresse": "Rämistrasse 6, 8001 Zürich", "stadt": "Zürich", "lat": 47.3674891, "lon": 8.5460956, "auto_km": 72, "auto_min": 64, "oev_halt": "Zürich HB"},
 {"name": "Kaufleuten", "adresse": "Pelikanstrasse 18, 8001 Zürich", "stadt": "Zürich", "lat": 47.3716325, "lon": 8.5363568, "auto_km": 73, "auto_min": 65, "oev_halt": "Zürich HB"},
-{"name": "Mountain Lodge Trübsee", "adresse": "Trübsee, 6390 Engelberg (Gondel ab Talstation Titlis)", "stadt": "Engelberg", "lat": 46.816036, "lon": 8.39561, "auto_km": 27, "auto_min": 33, "oev_halt": "Engelberg"}
+{"name": "Mountain Lodge Trübsee", "adresse": "Trübsee, 6390 Engelberg (Gondel ab Talstation Titlis)", "stadt": "Engelberg", "lat": 46.816036, "lon": 8.39561, "auto_km": 27, "auto_min": 33, "oev_halt": "Engelberg"},
+{"name": "Kino Roland", "adresse": "Langstrasse 111, 8004 Zürich", "stadt": "Zürich", "lat": 47.378, "lon": 8.5268, "auto_km": 74, "auto_min": 66, "oev_halt": "Zürich Langstrasse"},
+{"name": "Rote Fabrik", "adresse": "Seestrasse 395, 8038 Zürich", "stadt": "Zürich", "lat": 47.3433, "lon": 8.5363, "auto_km": 73, "auto_min": 64, "oev_halt": "Zürich Rote Fabrik"},
+{"name": "Photobastei", "adresse": "Sihlquai 125, 8005 Zürich", "stadt": "Zürich", "lat": 47.382, "lon": 8.5357, "auto_km": 74, "auto_min": 66, "oev_halt": "Zürich HB"},
+{"name": "Kraftwerk", "adresse": "Selnaustrasse 25, 8001 Zürich", "stadt": "Zürich", "lat": 47.3707, "lon": 8.5314, "auto_km": 73, "auto_min": 65, "oev_halt": "Zürich Selnau"},
+{"name": "X-Tra (Limmathaus)", "adresse": "Limmatstrasse 118, 8005 Zürich", "stadt": "Zürich", "lat": 47.3846, "lon": 8.532, "auto_km": 74, "auto_min": 66, "oev_halt": "Zürich Limmatplatz"},
+{"name": "Amboss Rampe", "adresse": "Zollstrasse 80, 8005 Zürich", "stadt": "Zürich", "lat": 47.3812, "lon": 8.5328, "auto_km": 74, "auto_min": 66, "oev_halt": "Zürich HB"},
+{"name": "Hallenstadion", "adresse": "Wallisellenstrasse 45, 8050 Zürich", "stadt": "Zürich", "lat": 47.4107, "lon": 8.5559, "auto_km": 80, "auto_min": 70, "oev_halt": "Zürich Oerlikon"},
+{"name": "Elysia", "adresse": "Frankfurt-Strasse 36, 4142 Münchenstein", "stadt": "Basel", "lat": 47.5268, "lon": 7.611, "auto_km": 116, "auto_min": 94, "oev_halt": "Münchenstein, Dreispitz"},
+{"name": "Bernexpo Halle", "adresse": "Mingerstrasse 6, 3014 Bern", "stadt": "Bern", "lat": 46.959, "lon": 7.466, "auto_km": 112, "auto_min": 82, "oev_halt": "Bern, Guisanplatz Expo"},
+{"name": "D! Club", "adresse": "Place Centrale 4, 1003 Lausanne", "stadt": "Lausanne", "lat": 46.5214, "lon": 6.6312, "auto_km": 210, "auto_min": 140, "oev_halt": "Lausanne-Flon"},
+{"name": "VERVE Festival Andermatt", "adresse": "Parkplatz Eiboden, 6490 Andermatt", "stadt": "Andermatt", "lat": 46.6357, "lon": 8.594, "auto_km": 55, "auto_min": 50, "oev_halt": "Andermatt"},
+{"name": "Kiosk Luzern", "adresse": "Baselstrasse 42, 6003 Luzern", "stadt": "Luzern", "lat": 47.0505, "lon": 8.2965, "auto_km": 25, "auto_min": 24, "oev_halt": "Luzern, Kreuzstutz"},
+{"name": "Lido Beach House", "adresse": "Lidostrasse 6a, 6006 Luzern", "stadt": "Luzern", "lat": 47.0525, "lon": 8.336, "auto_km": 22, "auto_min": 22, "oev_halt": "Luzern, Verkehrshaus"},
+{"name": "Südpol", "adresse": "Arsenalstrasse 28, 6010 Kriens", "stadt": "Kriens", "lat": 47.0357, "lon": 8.2893, "auto_km": 22, "auto_min": 22, "oev_halt": "Kriens, Mattenhof"},
+{"name": "Kopfklang Club", "adresse": "Emmenweidstrasse 20, 6020 Emmenbrücke", "stadt": "Emmen", "lat": 47.08, "lon": 8.277, "auto_km": 29, "auto_min": 27, "oev_halt": "Emmenbrücke"},
+{"name": "Musikzentrum Sedel", "adresse": "Sedelstrasse, 6020 Emmenbrücke", "stadt": "Luzern", "lat": 47.0728, "lon": 8.2985, "auto_km": 27, "auto_min": 26, "oev_halt": "Luzern, Sedel"}
 ]

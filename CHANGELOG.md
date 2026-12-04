@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.68.7 – 04.12.2026
+- WhatsApp-Text «ICH BIN DABEI!» ohne Sternchen (im Status wurden die *…* sichtbar).
+
 ## v1.68.6 – 04.12.2026
 - «✓ Dabei · in WhatsApp teilen» teilt jetzt ein Neon-Bild «ICH BIN DABEI!» (passt in Chat und WhatsApp-Status) statt nur Text.
 - 🗓️ statt 📅 in WhatsApp-Texten (📅 zeigte fix «FEB 24»).

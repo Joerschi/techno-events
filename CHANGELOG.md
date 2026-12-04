@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.68.2 – 04.12.2026
+- Fix Crew: Zusagen, die nur auf dem Handy gespeichert waren (z. B. vor dem Crew-Beitritt getippt), werden jetzt automatisch an die Crew nachgemeldet – vorher sah die Crew sie nie
+
 ## v1.68.1 – 02.12.2026
 - 🌈 Neon-Scrollbalken rechts (Grün → Cyan → Pink → Orange) am Computer/Tablet; auf dem Handy eine leuchtende Fortschrittsleiste in denselben Farben, die beim Scrollen aufleuchtet
 

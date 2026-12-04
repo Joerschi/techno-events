@@ -1166,7 +1166,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.68.5<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.68.6<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1341,7 +1341,7 @@ const DICT = {
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "🙋 *Ich bin dabei!*": "🙋 *I'm in!*", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 *Ich bin dabei!*": "🙋 *I'm in!*", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -1391,7 +1391,7 @@ function trKnoten(root) {
   for (const a of ["placeholder", "title", "aria-label"]) if (root.hasAttribute && root.hasAttribute(a)) { const v = tr(root.getAttribute(a)); if (v !== root.getAttribute(a)) root.setAttribute(a, v); }
   for (const k of root.childNodes) trKnoten(k);
 }
-REGELN.push([/^(📅 .*?) ab (\d)/, "$1 from $2"], [/ zu Fuss$/, " walk"], [/wenige Min\.?/, "a few min"], [/ · ca\. /, " · approx. "]);
+REGELN.push([/^((?:📅|🗓️) .*?) ab (\d)/, "$1 from $2"], [/ zu Fuss$/, " walk"], [/wenige Min\.?/, "a few min"], [/ · ca\. /, " · approx. "]);
 Object.assign(DICT, {
   "Erstes Event": "First event", "1 Event erlebt": "1 event attended", "Stammgast": "Regular", "5 Events erlebt": "5 events attended", "Party-Legende": "Party legend", "10 Events erlebt": "10 events attended",
   "Gipfel-Party": "Summit party", "2 Events über 1500 m": "2 events above 1500 m", "3 Events mit Start vor 16 Uhr": "3 events starting before 4 pm", "Afterhour-König": "Afterhour king",
@@ -1554,7 +1554,7 @@ function eventLink(ev) { return GUIDE_URL + "?e=" + encodeURIComponent(linkKey(e
 function whatsappLink(ev) {
   const text = [
     `🔊 *${ev.name}*`,
-    `📅 ${kurzDatum(ev)}${ev.start ? " ab " + ev.start : ""}${ev.club ? " · " + ev.club : ""}${ev.stadt ? ", " + ev.stadt : ""}`,
+    `🗓️ ${kurzDatum(ev)}${ev.start ? " ab " + ev.start : ""}${ev.club ? " · " + ev.club : ""}${ev.stadt ? ", " + ev.stadt : ""}`,
     ev.lineup && ev.lineup.length ? "🎧 " + ev.lineup.slice(0, 5).join(" · ") : "",
     "",
     "Wer kommt mit? 🔥",
@@ -1569,7 +1569,7 @@ function dabeiLink(ev) {
   const text = [
     `🙋 *Ich bin dabei!*`,
     `🔊 ${ev.name}`,
-    `📅 ${kurzDatum(ev)}${ev.start ? " ab " + ev.start : ""}${ev.club ? " · " + ev.club : ""}${ev.stadt ? ", " + ev.stadt : ""}`,
+    `🗓️ ${kurzDatum(ev)}${ev.start ? " ab " + ev.start : ""}${ev.club ? " · " + ev.club : ""}${ev.stadt ? ", " + ev.stadt : ""}`,
     "",
     "Wer kommt noch mit? 🔥",
     "",
@@ -1606,7 +1606,7 @@ function aktionen(ev, mitTicket) {
   const crewBox = crewZeile(ev);
   if (crewBox) box.append(crewBox);
   let d;
-  if (ja) d = waKnopf("btn dabei ja", dabeiLink(ev), "✓ Dabei · in WhatsApp teilen");
+  if (ja) { d = waKnopf("btn dabei ja", dabeiLink(ev), "✓ Dabei · in WhatsApp teilen"); if (bildTeilenMoeglich()) d.onclick = (e) => { e.preventDefault(); storyTeilen(ev, true); }; }
   else { d = el("button", "btn dabei", "🙋 Ich bin dabei"); d.onclick = () => zusageStarten(ev); }
   if (ja) {
     const weg = el("button", "weg", "✕");
@@ -1735,6 +1735,7 @@ async function zusageStarten(ev) {
 function nurWhatsApp(ev) {
   zusagen.add(evKey(ev)); setSpeichern("te-dabei", zusagen); partyMelden(ev, true); favHinzu(ev); konfetti();
   const l = dabeiLink(ev);
+  if (bildTeilenMoeglich()) { storyTeilen(ev, true); setTimeout(allesNeuZeichnen, 400); return; }   // Bild passt in Chat UND Status
   try { navigator.clipboard.writeText(waText(l)); } catch (e) {}
   location.href = waApp(l);
   setTimeout(allesNeuZeichnen, 400);
@@ -2349,11 +2350,20 @@ async function bildTeilen(canvas, name, text) {
   f.append(img, el("p", "", "Speichern und dann als WhatsApp-Status oder Instagram-Story posten."), a);
   popup("📸 Dein Bild", f);
 }
-async function storyTeilen(ev) {
+async function storyTeilen(ev, dabei) {
   try { await document.fonts.ready; } catch (e) {}
   const c = leinwand(), g = c.getContext("2d"); hintergrund(g); kopfUndFuss(g);
   const tage = tageBis(ev);
   g.textAlign = "center";
+  if (dabei) {   // «Ich bin dabei» als Status-Bild: Maskottchen-Pose als Emoji, grosses Neon
+    g.font = "120px sans-serif"; g.fillText("🙋", 540, 420);
+    g.font = "900 96px Unbounded, sans-serif"; neonText(g, tr("ICH BIN"), 540, 600, "#ffffff", 22);
+    let gd = 210; const dt = tr("DABEI!"); g.font = `900 ${gd}px Unbounded, sans-serif`;
+    while (g.measureText(dt).width > 940 && gd > 90) { gd -= 10; g.font = `900 ${gd}px Unbounded, sans-serif`; }
+    neonText(g, dt, 540, 800, FARBE.acid, 40);
+    g.font = "800 52px Inter, sans-serif"; g.fillStyle = FARBE.gelb;
+    g.fillText(tage <= 0 ? tr("HEUTE NACHT") : tage === 1 ? tr("MORGEN") : `${tr("IN")} ${tage} ${tr("TAGEN")}`, 540, 900);
+  } else {
   g.font = "800 64px Inter, sans-serif"; g.fillStyle = "#fff";
   g.fillText(tage <= 0 ? "" : tr("NOCH"), 540, 470);
   const grossText = tage <= 0 ? tr("HEUTE") : String(tage);
@@ -2362,6 +2372,7 @@ async function storyTeilen(ev) {
   neonText(g, grossText, 540, tage <= 0 ? 640 + gr / 4 : 760, FARBE.gelb, 40);
   g.font = "900 80px Unbounded, sans-serif";
   if (tage > 0) neonText(g, tage === 1 ? "TAG" : "TAGE", 540, 870, FARBE.gelb, 24);
+  }
   g.font = "900 82px Unbounded, sans-serif"; g.fillStyle = "#fff";
   let y = 1060;
   for (const z of zeilen(g, String(ev.name).toUpperCase(), 940).slice(0, 3)) { neonText(g, z, 540, y, "#ffffff", 18); y += 96; }
@@ -2373,7 +2384,7 @@ async function storyTeilen(ev) {
     for (const z of zeilen(g, ev.lineup.slice(0, 5).join(" · "), 940).slice(0, 3)) { g.fillText(z, 540, yy); yy += 56; }
   }
   g.font = "900 64px Unbounded, sans-serif"; neonText(g, "WER KOMMT MIT? 🔥", 540, 1690, FARBE.orange, 26);
-  bildTeilen(c, "techno-events-story.png", `${ev.name} – wer kommt mit? 🔥 ${eventLink(ev)}`);
+  bildTeilen(c, dabei ? "ich-bin-dabei.png" : "techno-events-story.png", dabei ? `🙋 ${tr("Ich bin dabei")}: ${ev.name} – ${tr("wer kommt mit?")} 🔥 ${eventLink(ev)}` : `${ev.name} – wer kommt mit? 🔥 ${eventLink(ev)}`);
 }
 
 // ---- Party bewerten (nur auf dem Handy) ----

@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.68.6 – 04.12.2026
+- «✓ Dabei · in WhatsApp teilen» teilt jetzt ein Neon-Bild «ICH BIN DABEI!» (passt in Chat und WhatsApp-Status) statt nur Text.
+- 🗓️ statt 📅 in WhatsApp-Texten (📅 zeigte fix «FEB 24»).
+
 ## v1.68.5 – 04.12.2026
 - Datum gut lesbar: Top-3-Karten zeigen jetzt «SA 5.12. · 15:00» statt nur der Uhrzeit; Datum oben im Poster grösser
 

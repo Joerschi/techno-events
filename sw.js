@@ -1,7 +1,7 @@
 // Service Worker: macht Techno Events installierbar und offline nutzbar.
 // Daten (JSON) immer zuerst frisch aus dem Netz, sonst aus dem Speicher.
 // Seite (HTML) ebenfalls frisch aus dem Netz; Icons aus dem Speicher.
-const CACHE = "techno-events-v1.68.3";
+const CACHE = "techno-events-v1.68.4";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fonts/unbounded-latin-900-normal.woff2", "fonts/space-mono-latin-700-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-700-normal.woff2"];
 
 self.addEventListener("install", (e) => {

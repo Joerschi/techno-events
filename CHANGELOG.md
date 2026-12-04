@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.68.4 – 04.12.2026
+- Fix Crew & Zähler (eigentliche Ursache): Ein Event mit Apostroph im Namen («New Year's RE:BACK») liess den Server die ganze Crew-Abfrage ablehnen – darum sah niemand Zusagen und Mitfahrten. Solche Schlüssel werden jetzt aussortiert (App) bzw. übersprungen (Server)
+
 ## v1.68.3 – 04.12.2026
 - Fix Crew: «Ich fahre» / «Suche Mitfahrt» kam nicht an, wenn die Zusage nur auf dem Handy gespeichert war – die App meldet die Zusage jetzt zuerst nach, dann die freien Plätze
 

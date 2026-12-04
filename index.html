@@ -1166,7 +1166,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.68.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.68.4<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1667,7 +1667,8 @@ function crewZeile(ev) {
 async function crewLaden() {
   crewInfoLaden();
   if (!crew.code) { crewZusagen = {}; crewLaden.letzt = null; return; }
-  const keys = [...new Set([...daten.events, ...(daten.ausblick || []), ...favoriten].map(evKey))].slice(0, 80);
+  // Schlüssel mit Anführungszeichen (z. B. «New Year's …») lehnt der Server ab – und dann die ganze Abfrage. Darum aussortieren.
+  const keys = [...new Set([...daten.events, ...(daten.ausblick || []), ...favoriten].map(evKey))].filter(k => !/[<>"']/.test(k) && k.length <= 120).slice(0, 80);
   try {
     const r = await fetch(`${API_URL}?crew=${encodeURIComponent(crew.code)}&keys=${encodeURIComponent(keys.join(","))}`, { cache: "no-store" });
     if (!r.ok) return;
@@ -3013,7 +3014,7 @@ async function partyMelden(ev, an) {
   } catch (e) {}
 }
 async function partyLaden() {
-  const keys = [...new Set([...daten.events, ...(daten.ausblick || [])].map(evKey))].slice(0, 120);
+  const keys = [...new Set([...daten.events, ...(daten.ausblick || [])].map(evKey))].filter(k => !/[<>"']/.test(k) && k.length <= 120).slice(0, 120);
   if (!keys.length) return;
   try {
     const r = await fetch(`${PARTY_URL}?keys=${encodeURIComponent(keys.join(","))}`, { cache: "no-store" });

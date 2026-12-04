@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.68.5 – 04.12.2026
+- Datum gut lesbar: Top-3-Karten zeigen jetzt «SA 5.12. · 15:00» statt nur der Uhrzeit; Datum oben im Poster grösser
+
 ## v1.68.4 – 04.12.2026
 - Fix Crew & Zähler (eigentliche Ursache): Ein Event mit Apostroph im Namen («New Year's RE:BACK») liess den Server die ganze Crew-Abfrage ablehnen – darum sah niemand Zusagen und Mitfahrten. Solche Schlüssel werden jetzt aussortiert (App) bzw. übersprungen (Server)
 

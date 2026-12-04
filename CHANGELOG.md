@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.68.3 – 04.12.2026
+- Fix Crew: «Ich fahre» / «Suche Mitfahrt» kam nicht an, wenn die Zusage nur auf dem Handy gespeichert war – die App meldet die Zusage jetzt zuerst nach, dann die freien Plätze
+
 ## v1.68.2 – 04.12.2026
 - Fix Crew: Zusagen, die nur auf dem Handy gespeichert waren (z. B. vor dem Crew-Beitritt getippt), werden jetzt automatisch an die Crew nachgemeldet – vorher sah die Crew sie nie
 

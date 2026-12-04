@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.68.8 – 04.12.2026
+- «Ich bin dabei»-Bild wird ohne Begleittext geteilt (sonst macht WhatsApp beim Status nur Text); Link landet in der Zwischenablage.
+
 ## v1.68.7 – 04.12.2026
 - WhatsApp-Text «ICH BIN DABEI!» ohne Sternchen (im Status wurden die *…* sichtbar).
 

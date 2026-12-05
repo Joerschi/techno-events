@@ -995,6 +995,24 @@
   .letsgo { display: flex; align-items: center; justify-content: center; min-height: 58px; text-decoration: none; font: 900 1.25rem Unbounded, sans-serif; letter-spacing: .04em; color: #000; background: var(--acid); box-shadow: 0 0 8px var(--acid), 0 0 30px rgba(57,255,20,.6); text-transform: uppercase; }
   .tonight .aktionen { margin-top: 8px; }
 
+  /* v1.69 Aufräumen: weniger bunt, klarere Karten – Neon nur noch als Akzent */
+  .fav-zeile { width: 100%; display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--acid); color: var(--text); text-align: left; cursor: pointer; font: 600 .9rem Inter, sans-serif; }
+  .fav-zeile .fz-stern { color: var(--acid); font-size: 1.1rem; }
+  .fav-zeile .fz-mitte { flex: 1; min-width: 0; display: grid; }
+  .fav-zeile .fz-mitte b { font: 800 .92rem Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fav-zeile .fz-mitte small { color: var(--muted); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fav-zeile .fz-hin { color: var(--muted); font: 700 .66rem "Space Mono", monospace; text-transform: uppercase; white-space: nowrap; }
+  .karte .chip.klein, .ticket .chip.klein { color: #cfc6bb !important; border-color: rgba(255,255,255,.18) !important; text-shadow: none !important; box-shadow: none !important; background: none !important; }
+  .karte .aktionen .btn.acid, .karte .aktionen .btn.wa, .ticket .aktionen .btn.acid, .ticket .aktionen .btn.wa { background: var(--panel); color: var(--text); border-color: var(--line); }
+  .nav a:nth-child(n) { color: var(--text) !important; border-color: var(--line) !important; }
+  .nav a:nth-child(1) { border-bottom: 2px solid var(--acid) !important; }
+  .tipp { color: #d8cfc4; text-shadow: none; font-size: .9rem; }
+  .lineup { font-size: .84rem; color: #cfc6bb; }
+  .reinhoeren { border-color: rgba(255,255,255,.2); color: var(--text); }
+  .vote-knopf { border: none; background: none; color: var(--muted); padding: 4px; font-size: .74rem; }
+  .vote-knopf.an { background: none; color: var(--cyan); }
+  .crew-check { margin-top: 12px; font: 700 .72rem "Space Mono", monospace; color: var(--muted); }
+
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -1166,7 +1184,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.68.8<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.69.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1341,7 +1359,7 @@ const DICT = {
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -1668,9 +1686,10 @@ async function crewLaden() {
   crewInfoLaden();
   if (!crew.code) { crewZusagen = {}; crewLaden.letzt = null; return; }
   // Schlüssel mit Anführungszeichen (z. B. «New Year's …») lehnt der Server ab – und dann die ganze Abfrage. Darum aussortieren.
-  const keys = [...new Set([...daten.events, ...(daten.ausblick || []), ...favoriten].map(evKey))].filter(k => !/[<>"']/.test(k) && k.length <= 120).slice(0, 80);
+  const keys = [...new Set([...zusagen, ...[...favoriten, ...daten.events, ...(daten.ausblick || [])].map(evKey)])].filter(k => !/[<>"']/.test(k) && k.length <= 120).slice(0, 80);
   try {
     const r = await fetch(`${API_URL}?crew=${encodeURIComponent(crew.code)}&keys=${encodeURIComponent(keys.join(","))}`, { cache: "no-store" });
+    crewLaden.status = r.ok ? "ok" : "fehler " + r.status;
     if (!r.ok) return;
     const j = await r.json();
     const roh = JSON.stringify(j.zusagen || {});
@@ -1683,7 +1702,7 @@ async function crewLaden() {
     setSpeichern("te-dabei", zusagen);
     allesNeuZeichnen();
     crewNeuMarkieren();
-  } catch (e) {}
+  } catch (e) { crewLaden.status = "offline"; }
 }
 // Zusagen, die nur auf dem Handy gespeichert sind (z. B. getippt, bevor man der Crew beigetreten ist), an die Crew nachmelden
 const crewNachGemeldet = new Set();
@@ -1785,6 +1804,10 @@ function crewDialog(ev, vorgabeCode) {
   if (crew.code && !vorgabeCode) {
     const ein = waKnopf("btn wa popup-einladen", einladenLink(), "📨 Freunde in die Crew einladen");
     f.append(ein);
+    // Crew-Check: hilft beim Vergleichen zweier Handys (gleicher Code? Server erreichbar? gleiche Version?)
+    const leute = new Set(Object.values(crewZusagen).flat().map(p => p.ich));
+    const st = crewLaden.status, ver = (document.querySelector(".fuss") || document.body).textContent.match(/v\d+\.\d+\.\d+/);
+    f.append(el("p", "crew-check", `${st === "ok" ? "✓ Verbunden" : st ? "✗ Server: " + st : "… verbinde"} · ${crew.code} · ${leute.size} ${leute.size === 1 ? "Person" : "Personen"} mit Zusagen · ${ver ? ver[0] : ""}`));
   }
   let schliessen;
   ok.onclick = async () => {
@@ -2329,6 +2352,12 @@ function kopfUndFuss(g) {
   g.font = "800 44px Inter, sans-serif"; g.fillStyle = "#fff"; g.fillText("techno.howeverto.me", 540, 1800);
   g.font = "700 30px 'Space Mono', monospace"; g.fillStyle = "#998f86"; g.fillText("MADE BY PARTY PEOPLE – FOR PARTY PEOPLE", 540, 1850);
 }
+// Status/Story: nur das Bild schicken, Text + Link in die Zwischenablage
+function statusTeilen(canvas, name, text) {
+  try { navigator.clipboard.writeText(text); } catch (e) {}
+  zeigeToast(tr("📋 Link kopiert – im Status als Text einfügen"));
+  return bildTeilen(canvas, name, "");
+}
 async function bildTeilen(canvas, name, text) {
   const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
   // 1) eigene Android-App: über die Brücke teilen
@@ -2385,11 +2414,9 @@ async function storyTeilen(ev, dabei) {
   }
   g.font = "900 64px Unbounded, sans-serif"; neonText(g, "WER KOMMT MIT? 🔥", 540, 1690, FARBE.orange, 26);
   if (dabei) {   // Nur das Bild schicken: mit Text daneben macht WhatsApp beim Status einen reinen Text-Status. Link liegt in der Zwischenablage.
-    try { navigator.clipboard.writeText(eventLink(ev)); } catch (e) {}
-    zeigeToast(tr("📋 Link kopiert – im Status als Text einfügen"));
-    bildTeilen(c, "ich-bin-dabei.png", ""); return;
+    statusTeilen(c, "ich-bin-dabei.png", eventLink(ev)); return;
   }
-  bildTeilen(c, "techno-events-story.png", `${ev.name} – wer kommt mit? 🔥 ${eventLink(ev)}`);
+  statusTeilen(c, "techno-events-story.png", eventLink(ev));
 }
 
 // ---- Party bewerten (nur auf dem Handy) ----
@@ -2524,7 +2551,7 @@ async function jahrBild(r) {
   ].filter(Boolean);
   g.font = "800 56px Inter, sans-serif"; let y = 1040;
   for (const [t, farbe] of zeilenTxt) { neonText(g, t, 540, y, farbe, 14); y += 110; }
-  bildTeilen(c, `mein-party-jahr-${r.jahr}.png`, tr(`Mein Party-Jahr ${r.jahr} 🎆 – ${r.anzahl} Events!`) + " " + GUIDE_URL);
+  statusTeilen(c, `mein-party-jahr-${r.jahr}.png`, tr(`Mein Party-Jahr ${r.jahr} 🎆 – ${r.anzahl} Events!`) + " " + GUIDE_URL);
 }
 
 // ---- Kurzanleitung ----
@@ -2617,10 +2644,7 @@ function halloZeigen() {
 function anreiseBlock(ev) {
   const box = el("div", "anreise");
   if (!standort.aktiv) {   // ohne Startort keine Fahrzeiten – sonst wären es Zahlen ab Beckenried
-    const h = el("button", "ohne-ort", "📍 Startort wählen – dann siehst du Fahrzeit & Verbindungen"); h.type = "button";
-    h.onclick = () => standortDialog();
-    box.append(h);
-    return box;
+    return document.createDocumentFragment();   // Hinweis steht nur noch oben (📍 Standort) – nicht 60× wiederholt
   }
   if (standort.aktiv && !istLive(ev) && !startBeiBasis() && hatKoordinaten(ev)) {
     // Fahrzeit ab hier noch nicht berechnet: lieber ehrliche Luftlinie als falsche Zeit ab Beckenried
@@ -3222,7 +3246,7 @@ async function erinnerungsBild(t) {
     for (const z of zeilen(g, namen.join(" · "), 940).slice(0, 3)) { g.fillText(z, 540, yy); yy += 58; }
   }
   try { localStorage.setItem("te-hat-erinnerung", "1"); } catch (e) {}
-  await bildTeilen(c, "wir-waren-dabei.png", `${t.name} – wir waren dabei 🔥 ${location.origin}`);
+  await statusTeilen(c, "wir-waren-dabei.png", `${t.name} – wir waren dabei 🔥 ${location.origin}`);
 }
 
 // ======================= SUNRISE =======================
@@ -3445,7 +3469,7 @@ async function momentTeilen() {
   let y = 760; for (const z of zeilen(g, (ev ? ev.name : tr("MEIN MOMENT")).toUpperCase(), 940).slice(0, 3)) { g.fillText(z, 540, y); y += 86; }
   g.font = "700 44px 'Space Mono', monospace"; g.fillStyle = fc;
   g.fillText(ev ? [ev.club, ev.stadt].filter(Boolean).join(", ").slice(0, 38) : `📻 ${SENDER[radio.nr].name}`, 540, y + 20);
-  await bildTeilen(c, "mein-moment.png", `${ev ? ev.name + " – " : ""}${zeit} 🔥 ${location.origin}`);
+  await statusTeilen(c, "mein-moment.png", `${ev ? ev.name + " – " : ""}${zeit} 🔥 ${location.origin}`);
 }
 
 // ======================= CREW-RADIO =======================
@@ -3948,8 +3972,19 @@ function listeZeigen() {
     return;
   }
   if (!evs.length) { liste.append(el("div", "leer", filter.merk ? "Noch nichts gemerkt – tipp auf ☆ bei einem Event." : "Keine Events mit diesen Filtern – grösseren Umkreis wählen?")); return; }
-  evs.forEach(e => liste.append(eventKarte(e)));
+  evs.forEach(e => liste.append(!filter.merk && merkliste.has(evKey(e)) ? favZeile(e) : eventKarte(e)));   // Favorit steht schon oben gross – hier nur kurz
   ampelLegende(evs.length > 0);
+}
+function favZeile(ev) {
+  const z = el("button", "fav-zeile"); z.type = "button"; z.dataset.key = evKey(ev);
+  const mitte = el("span", "fz-mitte");
+  mitte.append(el("b", "", ev.name), el("small", "", `${kurzDatum(ev)}${ev.start ? " · " + ev.start : ""}${ev.club ? " · " + ev.club : ""}`));
+  z.append(el("span", "fz-stern", "★"), mitte, el("span", "fz-hin", "↑ Favorit"));
+  z.onclick = () => {
+    const t = [...document.querySelectorAll("#ticket-liste .ticket")].find(x => x.dataset.key === evKey(ev));
+    (t || document.getElementById("tickets")).scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  return z;
 }
 function ampelLegende(an) { const a = document.querySelector(".ampel"); if (a) a.hidden = !(an && startBeiBasis()); }
 function topZeigen() {

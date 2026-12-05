@@ -1,5 +1,12 @@
 # Changelog – Techno Events
 
+## v1.69.0 – 05.12.2026
+- Aufgeräumt: Genre-Tags, Aktions-Knöpfe und Menüleiste einheitlich statt bunt; Tipps, Lineup und «Hier will ich hin» ruhiger. Neon nur noch als Akzent.
+- «📍 Startort wählen» steht nicht mehr auf jeder Karte (gibt es oben in der Leiste).
+- Favoriten erscheinen in der Wochenend-Liste nur noch als kurze Zeile «★ … ↑ Favorit» (Tippen springt hoch) statt doppelt als ganze Karte.
+- Alle Status-/Story-Bilder (Story, Dabei, Moment, Erinnerung, Party-Jahr) werden nur als Bild geteilt, Link in der Zwischenablage – sonst macht WhatsApp beim Status nur Text.
+- Crew: eigene Zusagen und Favoriten werden zuerst abgefragt; Crew-Check im Crew-Fenster (Verbindung, Code, Personen, Version).
+
 ## v1.68.8 – 04.12.2026
 - «Ich bin dabei»-Bild wird ohne Begleittext geteilt (sonst macht WhatsApp beim Status nur Text); Link landet in der Zwischenablage.
 

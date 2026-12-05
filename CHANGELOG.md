@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.69.1 – 05.12.2026
+- «Für dich» sortiert nur noch innerhalb des Tages nach oben – ein Sonntags-Event rutscht nicht mehr zwischen die Samstags-Partys.
+
 ## v1.69.0 – 05.12.2026
 - Aufgeräumt: Genre-Tags, Aktions-Knöpfe und Menüleiste einheitlich statt bunt; Tipps, Lineup und «Hier will ich hin» ruhiger. Neon nur noch als Akzent.
 - «📍 Startort wählen» steht nicht mehr auf jeder Karte (gibt es oben in der Leiste).

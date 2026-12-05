@@ -1048,6 +1048,38 @@
   .w-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
   .w-knoepfe a, .w-knoepfe button { flex: 1 1 auto; padding: 10px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 700 .88rem Inter, sans-serif; text-decoration: none; text-align: center; cursor: pointer; }
   .nacht .weiter-inhalt { text-align: left; margin: 10px 0; padding: 12px; border: 1px solid rgba(244,255,0,.5); }
+  .suche { display: flex; gap: 8px; } .suche input { flex: 1; }
+  .karte-knopf { flex: none; width: 48px; border: 1px solid var(--line); background: var(--panel); font-size: 1.25rem; cursor: pointer; }
+  .suche button#suche-weg { right: 4px; }
+  .karte-hg { position: fixed; inset: 0; z-index: 200; background: #050304; display: flex; flex-direction: column; }
+  body.karte-offen { overflow: hidden; }
+  body.karte-offen .crowd, body.karte-offen .moment-knopf { display: none !important; }
+  .karte-kopf { display: flex; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; border-bottom: 1px solid var(--line); }
+  .karte-kopf b { font-size: 1.3rem; }
+  .karte-modi { display: flex; gap: 6px; flex: 1; justify-content: center; min-width: 0; }
+  .karte-modi button { padding: 7px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: 700 .74rem "Space Mono", monospace; white-space: nowrap; cursor: pointer; }
+  .karte-modi button.on { color: #000; background: var(--acid); border-color: var(--acid); }
+  .karte-zu { width: 40px; height: 40px; border: 1px solid var(--line); background: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+  .karte-box { flex: 1; min-height: 0; background: #0b0b0e; }
+  .karte-info { max-height: 42vh; overflow: auto; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); }
+  .ki-leer { font: 700 .78rem "Space Mono", monospace; color: var(--muted); text-align: center; padding: 4px 0; }
+  .ki-zeile { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .ki-text { flex: 1; min-width: 0; display: grid; } .ki-text b { font: 800 .95rem Inter, sans-serif; } .ki-text small { color: var(--muted); font-size: .8rem; }
+  .ki-zeile button, .ki-zeile a { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); background: none; color: #fff; text-decoration: none; font-size: 1.1rem; cursor: pointer; }
+  .pin-huelle { background: none; border: none; }
+  .pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #000; border: 3px solid var(--pf); box-shadow: 0 0 8px var(--pf), 0 0 18px var(--pf); color: #fff; font: 800 11px Inter, sans-serif; }
+  .pin.meins { background: var(--pf); color: #000; font-size: 13px; }
+  .pin.live { animation: pinPuls 1.2s ease-in-out infinite; }
+  @keyframes pinPuls { 50% { box-shadow: 0 0 14px var(--pf), 0 0 34px var(--pf); transform: scale(1.15); } }
+  .pin-crew { position: absolute; left: 22px; top: -4px; white-space: nowrap; padding: 2px 6px; background: rgba(255,59,59,.9); color: #fff; font: 800 11px Inter, sans-serif; border-radius: 3px; }
+  .pin-ich { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--cyan); border: 3px solid #fff; box-shadow: 0 0 10px var(--cyan); }
+  .leaflet-container { background: #0b0b0e !important; font-family: Inter, sans-serif; }
+  .leaflet-control-attribution { background: rgba(0,0,0,.6) !important; color: #aaa !important; font-size: 10px; } .leaflet-control-attribution a { color: #ccc !important; }
+  body.ruhig .pin.live { animation: none; }
+  .club-folgen { margin-left: 8px; padding: 0 6px; border: none; background: none; color: var(--laser); font-size: 1.05rem; cursor: pointer; vertical-align: middle; }
+  .club-tag { display: inline-block; margin-left: 8px; padding: 2px 6px; font: 800 .62rem "Space Mono", monospace; color: #fff; background: rgba(255,16,240,.25); border: 1px solid var(--laser); vertical-align: middle; }
+  .chip.ts { color: #fff !important; }
+  .chip.ts-rot { border-color: #ff3b3b !important; color: #ff6b6b !important; } .chip.ts-gelb { border-color: var(--gelb) !important; color: var(--gelb) !important; } .chip.ts-blau { border-color: var(--cyan) !important; color: var(--cyan) !important; } .chip.ts-gruen { border-color: var(--acid) !important; color: var(--acid) !important; }
   .crew-check { margin-top: 12px; font: 700 .72rem "Space Mono", monospace; color: var(--muted); }
 
   /* ---------- Floor / Lounge ---------- */
@@ -1212,7 +1244,7 @@
 
     <div class="label" id="weekend"><b>// Wochenende</b><small id="we-anzahl"></small></div>
     <div class="region" id="region"></div>
-    <div class="suche"><input id="suche" type="search" placeholder="🔎 DJ, Party oder Club suchen" autocomplete="off" enterkeyhint="search" aria-label="Suchen"><button type="button" id="suche-weg" hidden aria-label="Suche löschen">✕</button></div>
+    <div class="suche"><button type="button" id="karte-knopf" class="karte-knopf" aria-label="Party-Karte">🗺</button><input id="suche" type="search" placeholder="🔎 DJ, Party oder Club suchen" autocomplete="off" enterkeyhint="search" aria-label="Suchen"><button type="button" id="suche-weg" hidden aria-label="Suche löschen">✕</button></div>
     <div class="filter" id="filter"></div>
     <div id="event-liste"></div>
     <div class="ampel">
@@ -1246,7 +1278,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.74.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.75.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1421,7 +1453,7 @@ const DICT = {
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – warmes Licht, ruhiger Look": "🛋 Lounge – warm light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – warmes Licht, ruhiger Look": "🛋 Lounge – warm light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -1927,6 +1959,9 @@ function datenschutzZeigen() {
     ["Radio-Statistik", "Damit schwache Sender ausgetauscht werden können, zählt die App anonym, welcher Sender wie viele Minuten läuft – nur Sendername und Minuten, ohne Geräte-Nummer."],
     ["Wohnort", "Wenn du einen Startort eingibst, wird der Ortsname bei Open-Meteo bzw. transport.opendata.ch gesucht und nur auf deinem Handy gespeichert."],
     ["Wetter", "Für die Vorhersage gehen nur die Koordinaten des Events an Open-Meteo – nie dein Standort."],
+    ["Party-Karte", "Erst wenn du die Karte öffnest, lädt die App Kartenbilder von OpenStreetMap/CARTO – dabei sieht der Kartendienst, welchen Kartenausschnitt dein Gerät abruft. Dein Standort wird nicht gesendet."],
+    ["Clubs folgen", "Welchen Clubs du folgst, bleibt nur auf deinem Handy."],
+    ["Crew-Mitglieder & «Ich bin hier»", "Nur für Leute mit deinem Crew-Code sichtbar: Spitzname und – wenn du «Ich bin hier» tippst – an welcher Party du bist. «Ich bin hier» verschwindet nach 10 Stunden, Mitglieder nach 90 Tagen ohne App-Start."],
     ["Nutzerzähler", "Einmal pro Tag meldet die App anonym «ein Gerät war da» (gehashte Zufallsnummer und ob App oder Browser) an howeverto.me – keine IP, kein Standort, kein Name."],
     ["Schriften", "Liegen direkt bei der App – es wird keine Verbindung zu Google Fonts aufgebaut."],
     ["Links", "Google Maps, Kalender, SBB, WhatsApp und Ticketseiten öffnen fremde Dienste – dort gelten deren Regeln."]
@@ -2131,7 +2166,8 @@ const POSTER_STIL = {
   "Afro House":     { f: ["#ff8c1a", "#ffd166"], bg: "#140800", m: "afro" },
   "Trance & Psy":   { f: ["#39ff14", "#ff10f0"], bg: "#06100a", m: "spirale" },
   "Acid & Electro": { f: ["#f4ff00", "#39ff14"], bg: "#0c0e00", m: "acid" },
-  "Bass & DnB":     { f: ["#00f0ff", "#ff10f0"], bg: "#020812", m: "bass" }
+  "Bass & DnB":     { f: ["#00f0ff", "#ff10f0"], bg: "#020812", m: "bass" },
+  "Ambient & Downtempo": { f: ["#7fc4bb", "#b04dff"], bg: "#04080c", m: "wellen" }
 };
 function zufall(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const posterSpeicher = new Map();   // fertige Poster merken – spart Rechenzeit beim Filtern und Umschalten
@@ -2831,9 +2867,11 @@ function eventKarte(ev, rang) {
   if (zusagen.has(evKey(ev))) titel.append(el("span", "dabei-tag", "DABEI ✓"));
   else if (!rang && fuerDich(ev)) titel.append(el("span", "fuer-dich-tag", "FÜR DICH"));
   if ((partyNeu[evKey(ev)] || 0) >= 3) titel.append(el("span", "hot-tag", "🔥 HOT"));
+  if (clubFolgt(ev)) titel.append(el("span", "club-tag", "❤️ DEIN CLUB"));
   if (!imPoster || titel.childNodes.length) k.append(titel);
   if (laeuftJetzt(ev)) oben.querySelector(".zeit").append(el("span", "noch", "● " + nochText(ev)));
   const ort = el("div", "ort", [ev.club, ev.stadt].filter(Boolean).join(" · "));
+  if (ev.club) { const fb = el("button", "club-folgen" + (clubFolgt(ev) ? " an" : ""), clubFolgt(ev) ? "❤️" : "♡"); fb.type = "button"; fb.title = clubFolgt(ev) ? "Club entfolgen" : "Club folgen"; fb.setAttribute("aria-label", fb.title); fb.onclick = (e) => { e.stopPropagation(); clubUmschalten(ev); }; ort.append(fb); }
   if (ev.adresse) ort.append(el("small", "", ev.adresse));
   k.append(ort);
   if (ev.lineup && ev.lineup.length) {
@@ -2845,6 +2883,9 @@ function eventKarte(ev, rang) {
   const tags = el("div", "tags");
   (ev.genre || []).forEach(g => tags.append(genreChip(g)));
   if (ev.preis) tags.append(el("span", "chip klein", ev.preis));
+  const TS = { ausverkauft: ["🚫 Ausverkauft", "ts-rot"], wenige: ["🔥 Wenige Tickets", "ts-gelb"], abendkasse: ["🎟 Nur Abendkasse", "ts-blau"], gratis: ["🆓 Eintritt frei", "ts-gruen"] };
+  if (TS[ev.tickets]) tags.append(el("span", "chip klein ts " + TS[ev.tickets][1], TS[ev.tickets][0]));
+  if (ev.alter) tags.append(el("span", "chip klein ts", ev.alter));
   k.append(tags);
   if (ev.tipp) k.append(el("div", "tipp", "→ " + (EN && ev.tipp_en || ev.tipp)));
   k.append(anreiseBlock(ev));
@@ -2879,6 +2920,77 @@ function eqFuer(ev) {
 function tonightEvent(liste, jetzt) { return liste.find(x => x.status !== "details_fehlen" && jetzt >= new Date(startDatum(x).getTime() - 8 * 3600e3) && jetzt < endDatum(x)); }
 function tonightStatus(liste) { const j = new Date(), t = tonightEvent(liste, j); return t ? evKey(t) + (j >= startDatum(t) ? ":live" : ":bald") : ""; }
 // Jede Minute prüfen, ob ein Favorit gerade startet oder endet – dann Tonight-Box & Live-Modus umschalten
+// ======================= PARTY-KARTE =======================
+// Leaflet liegt auf dem eigenen Server; die Kartenkacheln (OpenStreetMap/CARTO) werden erst geladen, wenn man die Karte öffnet.
+let leafletPromise = null;
+function leafletLaden() {
+  if (window.L && L.map) return Promise.resolve();
+  if (!leafletPromise) leafletPromise = new Promise((ok, no) => {
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "lib/leaflet.css"; document.head.append(c);
+    const sc = document.createElement("script"); sc.src = "lib/leaflet.js"; sc.onload = ok; sc.onerror = () => { leafletPromise = null; no(); }; document.head.append(sc);
+  });
+  return leafletPromise;
+}
+async function karteZeigen() {
+  if (document.querySelector(".karte-hg")) return;
+  const hg = el("div", "karte-hg");
+  const kopf = el("div", "karte-kopf");
+  const titel = el("b", "", "🗺");
+  const modi = el("div", "karte-modi");
+  const bHeute = el("button", "on", EN ? "Tonight" : "Heute Nacht"), bWe = el("button", "", "Weekend " + weLabel(weAktiv() || weListe()[0] || ""));
+  [bHeute, bWe].forEach(b => b.type = "button"); modi.append(bHeute, bWe);
+  const zu = el("button", "karte-zu", "✕"); zu.type = "button"; zu.setAttribute("aria-label", EN ? "Close" : "Schliessen");
+  kopf.append(titel, modi, zu);
+  const box = el("div", "karte-box"), info = el("div", "karte-info");
+  hg.append(kopf, box, info); document.body.append(hg); document.body.classList.add("karte-offen");
+  const schliessen = () => { hg.remove(); document.body.classList.remove("karte-offen"); };
+  zu.onclick = schliessen;
+  try { await leafletLaden(); } catch (e) { box.append(el("div", "leer", EN ? "Map could not be loaded – no connection?" : "Karte konnte nicht geladen werden – keine Verbindung?")); return; }
+  const map = L.map(box, { zoomControl: false, attributionControl: true, maxZoom: 18 }).setView([46.95, 8.3], 8);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' }).addTo(map);
+  const schicht = L.layerGroup().addTo(map);
+  const zeichnen = (modus) => {
+    schicht.clearLayers();
+    const jetzt = new Date(), bis = new Date(jetzt.getTime() + 18 * 3600e3);
+    let evs = modus === "heute" ? daten.events.filter(e => endDatum(e) > jetzt && startDatum(e) < bis) : weEvents();
+    if (filter.genre !== "Alle") evs = evs.filter(e => familien(e).includes(filter.genre));
+    evs = evs.filter(hatKoordinaten);
+    const orte = new Map();
+    for (const e of evs) { const k = e.lat.toFixed(3) + "," + e.lon.toFixed(3); if (!orte.has(k)) orte.set(k, []); orte.get(k).push(e); }
+    const live = crew.code ? crewLive() : [];
+    const punkte = [];
+    for (const liste of orte.values()) {
+      liste.sort((a, b) => startDatum(a) - startDatum(b));
+      const e = liste[0], fam = familien(e)[0] || "Techno", farbe = (POSTER_STIL[fam] && POSTER_STIL[fam].f[0]) || "#39ff14";
+      const laeuft = liste.some(x => laeuftJetzt(x)), meins = liste.some(x => zusagen.has(evKey(x)) || merkliste.has(evKey(x)));
+      const hier = live.filter(l => liste.some(x => evKey(x) === l.key));
+      const html = `<span class="pin${laeuft ? " live" : ""}${meins ? " meins" : ""}" style="--pf:${farbe}">${meins ? "★" : liste.length > 1 ? liste.length : ""}</span>${hier.length ? `<span class="pin-crew">🔴 ${hier.map(l => l.ich === ichHash ? (EN ? "you" : "du") : l.name).join(", ").replace(/[<>&"]/g, "")}</span>` : ""}`;
+      const m = L.marker([e.lat, e.lon], { icon: L.divIcon({ className: "pin-huelle", html, iconSize: [26, 26], iconAnchor: [13, 13] }) });
+      m.on("click", () => {
+        info.innerHTML = "";
+        for (const x of liste) {
+          const z = el("div", "ki-zeile");
+          const t = el("div", "ki-text"); t.append(el("b", "", x.name), el("small", "", `${laeuftJetzt(x) ? "● " + (EN ? "on now" : "läuft") + " · " : ""}${kurzDatum(x)} ${x.start || ""} · ${[x.club, x.stadt].filter(Boolean).join(", ")}`));
+          const zk = el("button", "", "↓"); zk.type = "button"; zk.title = EN ? "Show card" : "Zur Karte";
+          zk.onclick = () => { schliessen(); filter.we = weKey(x); filter.tag = "Alle"; filterZeigen(); listeZeigen(); setTimeout(() => { const k = document.querySelector(`.karte[data-key="${CSS.escape(evKey(x))}"]`); if (k) k.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80); };
+          z.append(t, zk, link("", x.navi || `https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}`, "➡️")); info.append(z);
+        }
+        info.classList.add("offen");
+      });
+      m.addTo(schicht); punkte.push([e.lat, e.lon]);
+    }
+    if (standort.aktiv) L.marker([standort.lat, standort.lon], { icon: L.divIcon({ className: "pin-huelle", html: '<span class="pin-ich"></span>', iconSize: [16, 16], iconAnchor: [8, 8] }), interactive: false }).addTo(schicht);
+    info.classList.remove("offen"); info.innerHTML = "";
+    info.append(el("div", "ki-leer", punkte.length ? `${evs.length} ${EN ? "parties" : "Partys"} · ${EN ? "tap a dot" : "Punkt antippen"}` : (EN ? "No parties for this selection" : "Keine Partys für diese Auswahl")));
+    if (punkte.length) map.fitBounds(punkte, { padding: [40, 40], maxZoom: 13 });
+  };
+  bHeute.onclick = () => { bHeute.classList.add("on"); bWe.classList.remove("on"); zeichnen("heute"); };
+  bWe.onclick = () => { bWe.classList.add("on"); bHeute.classList.remove("on"); zeichnen("we"); };
+  const heuteGibt = daten.events.some(e => endDatum(e) > new Date() && startDatum(e) < new Date(Date.now() + 18 * 3600e3));
+  if (heuteGibt) zeichnen("heute"); else bWe.onclick();
+  setTimeout(() => map.invalidateSize(), 50);
+}
+
 // ======================= AFTERHOUR-FINDER =======================
 // Geht von DEINER Party aus: 1) «Ich bin hier» 2) «Ich bin dabei» + läuft 3) Favorit läuft. Mehrere → kurz fragen.
 function partyHeute() { try { return localStorage.getItem("te-hier-" + new Date().toDateString()) || ""; } catch (e) { return ""; } }
@@ -3280,6 +3392,18 @@ function nochText(ev) {
 let geschmack = []; try { geschmack = JSON.parse(localStorage.getItem("te-geschmack") || "[]"); } catch (e) {}
 if (!Array.isArray(geschmack)) geschmack = [];
 let geschmackOffen = false;
+// Clubs & Veranstalter folgen – nur auf dem Handy gespeichert
+let clubs = []; try { clubs = JSON.parse(localStorage.getItem("te-clubs") || "[]"); } catch (e) {} if (!Array.isArray(clubs)) clubs = [];
+const clubName = n => String(n || "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9äöüé]+/g, " ").trim();
+function clubFolgt(ev) { return clubs.length > 0 && (clubs.includes(clubName(ev.club)) || (ev.veranstalter && clubs.includes(clubName(ev.veranstalter)))); }
+function clubUmschalten(ev) {
+  const k = clubName(ev.club); const an = clubs.includes(k);
+  clubs = an ? clubs.filter(c => c !== k) : [...clubs, k];
+  try { localStorage.setItem("te-clubs", JSON.stringify(clubs)); } catch (e) {}
+  zeigeToast(an ? `${ev.club}: ${EN ? "unfollowed" : "nicht mehr gefolgt"}` : `❤️ ${EN ? "You follow" : "Du folgst"} ${ev.club} – ${EN ? "new parties there move up" : "neue Partys dort rutschen nach oben"}`);
+  if (!an) hihat && hihat();
+  allesNeuZeichnen();
+}
 function fuerDich(ev) { return geschmack.length > 0 && familien(ev).some(f => geschmack.includes(f)); }
 function geschmackBox() {
   let weg = null; try { weg = localStorage.getItem("te-geschmack-weg"); } catch (e) {}
@@ -4074,8 +4198,9 @@ const GENRE_FAMILIEN = [
   ["House",         /house|disco|garage house|balearic/i],
   ["Trance & Psy",  /trance|psy|hypnotic|goa/i],
   ["Acid & Electro",/acid|electro|ebm|wave/i],
-  ["Bass & DnB",    /drum ?(&|and|n) ?bass|dnb|jungle|garage|breaks|dubstep|bass/i],
+  ["Bass & DnB",    /drum ?(&|and|n) ?bass|dnb|jungle|garage|ukg|breaks|breakbeat|dubstep|bass/i],
   ["Hard Dance",    /hardstyle|hardcore|gabber|frenchcore|uptempo/i],
+  ["Ambient & Downtempo", /ambient|downtempo|chill|electronica|idm|organic electronic|experimental/i],
   ["Techno",        /techno|peak|dub|detroit|raw|driving/i]
 ];
 function familien(ev) {
@@ -4192,7 +4317,7 @@ function listeZeigen() {
     (filter.stadt === "Alle" || e.stadt === filter.stadt) &&
     (!filter.merk || merkliste.has(evKey(e))));
   evs.sort((a, b) => filter.jetzt ? endDatum(b) - endDatum(a) : filter.sort === "zeit" && standort.aktiv ? reiseMin(a) - reiseMin(b) : startDatum(a) - startDatum(b));
-  if (geschmack.length && !filter.jetzt) evs.sort((a, b) => (filter.sort === "zeit" && standort.aktiv ? 0 : a.datum.localeCompare(b.datum)) || fuerDich(b) - fuerDich(a));   // «Für dich» nach oben – aber nur innerhalb des Tages, Sonntag bleibt nach Samstag
+  if ((geschmack.length || clubs.length) && !filter.jetzt) evs.sort((a, b) => (filter.sort === "zeit" && standort.aktiv ? 0 : a.datum.localeCompare(b.datum)) || (clubFolgt(b) * 2 + fuerDich(b)) - (clubFolgt(a) * 2 + fuerDich(a)));   // «Für dich» nach oben – aber nur innerhalb des Tages, Sonntag bleibt nach Samstag
   const gb = daten.events.length ? geschmackBox() : null; if (gb) liste.append(gb);
   const vb = voteBox(); if (vb) liste.append(vb);
   document.getElementById("we-anzahl").textContent = daten.events.length ? `${evs.length} von ${evW.length}` : "";
@@ -4341,6 +4466,8 @@ function freshDropPopup(neu) {
     top.forEach((e, i) => l.append(el("div", "", `${["🥇", "🥈", "🥉"][i]} ${e.name} · ${TAGE[new Date(e.datum + "T12:00").getDay()]} · ${e.club || e.stadt || ""}`)));
     box.append(l);
   }
+  const inClubs = neu.filter(clubFolgt);
+  if (inClubs.length) box.append(el("div", "fresh-djs", "❤️ " + (EN ? "Your clubs: " : "Deine Clubs: ") + inClubs.slice(0, 3).map(e => `${e.club} (${TAGE[new Date(e.datum + "T12:00").getDay()]})`).join(" · ")));
   const mitDjs = daten.events.filter(e => djsVon(e).length);
   if (mitDjs.length) box.append(el("div", "fresh-djs", "❤️ Deine DJs: " + mitDjs.slice(0, 3).map(e => `${djsVon(e)[0]} (${TAGE[new Date(e.datum + "T12:00").getDay()]})`).join(" · ")));
   const los = el("button", "fresh-los", "🚀 Let's go – zum Wochenende");
@@ -4601,6 +4728,7 @@ document.getElementById("modus-btn").onclick = () => {
   si.oninput = () => { clearTimeout(st); st = setTimeout(() => { suchText = si.value; sw.hidden = !si.value; listeZeigen(); }, 180); };
   sw.onclick = () => { si.value = ""; suchText = ""; sw.hidden = true; listeZeigen(); si.blur(); };
   si.onkeydown = (e) => { if (e.key === "Enter") si.blur(); if (e.key === "Escape") sw.onclick(); }; }
+document.getElementById("karte-knopf").onclick = () => karteZeigen();
 document.getElementById("ruhig-link").onclick = () => { ruhig = !ruhig; try { localStorage.setItem("te-ruhig", ruhig ? "1" : "0"); } catch (e) {} ruhigAnwenden(); zeigeToast(ruhig ? "⚠️ Effekte reduziert – kein Strobo, keine Blitze" : "✨ Effekte wieder an"); };
 ruhigAnwenden();
 document.getElementById("willkommen-los").onclick = () => guideZeigen();

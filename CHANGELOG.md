@@ -1,5 +1,12 @@
 # Changelog – Techno Events
 
+## v1.75.0 – 05.12.2026
+- 🗺 Party-Karte (Knopf neben der Suche): dunkle Karte mit Neon-Punkten für «Heute Nacht» oder das ganze Weekend, laufende Partys pulsieren, Favoriten/Zusagen mit ★, Crew mit «🔴 Name». Punkt antippen → Infos, zur Karte springen, Navi. Leaflet liegt auf dem eigenen Server, Kartenbilder (OpenStreetMap/CARTO) erst beim Öffnen.
+- 🎟 Ticket-Status und Alter auf der Karte: Ausverkauft, Wenige Tickets, Nur Abendkasse, Eintritt frei, 18+ (kommt ab der nächsten Ausgabe).
+- ❤️ Clubs folgen (♡ neben dem Club): Partys dort stehen oben mit «❤️ DEIN CLUB», Fresh Drop meldet neue Partys in deinen Clubs. Nur auf dem Handy gespeichert.
+- Neues Genre «Ambient & Downtempo»; UKG/Breakbeat zu Bass & DnB.
+- Datenschutz-Seite ergänzt (Karte, Clubs, Crew-Mitglieder, Ich bin hier).
+
 ## v1.74.0 – 05.12.2026
 - 🌅 Afterhour-Finder «Wo geht's weiter?»: geht von deiner Party aus («Ich bin hier» → «Ich bin dabei» + läuft → Favorit läuft; bei zwei Partys fragt die App einmal). Erscheint 1 Std. vor Ende bzw. ab 3 Uhr oben und im Party-Modus: Partys/Afterhours in der Nähe deines Clubs (bis 30 km), Daydances danach (bis 45 km), mit Fussweg/Navi. Sonst Frühstück/Taxi.
 

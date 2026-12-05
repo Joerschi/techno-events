@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.73.2 – 05.12.2026
+- Datum nicht mehr doppelt: im Poster weg, auf der Karte grösser.
+- «IN 7 TAGEN» bei den Favoriten mit mehr Abstand zum Text.
+
 ## v1.73.1 – 05.12.2026
 - Party-Name nicht mehr doppelt: Steht er ganz im Poster (bis 34 Zeichen), entfällt die Überschrift darunter – jetzt auch bei den Favoriten.
 - Knopf «✓ Dabei · teilen» kürzer, Text wird nicht mehr abgeschnitten.

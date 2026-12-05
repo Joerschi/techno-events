@@ -1,5 +1,10 @@
 # Changelog – Techno Events
 
+## v1.73.1 – 05.12.2026
+- Party-Name nicht mehr doppelt: Steht er ganz im Poster (bis 34 Zeichen), entfällt die Überschrift darunter – jetzt auch bei den Favoriten.
+- Knopf «✓ Dabei · teilen» kürzer, Text wird nicht mehr abgeschnitten.
+- Kleine Handys: Kopfzeile bleibt einzeilig (BPM ausgeblendet).
+
 ## v1.73.0 – 05.12.2026
 - 🔎 Suche nach DJ, Party, Club oder Stadt über alle drei Weekends und den Ausblick.
 - 🔴 Crew live: «Ich bin hier» zeigt der Crew, an welcher Party man ist (Kopf: «🔴 LIVE: Lena @ Kauz», Karte: «🔴 Lena ist hier»). Nur auf Knopfdruck, 10 Std. gültig. Braucht crewinfo.php vom 05.12. (2).

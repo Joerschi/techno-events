@@ -1215,7 +1215,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.72.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.72.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2439,11 +2439,10 @@ async function hierBinIchTeilen(ev) {
   const v = g.createLinearGradient(0, 0, 0, 1920); v.addColorStop(0, "rgba(0,0,0,.15)"); v.addColorStop(.35, "rgba(0,0,0,.45)"); v.addColorStop(.75, "rgba(0,0,0,.6)"); v.addColorStop(1, "rgba(0,0,0,.85)");
   g.fillStyle = v; g.fillRect(0, 0, 1080, 1920);
   kopfUndFuss(g); g.textAlign = "center";
-  g.font = "900 56px Unbounded, sans-serif"; neonText(g, "● LIVE", 540, 400, FARBE.laser, 26);
-  g.font = "800 62px Inter, sans-serif"; g.fillStyle = "#fff"; g.fillText(tr("ICH BIN GRAD AUF"), 540, 540);
+  g.font = "900 56px Unbounded, sans-serif"; neonText(g, "● LIVE", 540, 440, FARBE.laser, 26);
   const name = String(ev.name).toUpperCase(); let gr = 150, zl;
   for (;;) { g.font = `900 ${gr}px Unbounded, sans-serif`; zl = zeilen(g, name, 960); if ((zl.length <= 4 && zl.every(z => g.measureText(z).width <= 980)) || gr <= 60) break; gr -= 8; }
-  let y = 560 + gr + 30;
+  let y = 500 + gr;
   for (const z of zl.slice(0, 4)) { neonText(g, z, 540, y, FARBE.acid, 30); y += Math.round(gr * 1.08); }
   g.font = "700 50px Inter, sans-serif"; g.fillStyle = FARBE.cyan;
   g.fillText("📍 " + [ev.club, ev.stadt].filter(Boolean).join(", ").slice(0, 40), 540, y + 30);

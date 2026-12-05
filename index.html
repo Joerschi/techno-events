@@ -1215,7 +1215,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.71.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.72.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1390,7 +1390,7 @@ const DICT = {
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "🛋 Lounge – warmes Licht, ruhiger Look": "🛋 Lounge – warm light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – warmes Licht, ruhiger Look": "🛋 Lounge – warm light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -1655,7 +1655,7 @@ function aktionen(ev, mitTicket) {
   const crewBox = crewZeile(ev);
   if (crewBox) box.append(crewBox);
   let d;
-  if (ja) { d = waKnopf("btn dabei ja", dabeiLink(ev), "✓ Dabei · in WhatsApp teilen"); if (bildTeilenMoeglich()) d.onclick = (e) => { e.preventDefault(); storyTeilen(ev, true); }; }
+  if (ja) { d = waKnopf("btn dabei ja", dabeiLink(ev), laeuftJetzt(ev) ? "📍 Ich bin hier · teilen" : "✓ Dabei · in WhatsApp teilen"); if (bildTeilenMoeglich()) d.onclick = (e) => { e.preventDefault(); storyTeilen(ev, true); }; }
   else { d = el("button", "btn dabei", "🙋 Ich bin dabei"); d.onclick = () => zusageStarten(ev); }
   if (ja) {
     const weg = el("button", "weg", "✕");
@@ -1786,7 +1786,7 @@ function nurWhatsApp(ev) {
   zusagen.add(evKey(ev)); setSpeichern("te-dabei", zusagen); partyMelden(ev, true); favHinzu(ev); konfetti();
   const l = dabeiLink(ev);
   if (bildTeilenMoeglich()) { storyTeilen(ev, true); setTimeout(allesNeuZeichnen, 400); return; }   // Bild passt in Chat UND Status
-  try { navigator.clipboard.writeText(waText(l)); } catch (e) {}
+  try { navigator.clipboard.writeText(waText(l)).catch(() => {}); } catch (e) {}
   location.href = waApp(l);
   setTimeout(allesNeuZeichnen, 400);
 }
@@ -2357,6 +2357,7 @@ function nachtModus(t) {
     hw.onclick = () => { n.remove(); standortDialog(); };
     n.append(hw);
   }
+  if (laeuft) { const hb = el("button", "zu-gross", "📍 Ich bin hier · teilen"); hb.type = "button"; hb.style.color = "#ff10f0"; hb.onclick = () => hierBinIchTeilen(t); n.append(hb); }
   if (laeuft) { const tm = el("button", "zu-gross", "🎵 Geiler Track! Merken"); tm.type = "button"; tm.style.color = "#39ff14"; tm.onclick = () => trackMerken(t); n.append(tm); }
   if (document.body.classList.contains("zeit-sunrise")) n.append(link("", "https://www.google.com/maps/search/Fr%C3%BChst%C3%BCck/", "🥐 Frühstück in der Nähe"));
   n.append(link("", "https://www.google.com/maps/search/Taxi/", "🚕 Taxi in der Nähe"));
@@ -2397,7 +2398,7 @@ function kopfUndFuss(g) {
 }
 // Status/Story: nur das Bild schicken, Text + Link in die Zwischenablage
 function statusTeilen(canvas, name, text) {
-  try { navigator.clipboard.writeText(text); } catch (e) {}
+  try { navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
   zeigeToast(tr("📋 Link kopiert – im Status als Text einfügen"));
   return bildTeilen(canvas, name, "");
 }
@@ -2422,7 +2423,39 @@ async function bildTeilen(canvas, name, text) {
   f.append(img, el("p", "", "Speichern und dann als WhatsApp-Status oder Instagram-Story posten."), a);
   popup("📸 Dein Bild", f);
 }
+// Party läuft: «Ich bin grad hier» – Party-Name gross auf dem Poster des Events, ohne «Wer kommt mit?»
+async function hierBinIchTeilen(ev) {
+  try { await document.fonts.ready; } catch (e) {}
+  const c = leinwand(), g = c.getContext("2d");
+  g.fillStyle = "#070403"; g.fillRect(0, 0, 1080, 1920);
+  try {
+    const svg = posterBauen(ev, true, 405, 720).querySelector("svg");   // klein bauen, gross zeichnen: Linien bleiben kräftig
+    svg.setAttribute("xmlns", "http://www.w3.org/2000/svg"); svg.setAttribute("width", 1080); svg.setAttribute("height", 1920);
+    svg.querySelectorAll("text").forEach(t => t.remove());   // Schrift zeichnen wir selbst (SVG-Bilder laden keine Webfonts)
+    const img = new Image();
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg)); });
+    g.drawImage(img, 0, 0, 1080, 1920);
+  } catch (e) { hintergrund(g); }
+  const v = g.createLinearGradient(0, 0, 0, 1920); v.addColorStop(0, "rgba(0,0,0,.15)"); v.addColorStop(.35, "rgba(0,0,0,.45)"); v.addColorStop(.75, "rgba(0,0,0,.6)"); v.addColorStop(1, "rgba(0,0,0,.85)");
+  g.fillStyle = v; g.fillRect(0, 0, 1080, 1920);
+  kopfUndFuss(g); g.textAlign = "center";
+  g.font = "900 56px Unbounded, sans-serif"; neonText(g, "● LIVE", 540, 400, FARBE.laser, 26);
+  g.font = "800 62px Inter, sans-serif"; g.fillStyle = "#fff"; g.fillText(tr("ICH BIN GRAD AUF"), 540, 540);
+  const name = String(ev.name).toUpperCase(); let gr = 150, zl;
+  for (;;) { g.font = `900 ${gr}px Unbounded, sans-serif`; zl = zeilen(g, name, 960); if ((zl.length <= 4 && zl.every(z => g.measureText(z).width <= 980)) || gr <= 60) break; gr -= 8; }
+  let y = 560 + gr + 30;
+  for (const z of zl.slice(0, 4)) { neonText(g, z, 540, y, FARBE.acid, 30); y += Math.round(gr * 1.08); }
+  g.font = "700 50px Inter, sans-serif"; g.fillStyle = FARBE.cyan;
+  g.fillText("📍 " + [ev.club, ev.stadt].filter(Boolean).join(", ").slice(0, 40), 540, y + 30);
+  if (ev.lineup && ev.lineup.length) {
+    g.font = "700 40px 'Space Mono', monospace"; g.fillStyle = "#e6dcd2"; let yy = y + 130;
+    for (const z of zeilen(g, ev.lineup.slice(0, 6).join(" · "), 940).slice(0, 3)) { g.fillText(z, 540, yy); yy += 56; }
+  }
+  g.font = "900 64px Unbounded, sans-serif"; neonText(g, "🔊 LET'S RAVE", 540, 1690, FARBE.orange, 26);
+  statusTeilen(c, "ich-bin-hier.png", eventLink(ev));
+}
 async function storyTeilen(ev, dabei) {
+  if (laeuftJetzt(ev)) return hierBinIchTeilen(ev);   // während der Party: «Ich bin grad hier» statt Countdown
   try { await document.fonts.ready; } catch (e) {}
   const c = leinwand(), g = c.getContext("2d"); hintergrund(g); kopfUndFuss(g);
   const tage = tageBis(ev);
@@ -3669,7 +3702,7 @@ function ticketsZeigen() {
     if (!offen) { const pz = poster(t, false, 360); pz.classList.add("poster-fav"); b.append(pz); }   // Titelbild auch bei Favoriten
     b.append(el("span", "cd" + (tage <= 3 ? " bald" : ""), laeuft ? "● LÄUFT GERADE" : tage <= 0 ? "HEUTE!" : tage === 1 ? "MORGEN!" : `IN ${tage} TAGEN`));
     // Am Party-Tag (und am Tag davor) direkt hier: Bild für WhatsApp-Status / Insta-Story
-    if (tage <= 1 && !offen) { const sk = el("button", "story-knopf", "📸 Als Story teilen"); sk.type = "button"; sk.onclick = (e) => { e.stopPropagation(); storyTeilen(t); }; queueMicrotask(() => b.append(sk)); }   // ans Ende der Karte
+    if (tage <= 1 && !offen) { const sk = el("button", "story-knopf", laeuftJetzt(t) ? "📍 Ich bin hier · teilen" : "📸 Als Story teilen"); sk.type = "button"; sk.onclick = (e) => { e.stopPropagation(); storyTeilen(t); }; queueMicrotask(() => b.append(sk)); }   // ans Ende der Karte
     b.append(el("div", "tn", t.name));
     b.append(el("div", "to", [t.club, t.stadt].filter(Boolean).join(" · ") || "Ort folgt"));
     if (wetterMoeglich(t)) { const wz = el("div", ""); b.append(wz); wetterInKarte(t, wz); }

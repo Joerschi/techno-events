@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.72.0 – 05.12.2026
+- «📍 Ich bin hier · teilen»: Läuft die Party, teilen Dabei- und Story-Knopf (und neu der Party-Modus) ein Status-Bild mit dem Poster des Events als Hintergrund, «● LIVE · ICH BIN GRAD AUF» und dem Party-Namen gross – ohne «Wer kommt mit?».
+- Zwischenablage: abgelehnte Schreibrechte erzeugen keinen Fehler mehr.
+
 ## v1.71.1 – 05.12.2026
 - Meldungen (Toast) liegen nicht mehr unter dem Maskottchen.
 - Favoriten-Poster: Genre oben rechts ausgeblendet, weil der ★ darüber lag.

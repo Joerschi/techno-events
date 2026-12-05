@@ -1103,6 +1103,46 @@
    "tipp_en": "Lakeside daydance from 4 pm."
   },
   {
+   "id": "borntorave",
+   "name": "Born to Rave",
+   "tag": "Sa",
+   "datum": "2026-12-12",
+   "start": "16:00",
+   "ende": "04:30",
+   "ende_folgetag": true,
+   "club": "Lounge & Gallery Zug",
+   "adresse": "Dammstrasse 25, 6300 Zug",
+   "stadt": "Zug",
+   "lat": 47.1755,
+   "lon": 8.5133,
+   "lineup": [
+    "Factor B",
+    "Cold Blue",
+    "Madwave",
+    "Miss Cortex b2b Anyken",
+    "Bodo Kaiser",
+    "James Dust",
+    "Paul Fowler"
+   ],
+   "genre": [
+    "Trance"
+   ],
+   "preis": "CHF 25",
+   "link": "https://eventfrog.ch/de/p/partys/trance-ambient/born-to-rave-zug-7470062803908359320.html",
+   "auto_km": 44,
+   "auto_min": 38,
+   "losfahren": "",
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Lounge%20%26%20Gallery%20Zug%2C%20Dammstrasse%2025%2C%206300%20Zug&travelmode=driving",
+   "oev_min": null,
+   "oev_hin": null,
+   "oev_letzte": null,
+   "oev_erste": null,
+   "oev_hinweis": "Zug Bahnhof · 5 Min. zu Fuss",
+   "ampel": "gruen",
+   "tipp": "Trance auf zwei Floors: moderne Trance plus Classics, Factor B erstmals in der Schweiz.",
+   "tipp_en": "Trance on two floors: modern trance plus classics, Factor B's Swiss debut."
+  },
+  {
    "id": "folamour",
    "name": "Folamour (4h Set)",
    "tag": "Sa",
@@ -2570,12 +2610,14 @@
    "lon": 8.255901,
    "lineup": [],
    "genre": [
+    "House",
     "Techno",
     "Daydance"
    ],
-   "link": "https://ravescanner.ch/index.php/events/winterdaydance-2027-01-30",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/winterdaydance-kriens-7514070772639375004.html",
    "auto_min": 26,
-   "navi": "https://www.google.com/maps/dir/?api=1&destination=Schiessstand%20Stalden%2C%20Hergiswaldstrasse%201%2C%206012%20Kriens&travelmode=driving"
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Schiessstand%20Stalden%2C%20Hergiswaldstrasse%201%2C%206012%20Kriens&travelmode=driving",
+   "preis": "CHF 30"
   },
   {
    "name": "Klewen DayDance – Harmlos Techno",

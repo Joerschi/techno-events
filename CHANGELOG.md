@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.70.0 – 05.12.2026
+- Neuer Umschalter 🎛 Floor / 🛋 Lounge oben rechts: Lounge = warmes, gedimmtes Chillout-Licht (Gold, Altrosa, Petrol), keine Neon-Glows, Lichtshow leise und langsam, kein Strobo. Wird gespeichert.
+- Bei Genre- oder Stadt-Filter: Hinweis «Weitere 2 × Trance & Psy am 11.–13.12. →» springt zum passenden Weekend.
+
 ## v1.69.1 – 05.12.2026
 - «Für dich» sortiert nur noch innerhalb des Tages nach oben – ein Sonntags-Event rutscht nicht mehr zwischen die Samstags-Partys.
 

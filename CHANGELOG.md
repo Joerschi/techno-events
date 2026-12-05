@@ -1,5 +1,11 @@
 # Changelog – Techno Events
 
+## v1.71.1 – 05.12.2026
+- Meldungen (Toast) liegen nicht mehr unter dem Maskottchen.
+- Favoriten-Poster: Genre oben rechts ausgeblendet, weil der ★ darüber lag.
+- Kleine Handys (≤ 340 px): Aktions-Knöpfe kompakter.
+- QA-Durchlauf: DE/EN, Schweiz/München, 320 px, Lounge, Live, Montag, Erststart – keine Fehler, kein Überlauf.
+
 ## v1.71.0 – 05.12.2026
 - Crew-Mitglieder: Im Crew-Fenster steht «👥 In der Crew (3)» mit allen Spitznamen, oben im Kopf «👥 CODE · 3». Tritt jemand bei, kommt «👋 Lena ist deiner Crew beigetreten». Jedes Handy meldet sich einmal am Tag (Spitzname + anonymer Kurz-Hash), nach 90 Tagen ohne App-Start verschwindet es. Braucht crewinfo.php vom 05.12.
 

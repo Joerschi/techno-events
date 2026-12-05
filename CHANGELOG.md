@@ -1,5 +1,11 @@
 # Changelog – Techno Events
 
+## v1.73.0 – 05.12.2026
+- 🔎 Suche nach DJ, Party, Club oder Stadt über alle drei Weekends und den Ausblick.
+- 🔴 Crew live: «Ich bin hier» zeigt der Crew, an welcher Party man ist (Kopf: «🔴 LIVE: Lena @ Kauz», Karte: «🔴 Lena ist hier»). Nur auf Knopfdruck, 10 Std. gültig. Braucht crewinfo.php vom 05.12. (2).
+- Party People beim Sound 1,5× grösser, mehr Hände hoch, Umrisse leuchten in der Lichtfarbe.
+- Kürzere Karten: kurzer Party-Name steht nur noch im Poster, nicht doppelt.
+
 ## v1.72.1 – 05.12.2026
 - Live-Bild: Zeile «ICH BIN GRAD AUF» entfernt, Party-Name rückt hoch.
 

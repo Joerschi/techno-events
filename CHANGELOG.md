@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.73.3 – 05.12.2026
+- Meldungen (z. B. nach dem Aktualisieren) wieder mittig – dafür etwas höher, über dem Maskottchen.
+
 ## v1.73.2 – 05.12.2026
 - Datum nicht mehr doppelt: im Poster weg, auf der Karte grösser.
 - «IN 7 TAGEN» bei den Favoriten mit mehr Abstand zum Text.

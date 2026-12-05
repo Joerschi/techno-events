@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.74.0 – 05.12.2026
+- 🌅 Afterhour-Finder «Wo geht's weiter?»: geht von deiner Party aus («Ich bin hier» → «Ich bin dabei» + läuft → Favorit läuft; bei zwei Partys fragt die App einmal). Erscheint 1 Std. vor Ende bzw. ab 3 Uhr oben und im Party-Modus: Partys/Afterhours in der Nähe deines Clubs (bis 30 km), Daydances danach (bis 45 km), mit Fussweg/Navi. Sonst Frühstück/Taxi.
+
 ## v1.73.3 – 05.12.2026
 - Meldungen (z. B. nach dem Aktualisieren) wieder mittig – dafür etwas höher, über dem Maskottchen.
 

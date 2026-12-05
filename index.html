@@ -1035,6 +1035,19 @@
   @media (max-width: 370px) { .meta .bpm { display: none; } .meta-ort b { font-size: .8em; } }   /* kleine Handys: Kopfzeile bleibt einzeilig */
   .karte .zeit { font-size: 1.12rem; }
   .tbody .cd { margin-bottom: 10px; }
+  .weiter { margin: 12px 0 6px; padding: 14px 14px 10px; border: 2px solid var(--gelb); background: linear-gradient(160deg, rgba(244,255,0,.12), rgba(255,106,0,.12) 60%, rgba(0,0,0,.6)); }
+  .w-kopf { font: 900 1.25rem Unbounded, sans-serif; color: #fff; }
+  .w-ab { font: 700 .74rem "Space Mono", monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 2px 0 8px; }
+  .w-titel { font: 700 .72rem "Space Mono", monospace; color: var(--gelb); text-transform: uppercase; letter-spacing: .08em; margin: 10px 0 4px; }
+  .w-zeile { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.1); }
+  .w-mitte { flex: 1; min-width: 0; display: grid; cursor: pointer; }
+  .w-mitte b { font: 800 .95rem Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .w-mitte small { color: var(--muted); font-size: .8rem; }
+  .w-hin { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--gelb); text-decoration: none; font-size: 1.2rem; }
+  .w-leer { color: #e6dcd2; font-size: .92rem; margin: 6px 0; }
+  .w-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .w-knoepfe a, .w-knoepfe button { flex: 1 1 auto; padding: 10px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 700 .88rem Inter, sans-serif; text-decoration: none; text-align: center; cursor: pointer; }
+  .nacht .weiter-inhalt { text-align: left; margin: 10px 0; padding: 12px; border: 1px solid rgba(244,255,0,.5); }
   .crew-check { margin-top: 12px; font: 700 .72rem "Space Mono", monospace; color: var(--muted); }
 
   /* ---------- Floor / Lounge ---------- */
@@ -1167,6 +1180,7 @@
   </div>
 
     <div class="tonight" id="tonight" hidden></div>
+    <div class="weiter" id="weiter" hidden></div>
 
     <div class="hero" id="hero" hidden>
       <div class="k">// Nächstes Event in</div>
@@ -1232,7 +1246,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.73.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.74.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2381,6 +2395,7 @@ function nachtModus(t) {
   if (laeuft) { const hb = el("button", "zu-gross", "📍 Ich bin hier · teilen"); hb.type = "button"; hb.style.color = "#ff10f0"; hb.onclick = () => hierBinIchTeilen(t); n.append(hb); }
   if (laeuft) { const tm = el("button", "zu-gross", "🎵 Geiler Track! Merken"); tm.type = "button"; tm.style.color = "#39ff14"; tm.onclick = () => trackMerken(t); n.append(tm); }
   if (document.body.classList.contains("zeit-sunrise")) n.append(link("", "https://www.google.com/maps/search/Fr%C3%BChst%C3%BCck/", "🥐 Frühstück in der Nähe"));
+  if (laeuft) { const v = weiterVorschlaege(t); if (v.nacht.length || v.tag.length) n.append(weiterBox(t, true)); }
   n.append(link("", "https://www.google.com/maps/search/Taxi/", "🚕 Taxi in der Nähe"));
   n.append(link("", "https://m.uber.com/ul/?action=setPickup&pickup=my_location", "🚘 Uber öffnen"));
   const zu = el("button", "zu-gross", "✕ Party-Modus beenden"); zu.type = "button";
@@ -2864,6 +2879,76 @@ function eqFuer(ev) {
 function tonightEvent(liste, jetzt) { return liste.find(x => x.status !== "details_fehlen" && jetzt >= new Date(startDatum(x).getTime() - 8 * 3600e3) && jetzt < endDatum(x)); }
 function tonightStatus(liste) { const j = new Date(), t = tonightEvent(liste, j); return t ? evKey(t) + (j >= startDatum(t) ? ":live" : ":bald") : ""; }
 // Jede Minute prüfen, ob ein Favorit gerade startet oder endet – dann Tonight-Box & Live-Modus umschalten
+// ======================= AFTERHOUR-FINDER =======================
+// Geht von DEINER Party aus: 1) «Ich bin hier» 2) «Ich bin dabei» + läuft 3) Favorit läuft. Mehrere → kurz fragen.
+function partyHeute() { try { return localStorage.getItem("te-hier-" + new Date().toDateString()) || ""; } catch (e) { return ""; } }
+function meineParty() {
+  const jetzt = new Date(), alle = [...favoriten, ...daten.events];
+  const finde = k => alle.find(e => evKey(e) === k || e.fav_key === k);
+  const laeuftNoch = e => e && startDatum(e) <= jetzt && endDatum(e).getTime() + 2 * 3600e3 > jetzt.getTime();   // bis 2 Std. nach Ende
+  const live = (crewInfo.live || []).find(l => l.ich === ichHash); if (live && laeuftNoch(finde(live.key))) return { ev: finde(live.key) };
+  const gewaehlt = finde(partyHeute()); if (laeuftNoch(gewaehlt)) return { ev: gewaehlt };
+  const keys = new Set(), kand = [];
+  for (const e of alle) { const k = evKey(e); if (keys.has(k) || !laeuftNoch(e)) continue; if (zusagen.has(k) || merkliste.has(e.fav_key || k)) { keys.add(k); kand.push(e); } }
+  const dabei = kand.filter(e => zusagen.has(evKey(e)));
+  const wahl = dabei.length ? dabei : kand;
+  if (wahl.length === 1) return { ev: wahl[0] };
+  if (wahl.length > 1) return { fragen: wahl };
+  return null;
+}
+function kmZwischen(a, b) { return hatKoordinaten(a) && hatKoordinaten(b) ? km(a.lat, a.lon, b.lat, b.lon) : 999; }
+function weiterVorschlaege(p) {
+  const ende = endDatum(p).getTime(), k = evKey(p);
+  const nacht = [], tag = [];
+  for (const e of daten.events) {
+    if (evKey(e) === k || e.name === p.name) continue;
+    const s0 = startDatum(e).getTime(), e0 = endDatum(e).getTime(), d = kmZwischen(p, e);
+    if (s0 <= ende + 2 * 3600e3 && e0 > ende + 30 * 60e3 && d <= 30) nacht.push({ e, d });           // läuft nach deiner Party noch weiter
+    else if (s0 > ende && s0 < ende + 20 * 3600e3 && startDatum(e).getHours() >= 6 && startDatum(e).getHours() < 18 && d <= 45) tag.push({ e, d });   // Daydance am Tag danach
+  }
+  return { nacht: nacht.sort((a, b) => a.d - b.d).slice(0, 4), tag: tag.sort((a, b) => a.d - b.d).slice(0, 3) };
+}
+function weiterZeile(x, p) {
+  const z = el("div", "w-zeile"), e = x.e;
+  const m = el("div", "w-mitte");
+  m.append(el("b", "", e.name));
+  const wann = startDatum(e) <= endDatum(p) ? `${EN ? "until" : "bis"} ${e.ende || "?"}` : `${kurzDatum(e)} ${EN ? "from" : "ab"} ${e.start || "?"}`;
+  m.append(el("small", "", `${[e.club, e.stadt].filter(Boolean).join(", ")} · ${wann} · ${x.d < 1 ? "<1" : Math.round(x.d)} km`));
+  z.append(m);
+  const hin = link("w-hin", e.navi || `https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}`, x.d < 1.5 ? "🚶" : "➡️"); z.append(hin);
+  m.onclick = () => { const k = document.querySelector(`.karte[data-key="${CSS.escape(evKey(e))}"]`); if (k) k.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  return z;
+}
+function weiterBox(p, kompakt) {
+  const box = el("div", "weiter-inhalt"), v = weiterVorschlaege(p);
+  box.append(el("div", "w-kopf", "🌅 " + (EN ? "Where to next?" : "Wo geht's weiter?")));
+  box.append(el("div", "w-ab", (EN ? "from " : "ab ") + (p.club || p.name)));
+  if (v.nacht.length) { box.append(el("div", "w-titel", EN ? "Still going tonight" : "Läuft noch in der Nähe")); v.nacht.forEach(x => box.append(weiterZeile(x, p))); }
+  if (v.tag.length) { box.append(el("div", "w-titel", EN ? "Daydance tomorrow" : "Daydance danach")); v.tag.forEach(x => box.append(weiterZeile(x, p))); }
+  if (!v.nacht.length && !v.tag.length) {
+    box.append(el("div", "w-leer", EN ? "Nothing else nearby tonight – time for breakfast or bed 😴" : "In der Nähe läuft nichts mehr – Zeit für Frühstück oder Bett 😴"));
+    if (!kompakt) { const r = el("div", "w-knoepfe"); r.append(link("", "https://www.google.com/maps/search/Fr%C3%BChst%C3%BCck/", "🥐 " + (EN ? "Breakfast" : "Frühstück")), link("", "https://www.google.com/maps/search/Taxi/", "🚕 Taxi")); box.append(r); }
+  }
+  return box;
+}
+function weiterZeigen() {
+  const w = document.getElementById("weiter"); if (!w) return;
+  w.innerHTML = ""; w.hidden = true;
+  const mp = meineParty(); if (!mp) return;
+  const jetzt = new Date();
+  if (mp.fragen) {   // zwei Partys gleichzeitig: einmal fragen, für die Nacht merken
+    w.hidden = false;
+    w.append(el("div", "w-kopf", "📍 " + (EN ? "Where are you right now?" : "Wo bist du gerade?")));
+    const r = el("div", "w-knoepfe");
+    mp.fragen.forEach(e => { const b = el("button", "", e.name); b.type = "button"; b.onclick = () => { try { localStorage.setItem("te-hier-" + new Date().toDateString(), evKey(e)); } catch (x) {} weiterZeigen(); }; r.append(b); });
+    w.append(r); return;
+  }
+  const p = mp.ev, ende = endDatum(p);
+  const drei = new Date(startDatum(p)); drei.setHours(3, 0, 0, 0); if (drei <= startDatum(p)) drei.setDate(drei.getDate() + 1);
+  if (jetzt.getTime() < Math.min(ende.getTime() - 60 * 60e3, drei.getTime())) return;   // erst 1 Std. vor Ende bzw. ab 3 Uhr
+  w.hidden = false; w.append(weiterBox(p));
+}
+setInterval(() => { if (!document.hidden) weiterZeigen(); }, 60000);
 setInterval(() => { const l = tonightZeigen.liste; if (l && tonightStatus(l) !== tonightZeigen.status) tonightZeigen(l); }, 60000);
 function tonightZeigen(liste) {
   tonightZeigen.liste = liste; tonightZeigen.status = tonightStatus(liste);
@@ -3778,6 +3863,7 @@ function ticketsZeigen() {
     liste.append(det);
   }
   const tonight = tonightZeigen(kommend);
+  weiterZeigen();
   heroZeigen(tonight ? null : (kommend.find(t => t.status !== "details_fehlen" && startDatum(t) > jetzt) || null));
 }
 

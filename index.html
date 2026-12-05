@@ -1076,7 +1076,7 @@
   .leaflet-container { background: #0b0b0e !important; font-family: Inter, sans-serif; }
   .leaflet-control-attribution { background: rgba(0,0,0,.6) !important; color: #aaa !important; font-size: 10px; } .leaflet-control-attribution a { color: #ccc !important; }
   body.ruhig .pin.live { animation: none; }
-  .club-folgen { margin-left: 8px; padding: 0 6px; border: none; background: none; color: var(--laser); font-size: 1.05rem; cursor: pointer; vertical-align: middle; }
+  .club-folgen { margin-left: 4px; padding: 0 6px; border: none; background: none; color: var(--laser); font-size: 1.05rem; cursor: pointer; vertical-align: middle; }
   .club-tag { display: inline-block; margin-left: 8px; padding: 2px 6px; font: 800 .62rem "Space Mono", monospace; color: #fff; background: rgba(255,16,240,.25); border: 1px solid var(--laser); vertical-align: middle; }
   .chip.ts { color: #fff !important; }
   .chip.ts-rot { border-color: #ff3b3b !important; color: #ff6b6b !important; } .chip.ts-gelb { border-color: var(--gelb) !important; color: var(--gelb) !important; } .chip.ts-blau { border-color: var(--cyan) !important; color: var(--cyan) !important; } .chip.ts-gruen { border-color: var(--acid) !important; color: var(--acid) !important; }
@@ -1084,23 +1084,23 @@
 
   /* ---------- Floor / Lounge ---------- */
   .modus-btn { font-size: 1rem; line-height: 1; padding: 3px 6px; background: none; color: var(--muted); border: 1px solid var(--line); cursor: pointer; }
-  /* Lounge: warmes, gedimmtes Licht wie im Chillout-Raum – Gold, Altrosa, Petrol statt Neon */
-  body.lounge { --bg: #0d0907; --panel: #16100c; --panel2: #1e1611; --line: #3b2c22; --text: #f6ece2; --muted: #b3a597;
-    --acid: #e3b35f; --laser: #d48aa6; --uv: #c9824a; --orange: #c9824a; --gelb: #f0d48a; --cyan: #7fc4bb;
-    --glow-g: 0 0 4px rgba(227,179,95,.35); --glow-p: 0 0 4px rgba(212,138,166,.35); --glow-c: 0 0 4px rgba(127,196,187,.35); --glow-y: 0 0 4px rgba(240,212,138,.35);
-    background: radial-gradient(ellipse at 15% -10%, rgba(201,130,74,.22), transparent 60%), radial-gradient(ellipse at 100% 60%, rgba(120,60,90,.18), transparent 55%), var(--bg) !important; background-attachment: fixed !important; }
+  /* Lounge «Mitternacht»: gedimmtes Licht wie im Chillout-Raum – Nachtblau, Eisblau, sanftes Violett statt Neon */
+  body.lounge { --bg: #070a14; --panel: #0d1220; --panel2: #131a2c; --line: #22304a; --text: #eef2ff; --muted: #9aa6c4;
+    --acid: #8fb8ff; --laser: #b59cff; --uv: #6f8cff; --orange: #7fa0ff; --gelb: #cfe0ff; --cyan: #7fe0ff;
+    --glow-g: 0 0 4px rgba(143,184,255,.35); --glow-p: 0 0 4px rgba(181,156,255,.35); --glow-c: 0 0 4px rgba(127,224,255,.35); --glow-y: 0 0 4px rgba(207,224,255,.35);
+    background: radial-gradient(ellipse at 15% -10%, rgba(80,110,255,.22), transparent 60%), radial-gradient(ellipse at 100% 60%, rgba(140,90,255,.16), transparent 55%), var(--bg) !important; background-attachment: fixed !important; }
   body.lounge * { text-shadow: none !important; }
   body.lounge .karte, body.lounge .ticket, body.lounge .tonight, body.lounge .party-banner, body.lounge .btn, body.lounge .chip { box-shadow: none !important; }
-  body.lounge .poster, body.lounge .karte svg, body.lounge .ticket svg { filter: saturate(.55) sepia(.18) brightness(.92); }
-  body.lounge .laser { opacity: .18; filter: saturate(.4) sepia(.5); }
+  body.lounge .poster, body.lounge .karte svg, body.lounge .ticket svg { filter: saturate(.55) brightness(.9); }
+  body.lounge .laser { opacity: .18; filter: saturate(.35); }
   body.lounge .laser i { animation-duration: 30s !important; }
-  body.lounge .licht-raum { opacity: .35; filter: saturate(.45) sepia(.35); }
+  body.lounge .licht-raum { opacity: .35; filter: saturate(.4) hue-rotate(-20deg); }
   body.lounge .licht-raum::after, body.lounge .faecher, body.lounge .crowd, body.lounge .nebel { display: none !important; }
   body.lounge .lichtshow { animation-duration: 12s !important; }
-  body.lounge.szene-strobo .lichtshow, body.lounge.szene-blitze .lichtshow { animation: none !important; background: radial-gradient(circle at 50% 30%, rgba(227,179,95,.25), transparent 60%) !important; }
-  body.lounge .ticker, body.lounge .scroll-leiste { filter: saturate(.4) sepia(.4); }
+  body.lounge.szene-strobo .lichtshow, body.lounge.szene-blitze .lichtshow { animation: none !important; background: radial-gradient(circle at 50% 30%, rgba(143,184,255,.22), transparent 60%) !important; }
+  body.lounge .ticker, body.lounge .scroll-leiste { filter: saturate(.35); }
   body.lounge .letsgo { box-shadow: none; }
-  body.lounge .booth, body.lounge .logo-platte, body.lounge .party-banner, body.lounge .nacht-knopf, body.lounge .radio-leiste, body.lounge .tonight { filter: saturate(.45) sepia(.3); }
+  body.lounge .booth, body.lounge .logo-platte, body.lounge .party-banner, body.lounge .nacht-knopf, body.lounge .radio-leiste, body.lounge .tonight { filter: saturate(.45); }
   body.lounge .modus-btn { color: var(--acid); border-color: var(--acid); }
   .we-hinweis { width: 100%; margin: 4px 0 14px; padding: 10px 12px; background: var(--panel); border: 1px dashed var(--line); color: var(--text); text-align: left; font: 600 .88rem Inter, sans-serif; cursor: pointer; }
   .we-hinweis b { color: var(--acid); }
@@ -1278,7 +1278,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.75.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.75.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1453,7 +1453,7 @@ const DICT = {
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – warmes Licht, ruhiger Look": "🛋 Lounge – warm light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -4716,12 +4716,12 @@ let lounge = false; try { lounge = localStorage.getItem("te-modus") === "lounge"
 function modusAnwenden() {
   document.body.classList.toggle("lounge", lounge);
   const b = document.getElementById("modus-btn"); if (b) b.textContent = lounge ? "🛋" : "🎛";
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = lounge ? "#0d0907" : "#070403";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = lounge ? "#070a14" : "#070403";
 }
 modusAnwenden();
 document.getElementById("modus-btn").onclick = () => {
   lounge = !lounge; try { localStorage.setItem("te-modus", lounge ? "lounge" : "floor"); } catch (e) {}
-  modusAnwenden(); zeigeToast(lounge ? "🛋 Lounge – warmes Licht, ruhiger Look" : "🎛 Floor – volle Lichtshow");
+  modusAnwenden(); zeigeToast(lounge ? "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look" : "🎛 Floor – volle Lichtshow");
 };
 { const si = document.getElementById("suche"), sw = document.getElementById("suche-weg"); let st;
   si.placeholder = tr("🔎 DJ, Party oder Club suchen");

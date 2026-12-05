@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.75.1 – 05.12.2026
+- Lounge-Modus in «Mitternacht»-Farben: Nachtblau, Eisblau, sanftes Violett statt Gold/Altrosa.
+
 ## v1.75.0 – 05.12.2026
 - 🗺 Party-Karte (Knopf neben der Suche): dunkle Karte mit Neon-Punkten für «Heute Nacht» oder das ganze Weekend, laufende Partys pulsieren, Favoriten/Zusagen mit ★, Crew mit «🔴 Name». Punkt antippen → Infos, zur Karte springen, Navi. Leaflet liegt auf dem eigenen Server, Kartenbilder (OpenStreetMap/CARTO) erst beim Öffnen.
 - 🎟 Ticket-Status und Alter auf der Karte: Ausverkauft, Wenige Tickets, Nur Abendkasse, Eintritt frei, 18+ (kommt ab der nächsten Ausgabe).

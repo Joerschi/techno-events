@@ -1011,6 +1011,11 @@
   .reinhoeren { border-color: rgba(255,255,255,.2); color: var(--text); }
   .vote-knopf { border: none; background: none; color: var(--muted); padding: 4px; font-size: .74rem; }
   .vote-knopf.an { background: none; color: var(--cyan); }
+  .crew-mitglieder { margin: 14px 0 4px; }
+  .cm-titel { font: 700 .74rem "Space Mono", monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .cm-namen { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cm-name { padding: 5px 10px; border: 1px solid var(--line); background: var(--panel2); font: 700 .86rem Inter, sans-serif; }
+  .cm-name.ich { border-color: var(--acid); color: var(--acid); }
   .crew-check { margin-top: 12px; font: 700 .72rem "Space Mono", monospace; color: var(--muted); }
 
   /* ---------- Floor / Lounge ---------- */
@@ -1207,7 +1212,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.70.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.71.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1706,7 +1711,7 @@ function crewZeile(ev) {
   return z;
 }
 async function crewLaden() {
-  crewInfoLaden();
+  crewInfoLaden(); mitgliedPruefen();
   if (!crew.code) { crewZusagen = {}; crewLaden.letzt = null; return; }
   // Schlüssel mit Anführungszeichen (z. B. «New Year's …») lehnt der Server ab – und dann die ganze Abfrage. Darum aussortieren.
   const keys = [...new Set([...zusagen, ...[...favoriten, ...daten.events, ...(daten.ausblick || [])].map(evKey)])].filter(k => !/[<>"']/.test(k) && k.length <= 120).slice(0, 80);
@@ -1828,9 +1833,17 @@ function crewDialog(ev, vorgabeCode) {
     const ein = waKnopf("btn wa popup-einladen", einladenLink(), "📨 Freunde in die Crew einladen");
     f.append(ein);
     // Crew-Check: hilft beim Vergleichen zweier Handys (gleicher Code? Server erreichbar? gleiche Version?)
-    const leute = new Set(Object.values(crewZusagen).flat().map(p => p.ich));
+    const ml = (crewInfo.mitglieder || []).slice().sort((a, b) => (a.seit || "").localeCompare(b.seit || ""));
+    if (ml.length) {
+      const box = el("div", "crew-mitglieder");
+      box.append(el("div", "cm-titel", `👥 In der Crew (${ml.length})`));
+      const r = el("div", "cm-namen");
+      ml.forEach(m => { const c = el("span", "cm-name" + (m.ich === ichHash ? " ich" : ""), m.name + (m.ich === ichHash ? " (du)" : "")); c.title = (EN ? "since " : "dabei seit ") + (m.seit || "").split("-").reverse().join("."); r.append(c); });
+      box.append(r); f.append(box);
+    }
+    const leute = new Set([...Object.values(crewZusagen).flat().map(p => p.ich), ...ml.map(m => m.ich)]);
     const st = crewLaden.status, ver = (document.querySelector(".fuss") || document.body).textContent.match(/v\d+\.\d+\.\d+/);
-    f.append(el("p", "crew-check", `${st === "ok" ? "✓ Verbunden" : st ? "✗ Server: " + st : "… verbinde"} · ${crew.code} · ${leute.size} ${leute.size === 1 ? "Person" : "Personen"} mit Zusagen · ${ver ? ver[0] : ""}`));
+    f.append(el("p", "crew-check", `${st === "ok" ? "✓ Verbunden" : st ? "✗ Server: " + st : "… verbinde"} · ${crew.code} · ${leute.size} ${leute.size === 1 ? "Person" : "Personen"} · ${ver ? ver[0] : ""}`));
   }
   let schliessen;
   ok.onclick = async () => {
@@ -1839,8 +1852,12 @@ function crewDialog(ev, vorgabeCode) {
     // Schutz: ein selbst ausgedachter Code wie «TECHNO» ist leicht zu erraten – dann könnten Fremde Namen und Treffpunkte sehen.
     // Bestehende Codes und Einladungs-Codes bleiben gültig; neue eigene Codes brauchen 8+ Zeichen mit Zahl.
     if (code !== crew.code && code !== vorgabeCode && (code.replace(/-/g, "").length < 8 || !/\d/.test(code))) { fehler.textContent = "Zu leicht zu erraten – mind. 8 Zeichen mit einer Zahl, oder «✨ Neue Crew gründen» tippen."; return; }
+    const altCode = crew.code;
     crew = { name: n.value.trim().slice(0, 30), code };
     try { localStorage.setItem("te-crew", JSON.stringify(crew)); } catch (e) {}
+    if (altCode && altCode !== code) mitgliedMelden(true, altCode);
+    try { localStorage.setItem("te-crew-kennt-" + code, "null"); } catch (e) {}   // beim Beitritt nicht alle als «neu» melden
+    try { localStorage.removeItem("te-mitglied"); } catch (e) {} mitgliedPruefen();
     schliessen();
     crewFussZeigen();
     if (ev) await zusageStarten(ev);
@@ -1853,7 +1870,7 @@ function crewDialog(ev, vorgabeCode) {
   }
   if (crew.code) {
     const raus = el("button", "popup-link", "Crew verlassen");
-    raus.onclick = () => { crew = {}; try { localStorage.removeItem("te-crew"); } catch (e) {} crewZusagen = {}; schliessen(); zeigeToast("Crew verlassen"); allesNeuZeichnen(); crewFussZeigen(); };
+    raus.onclick = () => { mitgliedMelden(true); crew = {}; try { localStorage.removeItem("te-crew"); } catch (e) {} crewZusagen = {}; schliessen(); zeigeToast("Crew verlassen"); allesNeuZeichnen(); crewFussZeigen(); };
     f.append(raus);
   }
   const ds = el("button", "popup-link", "🔒 Was wird gespeichert?");
@@ -2654,7 +2671,7 @@ function halloZeigen() {
   if (!crew.name) { h.hidden = true; return; }
   const gruss = el("span"); gruss.append(document.createTextNode("Hey "), el("b", "", crew.name), document.createTextNode(" 👋"));
   h.append(gruss);
-  if (crew.code) { const c = el("button", "", "👥 " + crew.code); c.type = "button"; c.title = "Crew"; c.onclick = () => crewDialog(null); h.append(c);
+  if (crew.code) { const anz = (crewInfo.mitglieder || []).length; const c = el("button", "", "👥 " + crew.code + (anz > 1 ? " · " + anz : "")); c.type = "button"; c.title = "Crew"; c.onclick = () => crewDialog(null); h.append(c);
     const tk = el("button", "", "🎶"); tk.type = "button"; tk.title = "Track mit der Crew teilen"; tk.onclick = crewTrackDialog; h.append(tk); }
   h.hidden = false;
   let ct = document.getElementById("crew-track");
@@ -3184,13 +3201,38 @@ function saferZeigen() {
 
 // ======================= CREW-INFOS: Crew-Track & Treffpunkte =======================
 const CREWINFO_URL = "https://howeverto.me/techno/crewinfo.php";
-let crewInfo = { track: null, treff: {}, votes: [] };
+let crewInfo = { track: null, treff: {}, votes: [], mitglieder: [] };
+// Mitglieder: jedes Handy meldet sich einmal am Tag (Spitzname + anonymer Kurz-Hash) – so sieht man, wer in der Crew ist
+async function mitgliedMelden(weg, code) {
+  const c = code || crew.code; if (!c) return;
+  try { await fetch(CREWINFO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ crew: c, name: crew.name || "", art: "mitglied", geraet: geraetId(), weg: !!weg }) }); } catch (e) {}
+}
+async function mitgliedPruefen() {
+  if (!crew.code) return;
+  const k = `${crew.code}|${crew.name || ""}|${new Date().toDateString()}`;
+  let alt = ""; try { alt = localStorage.getItem("te-mitglied") || ""; } catch (e) {}
+  if (alt === k) return;
+  await mitgliedMelden(false);
+  try { localStorage.setItem("te-mitglied", k); } catch (e) {}
+  crewInfoLaden();
+}
+function neueMitgliederMelden(liste) {
+  const sk = "te-crew-kennt-" + crew.code; let kennt = null;
+  try { kennt = JSON.parse(localStorage.getItem(sk) || "null"); } catch (e) {}
+  const ichs = liste.map(m => m.ich);
+  if (Array.isArray(kennt)) {
+    const neu = liste.filter(m => !kennt.includes(m.ich) && m.ich !== ichHash);
+    if (neu.length) { zeigeToast(`👋 ${neu.map(m => m.name).join(", ")} ${neu.length === 1 ? "ist" : "sind"} deiner Crew beigetreten`); try { konfetti(); } catch (e) {} }
+  }
+  try { localStorage.setItem(sk, JSON.stringify(ichs)); } catch (e) {}
+}
 async function crewInfoLaden() {
-  if (!crew.code) { crewInfo = { track: null, treff: {} }; return; }
+  if (!crew.code) { crewInfo = { track: null, treff: {}, votes: [], mitglieder: [] }; return; }
   try {
     const r = await fetch(`${CREWINFO_URL}?crew=${encodeURIComponent(crew.code)}`, { cache: "no-store" });
     if (!r.ok) return;
-    const j = await r.json(); const neu = { track: j.track || null, treff: j.treff || {}, votes: Array.isArray(j.votes) ? j.votes : [], radio: j.radio || null };
+    const j = await r.json(); const neu = { track: j.track || null, treff: j.treff || {}, votes: Array.isArray(j.votes) ? j.votes : [], radio: j.radio || null, mitglieder: Array.isArray(j.mitglieder) ? j.mitglieder : [] };
+    if (Array.isArray(j.mitglieder) && j.mitglieder.length) neueMitgliederMelden(j.mitglieder);
     if (JSON.stringify(neu) === JSON.stringify(crewInfo)) return;
     crewInfo = neu; halloZeigen(); crewRadioZeigen(); allesNeuZeichnen();
   } catch (e) {}

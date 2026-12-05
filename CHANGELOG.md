@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.71.0 – 05.12.2026
+- Crew-Mitglieder: Im Crew-Fenster steht «👥 In der Crew (3)» mit allen Spitznamen, oben im Kopf «👥 CODE · 3». Tritt jemand bei, kommt «👋 Lena ist deiner Crew beigetreten». Jedes Handy meldet sich einmal am Tag (Spitzname + anonymer Kurz-Hash), nach 90 Tagen ohne App-Start verschwindet es. Braucht crewinfo.php vom 05.12.
+
 ## v1.70.0 – 05.12.2026
 - Neuer Umschalter 🎛 Floor / 🛋 Lounge oben rechts: Lounge = warmes, gedimmtes Chillout-Licht (Gold, Altrosa, Petrol), keine Neon-Glows, Lichtshow leise und langsam, kein Strobo. Wird gespeichert.
 - Bei Genre- oder Stadt-Filter: Hinweis «Weitere 2 × Trance & Psy am 11.–13.12. →» springt zum passenden Weekend.

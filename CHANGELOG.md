@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.77.0 – 06.12.2026
+- Ausblick neu als Karten: Poster mit Datum + Zeit oben links und ★ oben rechts, darunter Club, Fahrzeit, Lineup, Genre, Preis/Status, Tipp und eine Knopfzeile (🎧 📅 📍 💬 + grosser «🎟 Tickets»). Man sieht alles, ohne erst zu merken.
+
 ## v1.76.0 – 06.12.2026
 - 🙌 Mitfahren: Bei jedem Auto in der Crew steht «🚗 Lena fährt · 2 frei · mit Tom» mit Knopf «🙌 Mitfahren» bzw. «Aussteigen». Freie Plätze zählen automatisch runter, der Fahrer bekommt «🙌 Tom fährt bei dir mit». Braucht zusagen.php vom 06.12.
 

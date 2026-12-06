@@ -2445,30 +2445,6 @@
    "navi": "https://www.google.com/maps/dir/?api=1&destination=Nordstern%2C%20Westquaistrasse%2019%2C%204057%20Basel&travelmode=driving"
   },
   {
-   "name": "NYE @ Nordstern",
-   "datum": "2026-12-31",
-   "start": "23:00",
-   "club": "Nordstern",
-   "adresse": "Westquaistrasse 19, 4057 Basel",
-   "stadt": "Basel",
-   "lat": 47.5866,
-   "lon": 7.5935,
-   "lineup": [
-    "Bedran",
-    "Kaleiko",
-    "Monteforte",
-    "Thyora"
-   ],
-   "genre": [
-    "Melodic Techno",
-    "Tech House",
-    "Afro House"
-   ],
-   "link": "https://www.nordstern.com/events/nye-486",
-   "auto_min": 96,
-   "navi": "https://www.google.com/maps/dir/?api=1&destination=Nordstern%2C%20Westquaistrasse%2019%2C%204057%20Basel&travelmode=driving"
-  },
-  {
    "name": "New Year's RE:BACK",
    "datum": "2026-12-31",
    "start": "22:00",
@@ -2512,6 +2488,30 @@
    "link": "https://ravescanner.ch/index.php/events/silvester-rave-2026-12-31",
    "auto_min": 26,
    "navi": "https://www.google.com/maps/dir/?api=1&destination=Musikzentrum%20Sedel%2C%20Sedelstrasse%2C%206020%20Emmenbr%C3%BCcke&travelmode=driving"
+  },
+  {
+   "name": "NYE @ Nordstern",
+   "datum": "2026-12-31",
+   "start": "23:00",
+   "club": "Nordstern",
+   "adresse": "Westquaistrasse 19, 4057 Basel",
+   "stadt": "Basel",
+   "lat": 47.5866,
+   "lon": 7.5935,
+   "lineup": [
+    "Bedran",
+    "Kaleiko",
+    "Monteforte",
+    "Thyora"
+   ],
+   "genre": [
+    "Melodic Techno",
+    "Tech House",
+    "Afro House"
+   ],
+   "link": "https://www.nordstern.com/events/nye-486",
+   "auto_min": 96,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Nordstern%2C%20Westquaistrasse%2019%2C%204057%20Basel&travelmode=driving"
   },
   {
    "name": "null ⁰¹ eins (Neujahrs-Daydance)",
@@ -2621,6 +2621,35 @@
    "preis": "CHF 30"
   },
   {
+   "id": "pilatus-daydance-2027",
+   "name": "Pilatus Daydance",
+   "datum": "2027-02-20",
+   "start": "12:00",
+   "ende": "17:00",
+   "club": "Pilatus Kulm",
+   "adresse": "Schlossweg 1, 6010 Kriens",
+   "stadt": "Kriens",
+   "lat": 47.030421,
+   "lon": 8.277877,
+   "openair": true,
+   "hoehe": 2106,
+   "lineup": [],
+   "genre": [
+    "Techno",
+    "House"
+   ],
+   "preis": "CHF 69–79 inkl. Bahn",
+   "tickets": "",
+   "vorverkauf": "2026-12-09T12:00",
+   "alter": "",
+   "veranstalter": "Harmlos Techno",
+   "link": "https://shop.e-guma.ch/pilatus-bahnen/de/events/pilatus-daydance-4281417",
+   "auto_min": 22,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Pilatusbahnen%20Talstation%2C%20Schlossweg%201%2C%206010%20Kriens&travelmode=driving",
+   "tipp": "Daydance auf der Panoramaterrasse Pilatus Kulm, 2106 m – Berg- und Talfahrt ab Kriens inklusive. Bei schlechtem Wetter eine Woche später (27.2.).",
+   "tipp_en": "Daydance on the Pilatus Kulm panorama terrace at 2,106 m – ride up and down from Kriens included. If the weather is bad, it moves one week later (27 Feb)."
+  },
+  {
    "name": "Klewen DayDance – Harmlos Techno",
    "datum": "2027-04-03",
    "start": "",
@@ -2638,7 +2667,63 @@
    "auto_min": 1,
    "navi": "https://www.google.com/maps/dir/?api=1&destination=Klewenalpbahn%2C%20Beckenried&travelmode=driving",
    "openair": true,
-   "hoehe": 1600
+   "hoehe": 1600,
+   "veranstalter": "Harmlos Techno",
+   "tipp": "Harmlos holt den DayDance zurück auf die Klewenalp – zwei Stages mit Blick über den Vierwaldstättersee. Line-up und Tickets folgen.",
+   "tipp_en": "Harmlos brings the DayDance back to Klewenalp – two stages overlooking Lake Lucerne. Line-up and tickets to follow."
+  },
+  {
+   "name": "Klewen DayDance – Harmlos Techno",
+   "datum": "2027-04-10",
+   "start": "",
+   "club": "Klewenalp",
+   "adresse": "Klewenalpbahn, 6375 Beckenried",
+   "stadt": "Beckenried",
+   "lat": 46.966342,
+   "lon": 8.473215,
+   "lineup": [],
+   "genre": [
+    "Techno",
+    "Daydance"
+   ],
+   "link": "https://www.luzern.com/de/event/klewen-daydance-2027-harmlos-techno",
+   "auto_min": 1,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Klewenalpbahn%2C%20Beckenried&travelmode=driving",
+   "openair": true,
+   "hoehe": 1600,
+   "veranstalter": "Harmlos Techno",
+   "tipp": "Harmlos holt den DayDance zurück auf die Klewenalp – zwei Stages mit Blick über den Vierwaldstättersee. Line-up und Tickets folgen.",
+   "tipp_en": "Harmlos brings the DayDance back to Klewenalp – two stages overlooking Lake Lucerne. Line-up and tickets to follow.",
+   "id": "klewen-daydance-2027-04-10"
+  },
+  {
+   "id": "rigi-daydance-2027",
+   "name": "Rigi Daydance by Harmlos",
+   "datum": "2027-05-29",
+   "start": "14:00",
+   "ende": "22:00",
+   "club": "Eventzelt Rigi Staffel",
+   "adresse": "Rigi Staffel, 6410 Rigi",
+   "stadt": "Rigi",
+   "lat": 47.053684,
+   "lon": 8.474239,
+   "openair": true,
+   "hoehe": 1600,
+   "lineup": [],
+   "genre": [
+    "Techno"
+   ],
+   "preis": "",
+   "tickets": "",
+   "vorverkauf": "2026-12-27T12:00",
+   "alter": "18+",
+   "veranstalter": "Harmlos Techno",
+   "link": "https://eventfrog.ch/rigi-daydance",
+   "auto_min": 35,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Bahnhof%20Arth-Goldau&travelmode=driving",
+   "oev_hinweis": "Zahnradbahn ab Arth-Goldau bis Rigi Staffel",
+   "tipp": "Techno im Eventzelt auf 1600 m mit Blick über den Vierwaldstättersee – findet auch bei Regen statt. Mit dem Eventticket vergünstigte Rigi-Bahn (CHF 39).",
+   "tipp_en": "Techno in the event tent at 1,600 m overlooking Lake Lucerne – runs rain or shine. Event ticket gets you a discounted Rigi railway fare (CHF 39)."
   }
  ]
 }

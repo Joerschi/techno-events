@@ -1080,6 +1080,10 @@
   .club-tag { display: inline-block; margin-left: 8px; padding: 2px 6px; font: 800 .62rem "Space Mono", monospace; color: #fff; background: rgba(255,16,240,.25); border: 1px solid var(--laser); vertical-align: middle; }
   .chip.ts { color: #fff !important; }
   .chip.ts-rot { border-color: #ff3b3b !important; color: #ff6b6b !important; } .chip.ts-gelb { border-color: var(--gelb) !important; color: var(--gelb) !important; } .chip.ts-blau { border-color: var(--cyan) !important; color: var(--cyan) !important; } .chip.ts-gruen { border-color: var(--acid) !important; color: var(--acid) !important; }
+  .auto-zeile { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 8px; background: rgba(255,255,255,.04); border-left: 2px solid var(--cyan); }
+  .auto-text { flex: 1; min-width: 0; font-size: .86rem; } .auto-text b { color: var(--cyan); }
+  .auto-knopf { flex: none; padding: 7px 10px; border: 1px solid var(--cyan); background: none; color: var(--cyan); font: 700 .8rem Inter, sans-serif; cursor: pointer; }
+  .auto-knopf.an { background: var(--cyan); color: #000; }
   .crew-check { margin-top: 12px; font: 700 .72rem "Space Mono", monospace; color: var(--muted); }
 
   /* ---------- Floor / Lounge ---------- */
@@ -1278,7 +1282,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.75.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.76.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1427,7 +1431,7 @@ const DICT = {
   "💥 Drop": "💥 Drop", "springt der Countdown auf 0, gibt's eine Laser-Explosion.": "when the countdown hits 0, there's a laser explosion.", "❤️ Lieblings-DJs": "❤️ Favourite DJs",
   "bei «🎧 Reinhören» auf 🤍 tippen – Events mit deinen DJs werden markiert, Filter «Nur meine DJs».": "tap 🤍 in “🎧 Listen” – events with your DJs get marked, filter “My DJs only”.", "⭐ Bewerten": "⭐ Rate",
   "unter «Schon erlebt»: Sterne und Notiz für jede Party – zählt fürs Party-Jahr.": "under “Been there”: stars and a note for every party – counts for your party year.", "🚗 Mitfahren": "🚗 Ride sharing",
-  "mit Crew und Zusage: «Ich fahre» (freie Plätze) oder «Suche Mitfahrt».": "with a crew and RSVP: “I'm driving” (free seats) or “Need a ride”.", "ganz unten: schaltet Strobo, Blitze und Animationen aus.": "at the very bottom: turns off strobe, flashes and animations.",
+  "mit Crew und Zusage: «Ich fahre» (freie Plätze), «Suche Mitfahrt» – oder beim Auto eines anderen «🙌 Mitfahren».": "with a crew and RSVP: “I'm driving” (free seats), “Need a ride” – or “🙌 Ride along” in someone else's car.", "ganz unten: schaltet Strobo, Blitze und Animationen aus.": "at the very bottom: turns off strobe, flashes and animations.",
   "📻 Radio & Reinhören": "📻 Radio & listening", "📻 unten rechts": "📻 bottom right", "öffnet das Radio: ▶ abspielen, ⏭ nächster Sender, 📣 Air-Horn. Läuft Musik, pulsieren die Laser im Takt.": "opens the radio: ▶ play, ⏭ next station, 📣 air horn. While music plays, the lasers pulse to the beat.",
   "bei jedem Event: Sets der Künstler auf SoundCloud oder Mixcloud anhören.": "on every event: listen to the artists' sets on SoundCloud or Mixcloud.", "⟳ Aktualisieren": "⟳ Refresh", "Nach unten ziehen": "Pull down",
   "lädt die neuesten Events – und eine neue App-Version, falls es eine gibt.": "loads the latest events – and a new app version if there is one.", "Jeden Donnerstag": "Every Thursday", "erscheint die neue Wochenend-Ausgabe.": "the new weekend edition comes out.",
@@ -1453,7 +1457,7 @@ const DICT = {
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "Mitfahren braucht das neue Server-Update": "Riding along needs the new server update", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -1733,9 +1737,10 @@ function aktionen(ev, mitTicket) {
       const ich = (crewZusagen[evKey(ev)] || []).find(p => p.ich === ichHash), meine = (ich && ich.fahrt) || "";
       const fz = el("div", "fahrt-zeile");
       const fahre = el("button", "fahrt-knopf" + (meine.startsWith("fahre:") ? " an" : ""), meine.startsWith("fahre:") ? `🚗 Ich fahre · ${meine.slice(6)} frei` : "🚗 Ich fahre"); fahre.type = "button";
-      const suche = el("button", "fahrt-knopf" + (meine === "suche" ? " an" : ""), meine === "suche" ? "🙋 Suche Mitfahrt ✓" : "🙋 Suche Mitfahrt"); suche.type = "button";
+      const beiWem = meine.startsWith("mit:") && (crewZusagen[evKey(ev)] || []).find(p => p.ich.slice(0, 6) === meine.slice(4));
+      const suche = el("button", "fahrt-knopf" + (meine === "suche" || beiWem ? " an" : ""), beiWem ? `🙌 ${EN ? "With" : "Bei"} ${beiWem.name} ✓` : meine === "suche" ? "🙋 Suche Mitfahrt ✓" : "🙋 Suche Mitfahrt"); suche.type = "button";
       fahre.onclick = () => meine.startsWith("fahre:") ? fahrtSetzen(ev, "") : plaetzeWaehlen(ev);
-      suche.onclick = () => fahrtSetzen(ev, meine === "suche" ? "" : "suche");
+      suche.onclick = () => fahrtSetzen(ev, meine === "suche" || beiWem ? "" : "suche");
       fz.append(fahre, suche); box.append(fz);
     }
     return huelle;
@@ -1770,13 +1775,34 @@ function crewZeile(ev) {
   if (live.length) z.append(el("div", "crew-live", "🔴 " + live.map(l => l.ich === ichHash ? (EN ? "you" : "du") : l.name).join(", ") + (EN ? (live.length === 1 && live[0].ich !== ichHash ? " is here" : " here") : (live.length === 1 && live[0].ich !== ichHash ? " ist hier" : " hier"))));
   if (!liste || !liste.length) return z;
   z.append(el("b", "", `🔥 ${liste.length} dabei`));
-  const fahrtIcon = p => p.fahrt && p.fahrt.startsWith("fahre:") ? ` 🚗${p.fahrt.slice(6)}` : p.fahrt === "suche" ? " 🙋" : "";
-  z.append(document.createTextNode(" " + liste.map(p => (p.ich === ichHash ? "du" : p.name) + fahrtIcon(p)).join(" · ")));
+  const nameVon = p => p.ich === ichHash ? (EN ? "you" : "du") : p.name;
   const fahrer = liste.filter(p => p.fahrt && p.fahrt.startsWith("fahre:")), sucher = liste.filter(p => p.fahrt === "suche");
+  const mitfahrer = d => liste.filter(p => p.fahrt === "mit:" + d.ich.slice(0, 6));
+  const fahrtIcon = p => p.fahrt && p.fahrt.startsWith("fahre:") ? " 🚗" : p.fahrt === "suche" ? " 🙋" : "";
+  z.append(document.createTextNode(" " + liste.map(p => nameVon(p) + fahrtIcon(p)).join(" · ")));
+  // Autos: wer fährt, wer sitzt schon drin, freie Plätze – und «Mitfahren»
+  const ichDabei = zusagen.has(evKey(ev)), ichSelbst = liste.find(p => p.ich === ichHash), meineF = (ichSelbst && ichSelbst.fahrt) || "";
+  for (const d of fahrer) {
+    const drin = mitfahrer(d), frei = Math.max(0, (+d.fahrt.slice(6) || 0) - drin.length);
+    const auto = el("div", "auto-zeile");
+    const txt = el("div", "auto-text");
+    txt.append(el("b", "", `🚗 ${d.ich === ichHash ? (EN ? "You drive" : "Du fährst") : (EN ? d.name + " drives" : d.name + " fährt")}`));
+    txt.append(document.createTextNode(` · ${frei ? `${frei} ${EN ? "free" : "frei"}` : (EN ? "full" : "voll")}${drin.length ? ` · ${EN ? "with" : "mit"} ${drin.map(p => p.ich === ichHash ? (EN ? "you" : "dir") : p.name).join(", ")}` : ""}`));
+    auto.append(txt);
+    if (ichDabei && d.ich !== ichHash) {
+      const ichDrin = meineF === "mit:" + d.ich.slice(0, 6);
+      if (ichDrin || (frei > 0 && !meineF.startsWith("fahre:"))) {
+        const b = el("button", "auto-knopf" + (ichDrin ? " an" : ""), ichDrin ? (EN ? "Leave car" : "Aussteigen") : (EN ? "🙌 Ride along" : "🙌 Mitfahren")); b.type = "button";
+        b.onclick = (e) => { e.stopPropagation(); fahrtSetzen(ev, ichDrin ? "" : "mit:" + d.ich.slice(0, 6), d.name); };
+        auto.append(b);
+      }
+    }
+    z.append(auto);
+  }
   const tr_ = crewInfo.treff[evKey(ev)];
   if (tr_) { const t = el("div", "treff"); t.append(el("b", "", "📍 Treffpunkt: "), document.createTextNode(tr_.wert + (tr_.name ? ` (${tr_.name})` : ""))); z.append(t); }
   if (zusagen.has(evKey(ev))) { const tb = el("button", "treff-knopf", tr_ ? "📍 Treffpunkt ändern" : "📍 Treffpunkt festlegen"); tb.type = "button"; tb.onclick = (e) => { e.stopPropagation(); treffDialog(ev); }; z.append(tb); }
-  if (fahrer.length || sucher.length) z.append(el("div", "fahrt-info", [fahrer.length ? `🚗 ${fahrer.reduce((s, p) => s + (+p.fahrt.slice(6) || 0), 0)} freie Plätze` : "", sucher.length ? `🙋 ${sucher.length} sucht Mitfahrt` : ""].filter(Boolean).join(" · ")));
+  if (sucher.length) z.append(el("div", "fahrt-info", `🙋 ${sucher.map(nameVon).join(", ")} ${sucher.length === 1 && sucher[0].ich !== ichHash ? (EN ? "needs a ride" : "sucht Mitfahrt") : (EN ? "need a ride" : "suchen Mitfahrt")}`));
   return z;
 }
 async function crewLaden() {
@@ -1824,13 +1850,13 @@ async function crewMelden(ev, aktion) {
     return r.ok;
   } catch (e) { return false; }
 }
-async function fahrtSetzen(ev, fahrt) {
+async function fahrtSetzen(ev, fahrt, fahrerName) {
   try {
     // Die Mitfahr-Angabe hängt an der Zusage auf dem Server – fehlt sie dort (nur auf dem Handy gespeichert), zuerst nachmelden
     if (!(crewZusagen[evKey(ev)] || []).some(p => p.ich === ichHash)) await crewMelden(ev, "dabei");
     const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ crew: crew.code, event_key: evKey(ev), aktion: "fahrt", fahrt, geraet: geraetId() }) });
-    zeigeToast(!r.ok ? "Server gerade nicht erreichbar" : fahrt.startsWith("fahre:") ? `🚗 Deine Crew sieht: ${fahrt.slice(6)} Plätze frei` : fahrt === "suche" ? "🙋 Deine Crew sieht, dass du eine Mitfahrt suchst" : "Mitfahr-Angabe entfernt");
+    zeigeToast(!r.ok ? (r.status === 400 && fahrt.startsWith("mit:") ? "Mitfahren braucht das neue Server-Update" : "Server gerade nicht erreichbar") : fahrt.startsWith("fahre:") ? `🚗 Deine Crew sieht: ${fahrt.slice(6)} Plätze frei` : fahrt.startsWith("mit:") ? `🙌 ${EN ? "You ride with" : "Du fährst mit"} ${fahrerName || ""}` : fahrt === "suche" ? "🙋 Deine Crew sieht, dass du eine Mitfahrt suchst" : "Mitfahr-Angabe entfernt");
   } catch (e) { zeigeToast("Server gerade nicht erreichbar"); }
   crewLaden();
 }
@@ -2739,7 +2765,7 @@ function guideZeigen() {
       ["💥 Drop", "springt der Countdown auf 0, gibt's eine Laser-Explosion."],
       ["❤️ Lieblings-DJs", "bei «🎧 Reinhören» auf 🤍 tippen – Events mit deinen DJs werden markiert, Filter «Nur meine DJs»."],
       ["⭐ Bewerten", "unter «Schon erlebt»: Sterne und Notiz für jede Party – zählt fürs Party-Jahr."],
-      ["🚗 Mitfahren", "mit Crew und Zusage: «Ich fahre» (freie Plätze) oder «Suche Mitfahrt»."],
+      ["🚗 Mitfahren", "mit Crew und Zusage: «Ich fahre» (freie Plätze), «Suche Mitfahrt» – oder beim Auto eines anderen «🙌 Mitfahren»."],
       ["⚠️ Effekte reduzieren", "ganz unten: schaltet Strobo, Blitze und Animationen aus."]]],
     ["📻 Radio & Reinhören", [
       ["📻 unten rechts", "öffnet das Radio: ▶ abspielen, ⏭ nächster Sender, 📣 Air-Horn."],
@@ -4496,6 +4522,7 @@ function crewAenderungen(zusagen) {
       const evName = ev ? ev.name : "";
       crewNeu.add(k);
       if (fahrt.startsWith("fahre:") && (!war || !war.includes("fahre:"))) meldungen.push(`🚗 ${name} fährt zu «${evName}» – ${fahrt.slice(6)} Plätze frei`);
+      else if (ichHash && fahrt === "mit:" + ichHash.slice(0, 6)) meldungen.push(`🙌 ${name} fährt bei dir mit («${evName}»)`);
       else if (!war) meldungen.push(`🔥 ${name} ist jetzt bei «${evName}» dabei`);
     }
   }

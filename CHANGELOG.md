@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.76.0 – 06.12.2026
+- 🙌 Mitfahren: Bei jedem Auto in der Crew steht «🚗 Lena fährt · 2 frei · mit Tom» mit Knopf «🙌 Mitfahren» bzw. «Aussteigen». Freie Plätze zählen automatisch runter, der Fahrer bekommt «🙌 Tom fährt bei dir mit». Braucht zusagen.php vom 06.12.
+
 ## v1.75.1 – 05.12.2026
 - Lounge-Modus in «Mitternacht»-Farben: Nachtblau, Eisblau, sanftes Violett statt Gold/Altrosa.
 

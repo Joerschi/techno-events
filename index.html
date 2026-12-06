@@ -458,6 +458,7 @@
   .aus-name { font: 800 1.15rem Inter, sans-serif; margin-bottom: 2px; }
   .aus-ort { color: var(--text); font-size: .95rem; } .aus-lineup { color: var(--muted); font-size: .88rem; margin-top: 2px; }
   .aus-text .tags { margin-top: 8px; } .aus-text .tipp { margin-top: 6px; }
+  .vv-knopf { text-decoration: none; cursor: pointer; }
   .aus-monat { margin: 18px 0 8px; font: 700 .8rem "Space Mono", monospace; color: var(--cyan); text-transform: uppercase; letter-spacing: .1em; }
   .aus-crew { padding: 0 12px 12px; display: grid; gap: 8px; }
   .aus-knoepfe { display: flex; gap: 6px; padding: 8px 12px 12px; }
@@ -1298,7 +1299,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.78.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.78.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1473,7 +1474,7 @@ const DICT = {
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "🎟 Tickets": "🎟 Tickets", "Mitfahren braucht das neue Server-Update": "Riding along needs the new server update", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "Vorverkauf in den Kalender": "Add ticket sale to calendar", "🎟 Tickets": "🎟 Tickets", "Mitfahren braucht das neue Server-Update": "Riding along needs the new server update", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -2927,7 +2928,7 @@ function eventKarte(ev, rang) {
   if (ev.preis) tags.append(el("span", "chip klein", ev.preis));
   const TS = { ausverkauft: ["🚫 Ausverkauft", "ts-rot"], wenige: ["🔥 Wenige Tickets", "ts-gelb"], abendkasse: ["🎟 Nur Abendkasse", "ts-blau"], gratis: ["🆓 Eintritt frei", "ts-gruen"] };
   if (TS[ev.tickets]) tags.append(el("span", "chip klein ts " + TS[ev.tickets][1], TS[ev.tickets][0]));
-  { const vv = vorverkaufText(ev); if (vv) tags.append(el("span", "chip klein ts ts-gelb", vv)); }
+  { const vk = vorverkaufKnopf(ev); if (vk) tags.append(vk); }
   if (ev.alter) tags.append(el("span", "chip klein ts", ev.alter));
   k.append(tags);
   if (ev.tipp) k.append(el("div", "tipp", "→ " + (EN && ev.tipp_en || ev.tipp)));
@@ -4430,6 +4431,25 @@ function vorverkaufText(ev) {
   const zeit = ev.vorverkauf.slice(11, 16);
   return `⏰ ${EN ? "Tickets from" : "Vorverkauf ab"} ${wann}${zeit ? " " + zeit : ""}`;
 }
+// Vorverkaufsstart als Kalender-Eintrag (30 Min., Erinnerung 15 Min. vorher) – damit man die Early Birds nicht verpasst
+function vorverkaufStart(ev) { return new Date(ev.vorverkauf.slice(0, 10) + "T" + (ev.vorverkauf.slice(11, 16) || "09:00")); }
+function vorverkaufKnopf(ev) {
+  const txt = vorverkaufText(ev); if (!txt) return null;
+  const st = vorverkaufStart(ev), en = new Date(st.getTime() + 30 * 60e3);
+  const titel = `🎟 ${EN ? "Ticket sale" : "Vorverkauf"}: ${ev.name}`;
+  const info = [`${ev.name} · ${kurzDatum(ev)}${ev.start ? " " + ev.start : ""}${ev.club ? " · " + ev.club : ""}`, ev.link ? (EN ? "Tickets: " : "Tickets: ") + ev.link : "", "Techno Events: " + eventLink(ev)].filter(Boolean).join("\n");
+  const a = link("chip klein ts ts-gelb vv-knopf", "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(titel) + "&dates=" + gcalStamp(st) + "/" + gcalStamp(en) + "&ctz=Europe/Zurich&details=" + encodeURIComponent(info), txt + " · 📅");
+  a.title = EN ? "Add ticket sale to calendar" : "Vorverkauf in den Kalender";
+  if (IOS) a.onclick = (e) => {
+    e.preventDefault();
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Techno Events//DE", "BEGIN:VEVENT", "UID:vv-" + evKey(ev).replace(/[^a-z0-9@.-]/gi, "") + "@techno.howeverto.me", "DTSTAMP:" + icsStempel(new Date()),
+      "DTSTART:" + icsStempel(st), "DTEND:" + icsStempel(en), "SUMMARY:" + icsText(titel), "DESCRIPTION:" + icsText(info.replace(/\\n/g, "\n")), ev.link ? "URL:" + ev.link : "",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(titel), "TRIGGER:-PT15M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    const l = document.createElement("a"); l.href = url; l.download = "vorverkauf.ics"; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  };
+  return a;
+}
 function ausblickZeigen() {
   const liste = document.getElementById("ausblick-liste");
   liste.innerHTML = "";
@@ -4455,7 +4475,7 @@ function ausblickZeigen() {
     if (a.preis) tags.append(el("span", "chip klein", a.preis));
     const TS = { ausverkauft: "🚫 Ausverkauft", wenige: "🔥 Wenige Tickets", abendkasse: "🎟 Nur Abendkasse", gratis: "🆓 Eintritt frei" };
     if (TS[a.tickets]) tags.append(el("span", "chip klein ts", TS[a.tickets]));
-    { const vv = vorverkaufText(a); if (vv) tags.append(el("span", "chip klein ts ts-gelb", vv)); }
+    { const vk = vorverkaufKnopf(a); if (vk) tags.append(vk); }
     if (a.alter) tags.append(el("span", "chip klein ts", a.alter));
     if (tags.childNodes.length) n.append(tags);
     if (a.tipp) n.append(el("div", "tipp", "→ " + (EN && a.tipp_en ? a.tipp_en : a.tipp)));

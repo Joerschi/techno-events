@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.78.1 – 06.12.2026
+- «⏰ Vorverkauf ab … · 📅» antippen = Kalender-Eintrag zum Vorverkaufsstart (30 Min., auf dem iPhone mit Erinnerung 15 Min. vorher, Ticket-Link in der Beschreibung).
+
 ## v1.78.0 – 06.12.2026
 - Ausblick mit Monatsüberschriften und – wie bei den Wochenend-Partys – «Ich bin dabei», Crew-Zeile, «Ich fahre», «Suche Mitfahrt» und «🙌 Mitfahren». So kann die Crew Monate im Voraus planen.
 - «⏰ Vorverkauf ab Mi 9.12. 10:00», solange der Vorverkauf noch nicht läuft (Feld vorverkauf, kommt mit der Ausgabe).

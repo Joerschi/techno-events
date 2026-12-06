@@ -1,5 +1,10 @@
 # Changelog – Techno Events
 
+## v1.78.0 – 06.12.2026
+- Ausblick mit Monatsüberschriften und – wie bei den Wochenend-Partys – «Ich bin dabei», Crew-Zeile, «Ich fahre», «Suche Mitfahrt» und «🙌 Mitfahren». So kann die Crew Monate im Voraus planen.
+- «⏰ Vorverkauf ab Mi 9.12. 10:00», solange der Vorverkauf noch nicht läuft (Feld vorverkauf, kommt mit der Ausgabe).
+- Event-Schlüssel ohne ' " < > – Crew-Zusagen klappen jetzt auch bei Namen wie «New Year's».
+
 ## v1.77.1 – 06.12.2026
 - ♡ (Club folgen) steht jetzt vor dem Club-Namen und rutscht nicht mehr allein auf eine neue Zeile.
 - Lounge: Maskottchen und Radio gedämpft statt Pink/Grün.

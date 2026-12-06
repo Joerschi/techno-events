@@ -458,6 +458,8 @@
   .aus-name { font: 800 1.15rem Inter, sans-serif; margin-bottom: 2px; }
   .aus-ort { color: var(--text); font-size: .95rem; } .aus-lineup { color: var(--muted); font-size: .88rem; margin-top: 2px; }
   .aus-text .tags { margin-top: 8px; } .aus-text .tipp { margin-top: 6px; }
+  .aus-monat { margin: 18px 0 8px; font: 700 .8rem "Space Mono", monospace; color: var(--cyan); text-transform: uppercase; letter-spacing: .1em; }
+  .aus-crew { padding: 0 12px 12px; display: grid; gap: 8px; }
   .aus-knoepfe { display: flex; gap: 6px; padding: 8px 12px 12px; }
   .aus-knoepfe > * { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--panel2); color: var(--text); text-decoration: none; font-size: 1.1rem; cursor: pointer; }
   .aus-knoepfe .aus-ticket { flex: 1; width: auto; font: 800 .85rem Inter, sans-serif; text-transform: uppercase; letter-spacing: .04em; border-color: var(--acid); color: var(--acid); }
@@ -1296,7 +1298,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.77.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.78.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2925,6 +2927,7 @@ function eventKarte(ev, rang) {
   if (ev.preis) tags.append(el("span", "chip klein", ev.preis));
   const TS = { ausverkauft: ["🚫 Ausverkauft", "ts-rot"], wenige: ["🔥 Wenige Tickets", "ts-gelb"], abendkasse: ["🎟 Nur Abendkasse", "ts-blau"], gratis: ["🆓 Eintritt frei", "ts-gruen"] };
   if (TS[ev.tickets]) tags.append(el("span", "chip klein ts " + TS[ev.tickets][1], TS[ev.tickets][0]));
+  { const vv = vorverkaufText(ev); if (vv) tags.append(el("span", "chip klein ts ts-gelb", vv)); }
   if (ev.alter) tags.append(el("span", "chip klein ts", ev.alter));
   k.append(tags);
   if (ev.tipp) k.append(el("div", "tipp", "→ " + (EN && ev.tipp_en || ev.tipp)));
@@ -4197,7 +4200,7 @@ async function ticketsUebernehmen() {
   try { localStorage.setItem("te-tickets-import", "1"); } catch (e) {}
   favSpeichern(); zeigeToast("★ Deine Tickets sind jetzt deine Favoriten");
 }
-function evKey(ev) { return (ev.id || ev.name) + "@" + (ev.datum || ""); }
+function evKey(ev) { return String(ev.id || ev.name).replace(/['"<>]/g, "’").slice(0, 100) + "@" + (ev.datum || ""); }   // Server nimmt keine ' " < > (z. B. «New Year's»)
 function sternKnopf(ev) {
   const sk = ev.fav_key || evKey(ev);           // Favoriten behalten ihren eigenen Schlüssel
   const b = el("button", "stern" + (merkliste.has(sk) ? " on" : ""), merkliste.has(sk) ? "★" : "☆");
@@ -4416,11 +4419,24 @@ function topZeigen() {
   if (!top.length) return;
   top.forEach((e, i) => liste.append(eventKarte(e, i + 1)));
 }
+// «Vorverkauf ab Mi 9.12.» solange der Vorverkauf noch nicht läuft
+function vorverkaufText(ev) {
+  if (!ev.vorverkauf || !/^\d{4}-\d{2}-\d{2}/.test(ev.vorverkauf)) return "";
+  const d = new Date(ev.vorverkauf.slice(0, 10) + "T" + (ev.vorverkauf.slice(11, 16) || "00:00")), jetzt = new Date();
+  if (d <= jetzt) return "";
+  const heute = new Date(jetzt); heute.setHours(0, 0, 0, 0);
+  const tage = Math.round((new Date(d).setHours(0, 0, 0, 0) - heute) / 864e5);
+  const wann = tage === 0 ? (EN ? "today" : "heute") : tage === 1 ? (EN ? "tomorrow" : "morgen") : `${TAGE[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
+  const zeit = ev.vorverkauf.slice(11, 16);
+  return `⏰ ${EN ? "Tickets from" : "Vorverkauf ab"} ${wann}${zeit ? " " + zeit : ""}`;
+}
 function ausblickZeigen() {
   const liste = document.getElementById("ausblick-liste");
   liste.innerHTML = "";
   if (!daten.ausblick || !daten.ausblick.length) { liste.append(el("div", "leer", "Der Ausblick kommt mit der nächsten Ausgabe.")); return; }
-  for (const a of daten.ausblick) {
+  let monat = "";
+  for (const a of [...daten.ausblick].sort((x, y) => startDatum(x) - startDatum(y))) {
+    { const m = startDatum(a).toLocaleDateString(EN ? "en-GB" : "de-CH", { month: "long", year: "numeric" }); if (m !== monat) { monat = m; liste.append(el("div", "aus-monat", m)); } }
     // Eine Karte pro Event: Poster mit Datum + Stern, darunter alles Wichtige und die Knöpfe – ohne erst merken zu müssen
     const d = startDatum(a);
     const z = el("div", "aus" + (merkliste.has(evKey(a)) ? " gemerkt" : ""));
@@ -4439,6 +4455,7 @@ function ausblickZeigen() {
     if (a.preis) tags.append(el("span", "chip klein", a.preis));
     const TS = { ausverkauft: "🚫 Ausverkauft", wenige: "🔥 Wenige Tickets", abendkasse: "🎟 Nur Abendkasse", gratis: "🆓 Eintritt frei" };
     if (TS[a.tickets]) tags.append(el("span", "chip klein ts", TS[a.tickets]));
+    { const vv = vorverkaufText(a); if (vv) tags.append(el("span", "chip klein ts ts-gelb", vv)); }
     if (a.alter) tags.append(el("span", "chip klein ts", a.alter));
     if (tags.childNodes.length) n.append(tags);
     if (a.tipp) n.append(el("div", "tipp", "→ " + (EN && a.tipp_en ? a.tipp_en : a.tipp)));
@@ -4450,6 +4467,10 @@ function ausblickZeigen() {
     k.append(waKnopf("", whatsappLink(a), "💬"));
     if (a.link) k.append(link("aus-ticket", a.link, "🎟 Tickets"));
     z.append(k);
+    // Zusagen, Crew und Mitfahren wie bei den Wochenend-Partys – man plant ja oft Monate im Voraus
+    { const ak = aktionen(a), teil = el("div", "aus-crew");
+      ak.querySelectorAll(".party-zahl, .crew-zeile, .dabei-zeile, .fahrt-zeile, .aktionen > .btn.dabei").forEach(x => teil.append(x));
+      if (teil.childNodes.length) z.append(teil); }
     liste.append(z);
   }
 }

@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.78.2 – 06.12.2026
+- Vorverkaufs-Hinweis (mit Kalender-Eintrag) auch bei den Favoriten – auch für Favoriten, die vor der Ausgabe gemerkt wurden.
+- Ticket-Hinweise (Ausverkauft, Vorverkauf …) in Karten und Favoriten wieder farbig.
+
 ## v1.78.1 – 06.12.2026
 - «⏰ Vorverkauf ab … · 📅» antippen = Kalender-Eintrag zum Vorverkaufsstart (30 Min., auf dem iPhone mit Erinnerung 15 Min. vorher, Ticket-Link in der Beschreibung).
 

@@ -2652,7 +2652,7 @@
   {
    "name": "Klewen DayDance – Harmlos Techno",
    "datum": "2027-04-03",
-   "start": "",
+   "start": "12:00",
    "club": "Klewenalp",
    "adresse": "Klewenalpbahn, 6375 Beckenried",
    "stadt": "Beckenried",
@@ -2663,38 +2663,17 @@
     "Techno",
     "Daydance"
    ],
-   "link": "https://www.luzern.com/de/event/klewen-daydance-2027-harmlos-techno",
+   "link": "https://www.harmlos-techno.ch/klewen-daydance",
    "auto_min": 1,
    "navi": "https://www.google.com/maps/dir/?api=1&destination=Klewenalpbahn%2C%20Beckenried&travelmode=driving",
    "openair": true,
    "hoehe": 1600,
    "veranstalter": "Harmlos Techno",
-   "tipp": "Erster von zwei Samstagen (zweiter Termin: 10.4.) – Harmlos holt den DayDance zurück auf die Klewenalp, zwei Stages mit Blick über den Vierwaldstättersee. Line-up und Tickets folgen.",
-   "tipp_en": "First of two Saturdays (second date: 10 Apr) – Harmlos brings the DayDance back to Klewenalp, two stages overlooking Lake Lucerne. Line-up and tickets to follow."
-  },
-  {
-   "name": "Klewen DayDance – 2. Samstag",
-   "datum": "2027-04-10",
-   "start": "",
-   "club": "Klewenalp",
-   "adresse": "Klewenalpbahn, 6375 Beckenried",
-   "stadt": "Beckenried",
-   "lat": 46.966342,
-   "lon": 8.473215,
-   "lineup": [],
-   "genre": [
-    "Techno",
-    "Daydance"
-   ],
-   "link": "https://www.luzern.com/de/event/klewen-daydance-2027-harmlos-techno",
-   "auto_min": 1,
-   "navi": "https://www.google.com/maps/dir/?api=1&destination=Klewenalpbahn%2C%20Beckenried&travelmode=driving",
-   "openair": true,
-   "hoehe": 1600,
-   "veranstalter": "Harmlos Techno",
-   "tipp": "Zweiter Termin (erster: 3.4.) – Harmlos DayDance auf der Klewenalp, zwei Stages mit Blick über den Vierwaldstättersee. Line-up und Tickets folgen.",
-   "tipp_en": "Second date (first: 3 Apr) – Harmlos DayDance on Klewenalp, two stages overlooking Lake Lucerne. Line-up and tickets to follow.",
-   "id": "klewen-daydance-2027-04-10"
+   "tipp": "Harmlos holt den DayDance zurück auf die Klewenalp – Techno auf 1600 m mit Blick über den Vierwaldstättersee. Tickets nur als Kombi mit Gondelbahn; bei schlechtem Wetter gibt es ein Verschiebedatum.",
+   "tipp_en": "Harmlos brings the DayDance back to Klewenalp – techno at 1,600 m overlooking Lake Lucerne. Tickets only as a combo with the gondola; there is a backup date if the weather is bad.",
+   "ende": "22:00",
+   "vorverkauf": "2026-12-13T12:00",
+   "preis": "nur Kombiticket inkl. Gondelbahn"
   },
   {
    "id": "rigi-daydance-2027",

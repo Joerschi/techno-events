@@ -1089,7 +1089,7 @@
   .leaflet-container { background: #0b0b0e !important; font-family: Inter, sans-serif; }
   .leaflet-control-attribution { background: rgba(0,0,0,.6) !important; color: #aaa !important; font-size: 10px; } .leaflet-control-attribution a { color: #ccc !important; }
   body.ruhig .pin.live { animation: none; }
-  .club-folgen { margin-left: 4px; padding: 0 6px; border: none; background: none; color: var(--laser); font-size: 1.05rem; cursor: pointer; vertical-align: middle; }
+  .club-folgen { margin: 0 4px 0 -4px; padding: 0 6px; border: none; background: none; color: var(--laser); font-size: 1.05rem; cursor: pointer; vertical-align: middle; }
   .club-tag { display: inline-block; margin-left: 8px; padding: 2px 6px; font: 800 .62rem "Space Mono", monospace; color: #fff; background: rgba(255,16,240,.25); border: 1px solid var(--laser); vertical-align: middle; }
   .chip.ts { color: #fff !important; }
   .chip.ts-rot { border-color: #ff3b3b !important; color: #ff6b6b !important; } .chip.ts-gelb { border-color: var(--gelb) !important; color: var(--gelb) !important; } .chip.ts-blau { border-color: var(--cyan) !important; color: var(--cyan) !important; } .chip.ts-gruen { border-color: var(--acid) !important; color: var(--acid) !important; }
@@ -1118,6 +1118,7 @@
   body.lounge .ticker, body.lounge .scroll-leiste { filter: saturate(.35); }
   body.lounge .letsgo { box-shadow: none; }
   body.lounge .booth, body.lounge .logo-platte, body.lounge .party-banner, body.lounge .nacht-knopf, body.lounge .radio-leiste, body.lounge .tonight { filter: saturate(.45); }
+  body.lounge .radio-knopf.maskottchen, body.lounge #radio-leiste { filter: saturate(.2) brightness(.95); }   /* Maskottchen & Radio in Nachtblau */
   body.lounge .modus-btn { color: var(--acid); border-color: var(--acid); }
   .we-hinweis { width: 100%; margin: 4px 0 14px; padding: 10px 12px; background: var(--panel); border: 1px dashed var(--line); color: var(--text); text-align: left; font: 600 .88rem Inter, sans-serif; cursor: pointer; }
   .we-hinweis b { color: var(--acid); }
@@ -1295,7 +1296,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.77.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.77.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2910,7 +2911,7 @@ function eventKarte(ev, rang) {
   if (!imPoster || titel.childNodes.length) k.append(titel);
   if (laeuftJetzt(ev)) oben.querySelector(".zeit").append(el("span", "noch", "● " + nochText(ev)));
   const ort = el("div", "ort", [ev.club, ev.stadt].filter(Boolean).join(" · "));
-  if (ev.club) { const fb = el("button", "club-folgen" + (clubFolgt(ev) ? " an" : ""), clubFolgt(ev) ? "❤️" : "♡"); fb.type = "button"; fb.title = clubFolgt(ev) ? "Club entfolgen" : "Club folgen"; fb.setAttribute("aria-label", fb.title); fb.onclick = (e) => { e.stopPropagation(); clubUmschalten(ev); }; ort.append(fb); }
+  if (ev.club) { const fb = el("button", "club-folgen" + (clubFolgt(ev) ? " an" : ""), clubFolgt(ev) ? "❤️" : "♡"); fb.type = "button"; fb.title = clubFolgt(ev) ? "Club entfolgen" : "Club folgen"; fb.setAttribute("aria-label", fb.title); fb.onclick = (e) => { e.stopPropagation(); clubUmschalten(ev); }; ort.prepend(fb); }   // vorne: rutscht nie allein auf eine neue Zeile
   if (ev.adresse) ort.append(el("small", "", ev.adresse));
   k.append(ort);
   if (ev.lineup && ev.lineup.length) {

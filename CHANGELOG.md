@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.77.1 – 06.12.2026
+- ♡ (Club folgen) steht jetzt vor dem Club-Namen und rutscht nicht mehr allein auf eine neue Zeile.
+- Lounge: Maskottchen und Radio gedämpft statt Pink/Grün.
+
 ## v1.77.0 – 06.12.2026
 - Ausblick neu als Karten: Poster mit Datum + Zeit oben links und ★ oben rechts, darunter Club, Fahrzeit, Lineup, Genre, Preis/Status, Tipp und eine Knopfzeile (🎧 📅 📍 💬 + grosser «🎟 Tickets»). Man sieht alles, ohne erst zu merken.
 

@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.78.5 – 07.12.2026
+- Desktop: zwei gleich breite Spalten (statt 1/3 – 2/3), Partys wieder einreihig; Ausblick bleibt links unter den Favoriten.
+
 ## v1.78.4 – 07.12.2026
 - Desktop: Spalten etwa gleich lang – Partys rechts in zwei Reihen nebeneinander, Ausblick links unter den Favoriten. Mitlaufende linke Spalte wieder entfernt (überlappte den Fuss).
 

@@ -956,6 +956,12 @@
   .wrap.zwei > footer { grid-column: 1 / -1; }
   .wrap.zwei .spalte-r > .label:first-child { margin-top: 18px; }
   .spalte-l, .spalte-r { min-width: 0; }
+  /* Desktop: linke Spalte bleibt beim Scrollen stehen (keine leere Fläche neben der langen Party-Liste) */
+  .wrap.zwei .spalte-l { position: sticky; top: 46px; max-height: calc(100vh - 56px); overflow-y: auto; scrollbar-width: none; padding-bottom: 20px; }
+  .wrap.zwei .spalte-l::-webkit-scrollbar { display: none; }
+  .filter .reihe.tag-reihe { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .filter .reihe.tag-reihe .chip { margin: 0 !important; width: 100%; text-align: center; padding-left: 2px; padding-right: 2px; }
+  .filter > .reihe:nth-child(1) .chip.sort, .filter .reihe.tag-reihe .chip.sort { grid-column: auto; }
   /* ---- Lebende App: Tageszeit, Wochenend-Rhythmus, Jahreszeit ---- */
   .laser { transition: opacity 2s, filter 2s; }
   body.zeit-tag .laser { opacity: .45; filter: saturate(.8); }
@@ -1045,7 +1051,7 @@
   .suche input { width: 100%; box-sizing: border-box; padding: 12px 40px 12px 12px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font: 600 .95rem Inter, sans-serif; border-radius: 0; -webkit-appearance: none; }
   .suche input:focus { outline: none; border-color: var(--acid); }
   .suche input::-webkit-search-cancel-button { display: none; }
-  .suche button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
+  .suche #suche-weg { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
   .suche-kopf { margin: 0 0 10px; font: 700 .8rem "Space Mono", monospace; color: var(--acid); text-transform: uppercase; letter-spacing: .05em; }
   .titel.im-poster { font-size: 0; margin: 2px 0 6px; } .titel.im-poster span { font-size: .7rem; margin-left: 0; margin-right: 6px; }
   .crew-live { color: #ff3b3b; font-weight: 800; margin-bottom: 4px; animation: puls 1.6s ease-in-out infinite; }
@@ -1070,7 +1076,8 @@
   .w-knoepfe a, .w-knoepfe button { flex: 1 1 auto; padding: 10px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 700 .88rem Inter, sans-serif; text-decoration: none; text-align: center; cursor: pointer; }
   .nacht .weiter-inhalt { text-align: left; margin: 10px 0; padding: 12px; border: 1px solid rgba(244,255,0,.5); }
   .suche { display: flex; gap: 8px; } .suche input { flex: 1; }
-  .karte-knopf { flex: none; width: 48px; border: 1px solid var(--line); background: var(--panel); font-size: 1.25rem; cursor: pointer; }
+  .suche { position: relative; } .suche #suche-weg { right: 4px; }
+  .karte-knopf { flex: none; width: 48px; height: 46px; border: 1px solid var(--line); background: var(--panel); font-size: 1.25rem; cursor: pointer; }
   .suche button#suche-weg { right: 4px; }
   .karte-hg { position: fixed; inset: 0; z-index: 200; background: #050304; display: flex; flex-direction: column; }
   body.karte-offen { overflow: hidden; }
@@ -1270,7 +1277,7 @@
 
     <div class="label" id="weekend"><b>// Wochenende</b><small id="we-anzahl"></small></div>
     <div class="region" id="region"></div>
-    <div class="suche"><button type="button" id="karte-knopf" class="karte-knopf" aria-label="Party-Karte">🗺</button><input id="suche" type="search" placeholder="🔎 DJ, Party oder Club suchen" autocomplete="off" enterkeyhint="search" aria-label="Suchen"><button type="button" id="suche-weg" hidden aria-label="Suche löschen">✕</button></div>
+    <div class="suche"><button type="button" id="karte-knopf" class="karte-knopf" aria-label="Party-Karte" title="Party-Karte">🗺️</button><input id="suche" type="search" placeholder="🔎 DJ, Party oder Club suchen" autocomplete="off" enterkeyhint="search" aria-label="Suchen"><button type="button" id="suche-weg" hidden aria-label="Suche löschen">✕</button></div>
     <div class="filter" id="filter"></div>
     <div id="event-liste"></div>
     <div class="ampel">
@@ -1304,7 +1311,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.78.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.78.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -4292,7 +4299,7 @@ function filterZeigen() {
   // Zeile 0: Wochenende wählen (nur wenn die Ausgabe mehrere Wochenenden enthält)
   if (weAktiv()) f.append(chipReihe(weListe(), "we", k => `${weLabel(k)} · ${daten.events.filter(e => weKey(e) === k).length}`)), f.lastChild.classList.add("we-reihe");
   // Zeile 1: Tag + Sortierung
-  const r1 = chipReihe(["Alle", "Fr", "Sa", "So"], "tag");
+  const r1 = chipReihe(["Alle", "Fr", "Sa", "So"], "tag"); r1.classList.add("tag-reihe");
   const sort = el("button", "chip sort", filter.sort === "zeit" ? "↕ Fahrt" : "↕ Start");
   sort.onclick = () => { filter.sort = filter.sort === "zeit" ? "start" : "zeit"; filterZeigen(); listeZeigen(); };
   const nMerk = evW.filter(e => merkliste.has(evKey(e))).length;

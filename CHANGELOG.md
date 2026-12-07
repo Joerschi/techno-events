@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.78.3 – 07.12.2026
+- Desktop: linke Spalte bleibt beim Scrollen stehen, Karten-Knopf sauber links neben der Suche, Tages-Zeile (Alle/Fr/Sa/So/★/Fahrt) gleich breit.
+
 ## v1.78.2 – 06.12.2026
 - Vorverkaufs-Hinweis (mit Kalender-Eintrag) auch bei den Favoriten – auch für Favoriten, die vor der Ausgabe gemerkt wurden.
 - Ticket-Hinweise (Ausverkauft, Vorverkauf …) in Karten und Favoriten wieder farbig.

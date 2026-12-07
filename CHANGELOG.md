@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.78.4 – 07.12.2026
+- Desktop: Spalten etwa gleich lang – Partys rechts in zwei Reihen nebeneinander, Ausblick links unter den Favoriten. Mitlaufende linke Spalte wieder entfernt (überlappte den Fuss).
+
 ## v1.78.3 – 07.12.2026
 - Desktop: linke Spalte bleibt beim Scrollen stehen, Karten-Knopf sauber links neben der Suche, Tages-Zeile (Alle/Fr/Sa/So/★/Fahrt) gleich breit.
 

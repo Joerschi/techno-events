@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.80.3 – 09.12.2026
+- Crew-Check zählt Personen nach Spitzname (keine Doppelten mehr durch Browser + App).
+
 ## v1.80.2 – 09.12.2026
 - Bestehende Crew mit kurzem Code (z. B. TECHNO) kann nach einer Neuinstallation wieder beigetreten werden – neue kurze Codes bleiben gesperrt.
 

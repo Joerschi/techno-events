@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.80.6 – 09.12.2026
+- Ausblick: Datum als flaches Schild oben links – überdeckt lange Titel auf zwei Zeilen nicht mehr.
+
 ## v1.80.5 – 09.12.2026
 - Event-Karten: Datum ausgeschrieben in der ersten Zeile (z. B. «SAMSTAG, 12. DEZEMBER»), Uhrzeit in der zweiten.
 

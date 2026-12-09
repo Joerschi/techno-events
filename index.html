@@ -1059,6 +1059,7 @@
   .meta-ort b, .bpm { white-space: nowrap; }
   @media (max-width: 370px) { .meta .bpm { display: none; } .meta-ort b { font-size: .8em; } }   /* kleine Handys: Kopfzeile bleibt einzeilig */
   .karte .zeit { font-size: 1.12rem; }
+  .zeit.zwei-zeilen { line-height: 1.25; } .zeit.zwei-zeilen .z-datum { font-size: .8em; letter-spacing: .02em; white-space: nowrap; } .zeit.zwei-zeilen .z-uhr { white-space: nowrap; }
   .tbody .cd { margin-bottom: 10px; }
   .weiter { margin: 12px 0 6px; padding: 14px 14px 10px; border: 2px solid var(--gelb); background: linear-gradient(160deg, rgba(244,255,0,.12), rgba(255,106,0,.12) 60%, rgba(0,0,0,.6)); }
   .w-kopf { font: 900 1.25rem Unbounded, sans-serif; color: #fff; }
@@ -1312,7 +1313,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.80.4<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.80.5<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2995,7 +2996,13 @@ function eventKarte(ev, rang) {
   if (rang) k.append(el("div", "rang", "0" + rang));
   const oben = el("div", "zeile-oben");
   const zeitText = `${ev.start || "?"}${ev.ende ? "–" + ev.ende : ""}`;
-  oben.append(el("div", "zeit", `${kurzDatum(ev).toUpperCase()} · ${zeitText}`));   // Datum immer sichtbar (auch bei den Top 3)
+  { // Zeile 1: Datum ausgeschrieben, Zeile 2: Uhrzeit (immer sichtbar, auch bei den Top 3)
+    const z = el("div", "zeit zwei-zeilen"), sd = startDatum(ev);
+    let dt = sd.toLocaleDateString(EN ? "en-GB" : "de-CH", { weekday: "long", day: "numeric", month: "long" });
+    if (dt.length > 21) dt = sd.toLocaleDateString(EN ? "en-GB" : "de-CH", { weekday: "long", day: "numeric", month: "short" });   // «Donnerstag, 30. Sept.» – passt auch auf kleine Handys
+    z.append(el("div", "z-datum", dt.toUpperCase()), el("div", "z-uhr", zeitText));
+    oben.append(z);
+  }
   oben.append(eqFuer(ev));
   oben.append(sternKnopf(ev));
   k.append(oben);
@@ -3008,7 +3015,7 @@ function eventKarte(ev, rang) {
   if ((partyNeu[evKey(ev)] || 0) >= 3) titel.append(el("span", "hot-tag", "🔥 HOT"));
   if (clubFolgt(ev)) titel.append(el("span", "club-tag", "❤️ DEIN CLUB"));
   if (!imPoster || titel.childNodes.length) k.append(titel);
-  if (laeuftJetzt(ev)) oben.querySelector(".zeit").append(el("span", "noch", "● " + nochText(ev)));
+  if (laeuftJetzt(ev)) oben.querySelector(".z-uhr").append(el("span", "noch", "● " + nochText(ev)));
   const ort = el("div", "ort", [ev.club, ev.stadt].filter(Boolean).join(" · "));
   if (ev.club) { const fb = el("button", "club-folgen" + (clubFolgt(ev) ? " an" : ""), clubFolgt(ev) ? "❤️" : "♡"); fb.type = "button"; fb.title = clubFolgt(ev) ? "Club entfolgen" : "Club folgen"; fb.setAttribute("aria-label", fb.title); fb.onclick = (e) => { e.stopPropagation(); clubUmschalten(ev); }; ort.prepend(fb); }   // vorne: rutscht nie allein auf eine neue Zeile
   if (ev.adresse) ort.append(el("small", "", ev.adresse));

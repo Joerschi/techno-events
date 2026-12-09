@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.80.5 – 09.12.2026
+- Event-Karten: Datum ausgeschrieben in der ersten Zeile (z. B. «SAMSTAG, 12. DEZEMBER»), Uhrzeit in der zweiten.
+
 ## v1.80.4 – 09.12.2026
 - 💾 Sichern: Sicherung lässt sich jetzt auch direkt in der App zurückholen (Link einfügen) – klappt, wenn der Link im Browser statt in der App aufgeht.
 - Crew-Check zählt erst nach Gerät, dann nach Spitzname (keine Doppelten durch «+1»/«Jemand»).

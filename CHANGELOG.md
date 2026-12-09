@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.80.1 – 09.12.2026
+- Crew-Mitglieder: gleicher Spitzname wird nur einmal gezeigt (z. B. Handy-App + Browser).
+- Android-Browser: geteilte Links (Crew-Einladung, Event, Sicherung) zeigen oben «📱 In der Techno-Events-App öffnen».
+
 ## v1.80.0 – 09.12.2026
 - 💾 Sichern ## v1.79.0 Wiederherstellen: Link mit Crew, Favoriten, Zusagen, Geräte-ID und Einstellungen (komprimiert, kein Server). Per WhatsApp an sich selbst schicken – nach Neuinstallation antippen, alles ist wieder da. Im Fuss und im Crew-Fenster.
 

@@ -1110,6 +1110,9 @@
   .auto-text { flex: 1; min-width: 0; font-size: .86rem; } .auto-text b { color: var(--cyan); }
   .auto-knopf { flex: none; padding: 7px 10px; border: 1px solid var(--cyan); background: none; color: var(--cyan); font: 700 .8rem Inter, sans-serif; cursor: pointer; }
   .auto-knopf.an { background: var(--cyan); color: #000; }
+  .app-oeffnen-leiste { position: fixed; left: 10px; right: 10px; top: calc(10px + env(safe-area-inset-top)); z-index: 150; display: flex; gap: 6px; }
+  .app-oeffnen { flex: 1; padding: 12px; background: var(--acid); color: #000; font: 800 .9rem Inter, sans-serif; text-align: center; text-decoration: none; box-shadow: 0 0 18px rgba(57,255,20,.6); }
+  .app-oeffnen-leiste button { width: 44px; border: 1px solid var(--line); background: var(--panel); color: #fff; }
   .crew-check { margin-top: 12px; font: 700 .72rem "Space Mono", monospace; color: var(--muted); }
 
   /* ---------- Floor / Lounge ---------- */
@@ -1309,7 +1312,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.80.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern</button></span></div>
+</svg></span>TECHNO EVENTS · v1.80.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1484,7 +1487,7 @@ const DICT = {
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "💾 Sichern": "💾 Backup", "💾 Wiederherstellen": "💾 Restore", "💾 Crew & Favoriten sichern": "💾 Back up crew & favourites", "💬 Per WhatsApp an mich": "💬 Send to myself via WhatsApp", "📋 Link kopieren": "📋 Copy link", "📤 Teilen …": "📤 Share …", "✓ Wiederherstellen": "✓ Restore", "Wiederherstellen ersetzt die Daten auf diesem Gerät.": "Restoring replaces the data on this device.", "Schick dir diesen Link selbst (z. B. per WhatsApp an dich oder als Notiz). Nach einem Neuinstallieren oder auf einem neuen Handy: Link antippen – Crew, Favoriten, Zusagen und Einstellungen sind wieder da.": "Send this link to yourself (e.g. via WhatsApp or as a note). After reinstalling or on a new phone: tap the link – crew, favourites, RSVPs and settings are back.", "⚠️ Der Link enthält deine Geräte-ID – wer ihn hat, kann in deiner Crew als du auftreten. Nur an dich selbst schicken.": "⚠️ The link contains your device ID – anyone who has it can appear as you in your crew. Only send it to yourself.", "📋 Sicherungs-Link kopiert": "📋 Backup link copied", "✓ Wiederhergestellt – lädt neu …": "✓ Restored – reloading …", "Sicherungs-Link ist beschädigt": "Backup link is damaged", "Vorverkauf in den Kalender": "Add ticket sale to calendar", "🎟 Tickets": "🎟 Tickets", "Mitfahren braucht das neue Server-Update": "Riding along needs the new server update", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "📱 In der Techno-Events-App öffnen": "📱 Open in the Techno Events app", "💾 Sichern": "💾 Backup", "💾 Wiederherstellen": "💾 Restore", "💾 Crew & Favoriten sichern": "💾 Back up crew & favourites", "💬 Per WhatsApp an mich": "💬 Send to myself via WhatsApp", "📋 Link kopieren": "📋 Copy link", "📤 Teilen …": "📤 Share …", "✓ Wiederherstellen": "✓ Restore", "Wiederherstellen ersetzt die Daten auf diesem Gerät.": "Restoring replaces the data on this device.", "Schick dir diesen Link selbst (z. B. per WhatsApp an dich oder als Notiz). Nach einem Neuinstallieren oder auf einem neuen Handy: Link antippen – Crew, Favoriten, Zusagen und Einstellungen sind wieder da.": "Send this link to yourself (e.g. via WhatsApp or as a note). After reinstalling or on a new phone: tap the link – crew, favourites, RSVPs and settings are back.", "⚠️ Der Link enthält deine Geräte-ID – wer ihn hat, kann in deiner Crew als du auftreten. Nur an dich selbst schicken.": "⚠️ The link contains your device ID – anyone who has it can appear as you in your crew. Only send it to yourself.", "📋 Sicherungs-Link kopiert": "📋 Backup link copied", "✓ Wiederhergestellt – lädt neu …": "✓ Restored – reloading …", "Sicherungs-Link ist beschädigt": "Backup link is damaged", "Vorverkauf in den Kalender": "Add ticket sale to calendar", "🎟 Tickets": "🎟 Tickets", "Mitfahren braucht das neue Server-Update": "Riding along needs the new server update", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -2011,7 +2014,7 @@ function crewDialog(ev, vorgabeCode) {
     const ein = waKnopf("btn wa popup-einladen", einladenLink(), "📨 Freunde in die Crew einladen");
     f.append(ein);
     // Crew-Check: hilft beim Vergleichen zweier Handys (gleicher Code? Server erreichbar? gleiche Version?)
-    const ml = (crewInfo.mitglieder || []).slice().sort((a, b) => (a.seit || "").localeCompare(b.seit || ""));
+    const ml = crewMitglieder().sort((a, b) => (a.seit || "").localeCompare(b.seit || ""));
     if (ml.length) {
       const box = el("div", "crew-mitglieder");
       box.append(el("div", "cm-titel", `👥 In der Crew (${ml.length})`));
@@ -2897,7 +2900,7 @@ function halloZeigen() {
   if (!crew.name) { h.hidden = true; return; }
   const gruss = el("span"); gruss.append(document.createTextNode("Hey "), el("b", "", crew.name), document.createTextNode(" 👋"));
   h.append(gruss);
-  if (crew.code) { const anz = (crewInfo.mitglieder || []).length; const c = el("button", "", "👥 " + crew.code + (anz > 1 ? " · " + anz : "")); c.type = "button"; c.title = "Crew"; c.onclick = () => crewDialog(null); h.append(c);
+  if (crew.code) { const anz = crewMitglieder().length; const c = el("button", "", "👥 " + crew.code + (anz > 1 ? " · " + anz : "")); c.type = "button"; c.title = "Crew"; c.onclick = () => crewDialog(null); h.append(c);
     const tk = el("button", "", "🎶"); tk.type = "button"; tk.title = "Track mit der Crew teilen"; tk.onclick = crewTrackDialog; h.append(tk); }
   h.hidden = false;
   let ct = document.getElementById("crew-track");
@@ -3602,6 +3605,15 @@ async function liveMelden(ev) {
   try { await fetch(CREWINFO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ crew: crew.code, name: crew.name || "", art: "live", geraet: geraetId(), wert: ev ? evKey(ev) : "" }) }); crewInfoLaden(); } catch (e) {}
 }
 function crewLive() { const jetzt = new Date(); return (crewInfo.live || []).map(l => ({ ...l, ev: [...daten.events, ...favoriten].find(e => evKey(e) === l.key) })).filter(l => l.ev && endDatum(l.ev) > jetzt); }
+// Wer mit App UND Browser drin ist, steht nur einmal da (gleicher Spitzname = eine Person; «du» gewinnt)
+function crewMitglieder() {
+  const m = new Map();
+  for (const x of crewInfo.mitglieder || []) {
+    const k = String(x.name || "").trim().toLowerCase(), alt = m.get(k);
+    if (!alt || x.ich === ichHash || (alt.ich !== ichHash && (x.zuletzt || "") > (alt.zuletzt || ""))) m.set(k, x);
+  }
+  return [...m.values()];
+}
 async function mitgliedMelden(weg, code) {
   const c = code || crew.code; if (!c) return;
   try { await fetch(CREWINFO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ crew: c, name: crew.name || "", art: "mitglied", geraet: geraetId(), weg: !!weg }) }); } catch (e) {}
@@ -4916,6 +4928,16 @@ document.getElementById("modus-btn").onclick = () => {
 document.getElementById("karte-knopf").onclick = () => karteZeigen();
 document.getElementById("sichern-link").onclick = () => sichernDialog();
 setTimeout(sicherungPruefen, 600);
+// Geteilter Link (Crew-Einladung, Event, Sicherung) im Android-Browser geöffnet, obwohl die App installiert ist?
+// → «In der App öffnen» (intent:// klappt auch, wenn Android den Link nicht automatisch der App gibt)
+(() => {
+  const q = location.search;
+  if (!/Android/i.test(navigator.userAgent) || window.TechnoApp || !/[?&](crew|e|sicherung)=/.test(q)) return;
+  const b = el("a", "app-oeffnen", "📱 In der Techno-Events-App öffnen");
+  b.href = "intent://techno.howeverto.me/" + q + "#Intent;scheme=https;package=ch.technoevents.app;end";
+  const zu = el("button", "", "✕"); zu.type = "button"; zu.onclick = (e) => { e.preventDefault(); w.remove(); };
+  const w = el("div", "app-oeffnen-leiste"); w.append(b, zu); document.body.append(w);
+})();
 document.getElementById("ruhig-link").onclick = () => { ruhig = !ruhig; try { localStorage.setItem("te-ruhig", ruhig ? "1" : "0"); } catch (e) {} ruhigAnwenden(); zeigeToast(ruhig ? "⚠️ Effekte reduziert – kein Strobo, keine Blitze" : "✨ Effekte wieder an"); };
 ruhigAnwenden();
 document.getElementById("willkommen-los").onclick = () => guideZeigen();

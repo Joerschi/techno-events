@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.80.2 – 09.12.2026
+- Bestehende Crew mit kurzem Code (z. B. TECHNO) kann nach einer Neuinstallation wieder beigetreten werden – neue kurze Codes bleiben gesperrt.
+
 ## v1.80.1 – 09.12.2026
 - Crew-Mitglieder: gleicher Spitzname wird nur einmal gezeigt (z. B. Handy-App + Browser).
 - Android-Browser: geteilte Links (Crew-Einladung, Event, Sicherung) zeigen oben «📱 In der Techno-Events-App öffnen».

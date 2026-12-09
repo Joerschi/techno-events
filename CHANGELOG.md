@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.80.0 – 09.12.2026
+- 💾 Sichern ## v1.79.0 Wiederherstellen: Link mit Crew, Favoriten, Zusagen, Geräte-ID und Einstellungen (komprimiert, kein Server). Per WhatsApp an sich selbst schicken – nach Neuinstallation antippen, alles ist wieder da. Im Fuss und im Crew-Fenster.
+
 ## v1.79.0 – 09.12.2026
 - Lange Party-Namen stehen im Poster auf zwei Zeilen statt abgeschnitten – dadurch keine doppelte Überschrift mehr (auch mit «FÜR DICH»).
 - Android-App bekommt Favoriten und Zusagen mit aktuellem Vorverkaufsstart (für die Erinnerung «🎟 In 15 Min. startet der Vorverkauf», ab App 3.6).

@@ -1309,7 +1309,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.78.5<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
+</svg></span>TECHNO EVENTS · v1.79.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2340,12 +2340,20 @@ function posterBauen(ev, gross, W, H) {
   tag.textContent = fam.toUpperCase();
   // Titel gross wie auf einem Flyer – passt sich der Länge an
   let name = (ev.name || "").toUpperCase().replace(/\s+/g, " ").trim();
-  if (name.length > 34) name = name.slice(0, 32).trim() + "…";
-  const fs = name.length <= 9 ? (gross ? 46 : 40) : name.length <= 15 ? (gross ? 36 : 31) : name.length <= 22 ? (gross ? 28 : 25) : (gross ? 23 : 20);
+  if (name.length > 60) name = name.slice(0, 58).trim() + "…";
+  // Lange Namen auf zwei Zeilen – so steht der ganze Name im Poster und muss nicht nochmals darunter stehen
+  let zeilen = [name];
+  if (name.length > 24) { const mitte = name.length / 2; let best = -1; for (let i = 0; i < name.length; i++) if (name[i] === " " && (best < 0 || Math.abs(i - mitte) < Math.abs(best - mitte))) best = i; if (best > 0) zeilen = [name.slice(0, best), name.slice(best + 1)]; }
+  const lang = Math.max(...zeilen.map(z => z.length));
+  const fs = zeilen.length > 1 ? (lang <= 15 ? (gross ? 28 : 25) : (gross ? 23 : 20)) : name.length <= 9 ? (gross ? 46 : 40) : name.length <= 15 ? (gross ? 36 : 31) : (gross ? 28 : 25);
   const ty = H - (ev.lineup && ev.lineup.length ? 34 : 18);
-  const titel = svgEl("text", { x: 14, y: ty, fill: "#fff", "font-family": "Unbounded, sans-serif", "font-weight": 900, "font-size": fs, stroke: f1, "stroke-width": 1, style: `paint-order:stroke;filter:drop-shadow(0 0 6px ${f1})` });
-  titel.textContent = name;
-  if (name.length * fs * .8 > W - 28) { titel.setAttribute("textLength", W - 28); titel.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+  const titel = svgEl("g", {});
+  zeilen.forEach((z, i) => {
+    const t = svgEl("text", { x: 14, y: ty - (zeilen.length - 1 - i) * Math.round(fs * 1.05), fill: "#fff", "font-family": "Unbounded, sans-serif", "font-weight": 900, "font-size": fs, stroke: f1, "stroke-width": 1, style: `paint-order:stroke;filter:drop-shadow(0 0 6px ${f1})` });
+    t.textContent = z;
+    if (z.length * fs * .8 > W - 28) { t.setAttribute("textLength", W - 28); t.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+    titel.append(t);
+  });
   svg.append(titel); if (!gross) svg.append(tag);   // Datum steht auf der Karte – im Poster nicht doppelt
   if (ev.lineup && ev.lineup.length) {
     const lu = ev.lineup.slice(0, 4).join(" · ").toUpperCase();
@@ -2914,7 +2922,7 @@ function eventKarte(ev, rang) {
   oben.append(sternKnopf(ev));
   k.append(oben);
   if (merkliste.has(evKey(ev))) k.classList.add("gemerkt");
-  const imPoster = (ev.name || "").replace(/\s+/g, " ").trim().length <= 34;   // das Poster zeigt Namen bis 34 Zeichen ganz – nicht doppelt
+  const imPoster = (ev.name || "").replace(/\s+/g, " ").trim().length <= 60;   // das Poster zeigt Namen bis 60 Zeichen ganz (2 Zeilen) – nicht doppelt
   const titel = el("div", "titel" + (imPoster ? " im-poster" : ""), imPoster ? "" : ev.name);
   if (imPoster) k.setAttribute("aria-label", ev.name);
   if (zusagen.has(evKey(ev))) titel.append(el("span", "dabei-tag", "DABEI ✓"));
@@ -3269,6 +3277,7 @@ function allesNeuZeichnen() {
   requestAnimationFrame(() => { neuZeichnenGeplant = false; allesNeuZeichnenJetzt(); });
 }
 function allesNeuZeichnenJetzt() {
+  androidMelden();
   document.body.classList.toggle("ohne-ampel", !startBeiBasis()); partyBannerZeigen(); ticketsZeigen(); topZeigen(); filterZeigen(); listeZeigen(); ausblickZeigen(); }
 let stillerStart = false;
 document.getElementById("standort-btn").onclick = (e) => { if (e) e.preventDefault(); standortDialog(); };
@@ -4000,7 +4009,7 @@ function ticketsZeigen() {
     b.append(el("span", "cd" + (tage <= 3 ? " bald" : ""), laeuft ? "● LÄUFT GERADE" : tage <= 0 ? "HEUTE!" : tage === 1 ? "MORGEN!" : `IN ${tage} TAGEN`));
     // Am Party-Tag (und am Tag davor) direkt hier: Bild für WhatsApp-Status / Insta-Story
     if (tage <= 1 && !offen) { const sk = el("button", "story-knopf", laeuftJetzt(t) ? "📍 Ich bin hier · teilen" : "📸 Als Story teilen"); sk.type = "button"; sk.onclick = (e) => { e.stopPropagation(); storyTeilen(t); }; queueMicrotask(() => b.append(sk)); }   // ans Ende der Karte
-    if (offen || (t.name || "").replace(/\s+/g, " ").trim().length > 34) b.append(el("div", "tn", t.name));   // steht sonst schon ganz im Poster
+    if (offen || (t.name || "").replace(/\s+/g, " ").trim().length > 60) b.append(el("div", "tn", t.name));   // steht sonst schon ganz im Poster
     else b.setAttribute("aria-label", t.name);
     b.append(el("div", "to", [t.club, t.stadt].filter(Boolean).join(" · ") || "Ort folgt"));
     if (wetterMoeglich(t)) { const wz = el("div", ""); b.append(wz); wetterInKarte(t, wz); }
@@ -4166,7 +4175,19 @@ function favSpeichern() {
   try { localStorage.setItem("te-favs", JSON.stringify(favoriten)); } catch (e) {}
   setSpeichern("te-merk", merkliste);
   // eigene Android-App: Favoriten fürs Widget melden
-  try { if (window.TechnoApp && TechnoApp.favoritenSpeichern) TechnoApp.favoritenSpeichern(JSON.stringify(favoriten)); } catch (e) {}
+  androidMelden();
+}
+// Android-App: Favoriten (+ Zusagen) mit aktuellem Vorverkaufsstart melden → Widget & Erinnerungen (auch «Vorverkauf in 15 Min.»)
+let androidZuletzt = "";
+function androidMelden() {
+  try {
+    if (!(window.TechnoApp && TechnoApp.favoritenSpeichern)) return;
+    const quelle = [...(daten.events || []), ...(daten.ausblick || [])];
+    const liste = favoriten.map(f => { const q = quelle.find(e => evKey(e) === evKey(f)); return q ? Object.assign({}, f, { vorverkauf: q.vorverkauf || f.vorverkauf || "", link: q.link || f.link || "" }) : f; });
+    for (const e of quelle) if (zusagen.has(evKey(e)) && !liste.some(f => evKey(f) === evKey(e))) liste.push(e);
+    const j = JSON.stringify(liste); if (j === androidZuletzt) return; androidZuletzt = j;
+    TechnoApp.favoritenSpeichern(j);
+  } catch (e) {}
 }
 function favSchnappschuss(ev, key) { const c = Object.assign({}, ev); delete c.fav_key; return Object.assign(c, { fav_key: key || evKey(ev), region: ev.region || region }); }
 function favHinzu(ev) {
@@ -4479,7 +4500,7 @@ function ausblickZeigen() {
     const st = sternKnopf(a); st.classList.add("aus-stern"); kopf.append(st);
     z.append(kopf);
     const n = el("div", "aus-text");
-    if ((a.name || "").replace(/\s+/g, " ").trim().length > 34) n.append(el("div", "aus-name", a.name));   // sonst steht er ganz im Poster
+    if ((a.name || "").replace(/\s+/g, " ").trim().length > 60) n.append(el("div", "aus-name", a.name));   // sonst steht er ganz im Poster
     n.append(el("div", "aus-ort", [a.club, a.stadt, autoMin(a) ? "🚗 " + fmtMin(autoMin(a)) : ""].filter(Boolean).join(" · ")));
     if (a.lineup && a.lineup.length) n.append(el("div", "aus-lineup", a.lineup.join(" · ")));
     const tags = el("div", "tags");

@@ -3,6 +3,6 @@
   "target": {
     "namespace": "android_app",
     "package_name": "ch.technoevents.app",
-    "sha256_cert_fingerprints": ["70:0D:BB:17:46:CF:C8:57:74:65:A5:8C:54:19:ED:96:52:06:C8:D1:22:95:70:7F:27:51:DF:8E:9C:54:91:8F"]
+    "sha256_cert_fingerprints": ["6A:ED:63:7D:57:22:E6:B3:23:36:CC:AA:71:61:82:FA:DC:D5:44:DC:44:2F:8C:D3:25:E0:01:2E:88:DB:CD:F1", "70:0D:BB:17:46:CF:C8:57:74:65:A5:8C:54:19:ED:96:52:06:C8:D1:22:95:70:7F:27:51:DF:8E:9C:54:91:8F"]
   }
 }]

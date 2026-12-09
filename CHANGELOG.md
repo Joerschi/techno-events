@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.80.4 – 09.12.2026
+- 💾 Sichern: Sicherung lässt sich jetzt auch direkt in der App zurückholen (Link einfügen) – klappt, wenn der Link im Browser statt in der App aufgeht.
+- Crew-Check zählt erst nach Gerät, dann nach Spitzname (keine Doppelten durch «+1»/«Jemand»).
+
 ## v1.80.3 – 09.12.2026
 - Crew-Check zählt Personen nach Spitzname (keine Doppelten mehr durch Browser + App).
 

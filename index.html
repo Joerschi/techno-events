@@ -1312,7 +1312,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.80.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern</button></span></div>
+</svg></span>TECHNO EVENTS · v1.80.4<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1958,11 +1958,22 @@ async function sichernDialog() {
   f.append(wa, kopie);
   if (navigator.share) { const t = el("button", "btn", "📤 Teilen …"); t.type = "button"; t.onclick = () => navigator.share({ title: "Techno Events Sicherung", text: link }).catch(() => {}); f.append(t); }
   f.append(el("p", "crew-check", "⚠️ Der Link enthält deine Geräte-ID – wer ihn hat, kann in deiner Crew als du auftreten. Nur an dich selbst schicken."));
-  popup("💾 Sichern", f);
+  // Zurückholen direkt hier – klappt auch, wenn der Link im Browser statt in der App aufgeht
+  f.append(el("label", "", "📥 Sicherung zurückholen – Link hier einfügen"));
+  const ein = el("input"); ein.placeholder = "https://techno.howeverto.me/?sicherung=…"; ein.autocomplete = "off"; ein.spellcheck = false;
+  const fe = el("div", "popup-fehler", "");
+  const hol = el("button", "btn", "📥 Zurückholen"); hol.type = "button";
+  hol.onclick = () => {
+    const m = ein.value.trim().match(/sicherung=([zj][A-Za-z0-9_-]+)/) || ein.value.trim().match(/^([zj][A-Za-z0-9_-]{20,})$/);
+    if (!m) { fe.textContent = "Das ist kein Sicherungs-Link – bitte den ganzen Link einfügen."; return; }
+    schliessen(); sicherungPruefen(m[1]);
+  };
+  f.append(ein, fe, hol);
+  const schliessen = popup("💾 Sichern", f);
 }
-async function sicherungPruefen() {
-  const p = new URLSearchParams(location.search).get("sicherung"); if (!p) return;
-  history.replaceState(null, "", location.pathname);   // Link nicht in der Adresszeile stehen lassen
+async function sicherungPruefen(eingefuegt) {
+  const p = typeof eingefuegt === "string" ? eingefuegt : new URLSearchParams(location.search).get("sicherung"); if (!p) return;
+  if (typeof eingefuegt !== "string") history.replaceState(null, "", location.pathname);   // Link nicht in der Adresszeile stehen lassen
   let obj; try { obj = JSON.parse(await entpacken(p)); } catch (e) { zeigeToast("Sicherungs-Link ist beschädigt"); return; }
   if (!obj || !obj.s) return;
   const s = obj.s, cr = (() => { try { return JSON.parse(s["te-crew"] || "{}"); } catch (e) { return {}; } })();
@@ -2022,7 +2033,8 @@ function crewDialog(ev, vorgabeCode) {
       ml.forEach(m => { const c = el("span", "cm-name" + (m.ich === ichHash ? " ich" : ""), m.name + (m.ich === ichHash ? " (du)" : "")); c.title = (EN ? "since " : "dabei seit ") + (m.seit || "").split("-").reverse().join("."); r.append(c); });
       box.append(r); f.append(box);
     }
-    const leute = new Set([...Object.values(crewZusagen).flat(), ...ml].map(p => String(p.name || p.ich || "").trim().toLowerCase()).filter(Boolean));
+    const gname = {}; for (const m of crewInfo.mitglieder || []) if (m.ich) gname[m.ich] = m.name;   // gleiches Gerät = gleiche Person, gleicher Spitzname = gleiche Person
+    const leute = new Set([...Object.values(crewZusagen).flat(), ...ml].map(p => String(gname[p.ich] || p.name || p.ich || "").trim().toLowerCase()).filter(Boolean));
     const st = crewLaden.status, ver = (document.querySelector(".fuss") || document.body).textContent.match(/v\d+\.\d+\.\d+/);
     { const sb = el("button", "btn", "💾 Crew & Favoriten sichern"); sb.type = "button"; sb.onclick = () => sichernDialog(); f.append(sb); }
     f.append(el("p", "crew-check", `${st === "ok" ? "✓ Verbunden" : st ? "✗ Server: " + st : "… verbinde"} · ${crew.code} · ${leute.size} ${leute.size === 1 ? "Person" : "Personen"} · ${ver ? ver[0] : ""}`));

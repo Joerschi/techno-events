@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.80.7 – 09.12.2026
+- 💾 Sicherungs-Link etwa 4× kürzer: Favoriten, die noch im Programm stehen, baut die App beim Zurückholen selbst wieder auf.
+
 ## v1.80.6 – 09.12.2026
 - Ausblick: Datum als flaches Schild oben links – überdeckt lange Titel auf zwei Zeilen nicht mehr.
 

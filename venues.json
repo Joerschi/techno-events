@@ -27,5 +27,10 @@
 {"name": "Lido Beach House", "adresse": "Lidostrasse 6a, 6006 Luzern", "stadt": "Luzern", "lat": 47.0525, "lon": 8.336, "auto_km": 22, "auto_min": 22, "oev_halt": "Luzern, Verkehrshaus"},
 {"name": "Südpol", "adresse": "Arsenalstrasse 28, 6010 Kriens", "stadt": "Kriens", "lat": 47.0357, "lon": 8.2893, "auto_km": 22, "auto_min": 22, "oev_halt": "Kriens, Mattenhof"},
 {"name": "Kopfklang Club", "adresse": "Emmenweidstrasse 20, 6020 Emmenbrücke", "stadt": "Emmen", "lat": 47.08, "lon": 8.277, "auto_km": 29, "auto_min": 27, "oev_halt": "Emmenbrücke"},
-{"name": "Musikzentrum Sedel", "adresse": "Sedelstrasse, 6020 Emmenbrücke", "stadt": "Luzern", "lat": 47.0728, "lon": 8.2985, "auto_km": 27, "auto_min": 26, "oev_halt": "Luzern, Sedel"}
+{"name": "Musikzentrum Sedel", "adresse": "Sedelstrasse, 6020 Emmenbrücke", "stadt": "Luzern", "lat": 47.0728, "lon": 8.2985, "auto_km": 27, "auto_min": 26, "oev_halt": "Luzern, Sedel"},
+{"name": "Club04", "adresse": "", "stadt": "Zürich", "lat": 47.37771, "lon": 8.52673, "auto_km": 74, "auto_min": 66, "oev_halt": ""},
+{"name": "Stiftung Brasilea", "adresse": "Westquai 39, 4057 Basel", "stadt": "Basel", "lat": 47.5874, "lon": 7.5915, "auto_km": 119, "auto_min": 96, "oev_halt": "Basel Kleinhüningen"},
+{"name": "Chlösterli", "adresse": "", "stadt": "Gstaad", "lat": 46.4746, "lon": 7.2864, "auto_km": 150, "auto_min": 140, "oev_halt": ""},
+{"name": "Dynamo", "adresse": "Wasserwerkstrasse 21, 8006 Zürich", "stadt": "Zürich", "lat": 47.3826, "lon": 8.5413, "auto_km": 74, "auto_min": 66, "oev_halt": "Zürich Stampfenbachplatz"},
+{"name": "Magic Mountain Zermatt", "adresse": "", "stadt": "Zermatt", "lat": 46.0245, "lon": 7.7486, "auto_km": 200, "auto_min": 190, "oev_halt": "Zermatt Bahnhof"}
 ]

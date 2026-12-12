@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.80.8 – 12.12.2026
+- Partymodus: «Wo geht’s weiter?» – Pfeil-Knöpfe wieder klein rechts, Partyname und Ort gut lesbar.
+
 ## v1.80.7 – 09.12.2026
 - 💾 Sicherungs-Link etwa 4× kürzer: Favoriten, die noch im Programm stehen, baut die App beim Zurückholen selbst wieder auf.
 

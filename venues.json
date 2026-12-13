@@ -32,5 +32,21 @@
 {"name": "Stiftung Brasilea", "adresse": "Westquai 39, 4057 Basel", "stadt": "Basel", "lat": 47.5874, "lon": 7.5915, "auto_km": 119, "auto_min": 96, "oev_halt": "Basel Kleinhüningen"},
 {"name": "Chlösterli", "adresse": "", "stadt": "Gstaad", "lat": 46.4746, "lon": 7.2864, "auto_km": 150, "auto_min": 140, "oev_halt": ""},
 {"name": "Dynamo", "adresse": "Wasserwerkstrasse 21, 8006 Zürich", "stadt": "Zürich", "lat": 47.3826, "lon": 8.5413, "auto_km": 74, "auto_min": 66, "oev_halt": "Zürich Stampfenbachplatz"},
-{"name": "Magic Mountain Zermatt", "adresse": "", "stadt": "Zermatt", "lat": 46.0245, "lon": 7.7486, "auto_km": 200, "auto_min": 190, "oev_halt": "Zermatt Bahnhof"}
+{"name": "Magic Mountain Zermatt", "adresse": "", "stadt": "Zermatt", "lat": 46.0245, "lon": 7.7486, "auto_km": 200, "auto_min": 190, "oev_halt": "Zermatt Bahnhof"},
+{"name": "Dachstock Reitschule", "adresse": "Neubrückstrasse 8, 3012 Bern", "stadt": "Bern", "lat": 46.9511, "lon": 7.4383, "auto_km": 99, "auto_min": 82, "oev_halt": "Bern", "ampel": "gruen"},
+{"name": "Kater Karlo", "adresse": "Bankgässchen 6, 3011 Bern", "stadt": "Bern", "lat": 46.9475, "lon": 7.4435, "auto_km": 98, "auto_min": 82, "oev_halt": "Bern Bärenplatz", "ampel": "gruen"},
+{"name": "KUGL", "adresse": "Güterbahnhofstrasse 4, 9000 St. Gallen", "stadt": "St. Gallen", "lat": 47.4219, "lon": 9.3685, "auto_km": 142, "auto_min": 105, "oev_halt": "St. Gallen", "ampel": "orange"},
+{"name": "Bourbaki Panorama Luzern", "adresse": "Löwenplatz 11, 6004 Luzern", "stadt": "Luzern", "lat": 47.0567, "lon": 8.3109, "auto_km": 20, "auto_min": 22, "oev_halt": "Luzern, Löwenplatz", "ampel": "gruen"},
+{"name": "Le Petit Prince", "adresse": "Bleicherweg 21, 8002 Zürich", "stadt": "Zürich", "lat": 47.3683, "lon": 8.5346, "auto_km": 73, "auto_min": 64, "oev_halt": "Zürich Enge", "ampel": "gruen"},
+{"name": "Viertel Klub", "adresse": "Münchensteinerstrasse 81, 4052 Basel", "stadt": "Basel", "lat": 47.5368, "lon": 7.6036, "auto_km": 117, "auto_min": 94, "oev_halt": "Basel, Dreispitz", "ampel": "gruen"},
+{"name": "Nordportal Eventhalle", "adresse": "Nordportal, 5400 Baden", "stadt": "Baden", "lat": 47.48, "lon": 8.306, "auto_km": 88, "auto_min": 72, "oev_halt": "Baden", "ampel": "orange"},
+{"name": "Riders Club (Riders Hotel)", "adresse": "Via Murschetg 1, 7032 Laax", "stadt": "Laax", "lat": 46.8236, "lon": 9.219, "auto_km": 175, "auto_min": 140, "oev_halt": "Laax, Murschetg", "ampel": "grau"},
+{"name": "Sport- und Kongresszentrum Arosa", "adresse": "Sport- und Kongresszentrum, 7050 Arosa", "stadt": "Arosa", "lat": 46.78, "lon": 9.678, "auto_km": 205, "auto_min": 170, "oev_halt": "Arosa", "ampel": "grau"},
+{"name": "Neubad", "adresse": "Bireggstrasse 36, 6003 Luzern", "stadt": "Luzern", "lat": 47.0436, "lon": 8.3087, "auto_km": 21, "auto_min": 23, "oev_halt": "Luzern, Pilatusplatz", "ampel": "gruen"},
+{"name": "Galvanik Zug", "adresse": "Chamerstrasse 173, 6300 Zug", "stadt": "Zug", "lat": 47.1793, "lon": 8.497, "auto_km": 38, "auto_min": 36, "oev_halt": "Zug, Galvanik", "ampel": "orange"},
+{"name": "SunIce Festival Village", "adresse": "Salastrains, 7500 St. Moritz", "stadt": "St. Moritz", "lat": 46.492, "lon": 9.836, "auto_km": 235, "auto_min": 190, "oev_halt": "St. Moritz", "ampel": "grau"},
+{"name": "Tracouet", "adresse": "Télécabine Tracouet, 1997 Haute-Nendaz", "stadt": "Nendaz", "lat": 46.183, "lon": 7.293, "auto_km": 240, "auto_min": 175, "oev_halt": "Haute-Nendaz", "ampel": "grau"},
+{"name": "Bergrestaurant Erzegg", "adresse": "Talstation Stöckalp, 6067 Melchtal", "stadt": "Melchsee-Frutt", "lat": 46.8185, "lon": 8.2697, "auto_km": 32, "auto_min": 35, "oev_halt": "Stöckalp", "ampel": "grau"},
+{"name": "Arosa Electronica", "adresse": "7050 Arosa", "stadt": "Arosa", "lat": 46.78, "lon": 9.678, "auto_km": 205, "auto_min": 170, "oev_halt": "Arosa", "ampel": "grau"},
+{"name": "Crap Sogn Gion", "adresse": "Talstation Murschetg, 7032 Laax", "stadt": "Laax", "lat": 46.8243, "lon": 9.219, "auto_km": 175, "auto_min": 140, "oev_halt": "Laax, Murschetg", "ampel": "grau"}
 ]

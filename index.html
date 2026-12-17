@@ -1116,6 +1116,13 @@
   .app-oeffnen-leiste { position: fixed; left: 10px; right: 10px; top: calc(10px + env(safe-area-inset-top)); z-index: 150; display: flex; gap: 6px; }
   .app-oeffnen { flex: 1; padding: 12px; background: var(--acid); color: #000; font: 800 .9rem Inter, sans-serif; text-align: center; text-decoration: none; box-shadow: 0 0 18px rgba(57,255,20,.6); }
   .app-oeffnen-leiste button { width: 44px; border: 1px solid var(--line); background: var(--panel); color: #fff; }
+  .apk-leiste { position: fixed; left: 10px; right: 10px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 140; display: flex; gap: 6px; animation: apkRein .4s ease-out; }
+  .apk-los { flex: 1; padding: 11px 12px; background: var(--panel); color: #fff; border: 1px solid var(--acid); font: 700 .86rem Inter, sans-serif; text-align: left; box-shadow: 0 0 14px rgba(57,255,20,.25); }
+  .apk-zu { width: 44px; border: 1px solid var(--line); background: var(--panel); color: #fff; }
+  @keyframes apkRein { from { transform: translateY(20px); opacity: 0; } }
+  .apk-schritte { margin: 12px 0 8px 18px; padding: 0; font-size: .9rem; line-height: 1.45; } .apk-schritte li { margin: 4px 0; }
+  .crew-form a.btn { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+  .crew-form ol.apk-schritte + a { display: inline-block; margin: 4px 0 10px; color: var(--cyan); }
   .crew-check { margin-top: 12px; font: 700 .72rem "Space Mono", monospace; color: var(--muted); }
 
   /* ---------- Floor / Lounge ---------- */
@@ -1315,7 +1322,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.80.9<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.81.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -3662,6 +3669,7 @@ function saferZeigen() {
 // ======================= CREW-INFOS: Crew-Track & Treffpunkte =======================
 const CREWINFO_URL = "https://howeverto.me/techno/crewinfo.php";
 const MELDEN_URL = "https://howeverto.me/techno/melden.php";
+const APK_URL = "https://howeverto.me/techno/TechnoEvents.apk";
 let crewInfo = { track: null, treff: {}, votes: [], mitglieder: [] };
 // Mitglieder: jedes Handy meldet sich einmal am Tag (Spitzname + anonymer Kurz-Hash) – so sieht man, wer in der Crew ist
 // «Ich bin hier»: der Crew zeigen, an welcher Party man gerade ist (nur auf Knopfdruck, 10 Std. gültig)
@@ -4993,6 +5001,36 @@ document.getElementById("modus-btn").onclick = () => {
 document.getElementById("karte-knopf").onclick = () => karteZeigen();
 document.getElementById("sichern-link").onclick = () => sichernDialog();
 document.getElementById("fehlt-link").onclick = () => fehltDialog();
+// ======================= ANDROID-APP LADEN =======================
+// Nur im Android-Browser (nicht in der App selbst): Knopf in der Fusszeile + einmaliger, dezenter Hinweis.
+const IST_ANDROID_BROWSER = /Android/i.test(navigator.userAgent) && !window.TechnoApp;
+function apkDialog() {
+  const f = el("div", "crew-form");
+  f.append(el("p", "", EN ? "The Android app has everything the web app has – plus reminders for presales, radio in the background and sharing pictures straight to your WhatsApp status." : "Die Android-App kann alles wie die Web-App – plus Erinnerungen an Vorverkäufe, Radio im Hintergrund und Bilder direkt in den WhatsApp-Status teilen."));
+  const lade = el("a", "btn acid", EN ? "📲 Download app (APK)" : "📲 App herunterladen (APK)"); lade.href = APK_URL; lade.setAttribute("download", "TechnoEvents.apk");
+  f.append(lade);
+  const ol = el("ol", "apk-schritte");
+  for (const t of (EN ? ["Tap the download, then open the file.", "Android asks whether your browser may “install unknown apps” – allow it once.", "Install – done. Your crew, favourites and settings from the browser don’t move over automatically: use 💾 Save / Restore."]
+                      : ["Download antippen, dann die Datei öffnen.", "Android fragt, ob der Browser «unbekannte Apps installieren» darf – einmal erlauben.", "Installieren – fertig. Crew, Favoriten und Einstellungen aus dem Browser kommen nicht von selbst mit: mit 💾 Sichern / Zurückholen mitnehmen."])) ol.append(el("li", "", t));
+  f.append(ol);
+  const off = el("a", "", EN ? "Already installed? Open the app" : "Schon installiert? App öffnen"); off.href = "intent://techno.howeverto.me/#Intent;scheme=https;package=ch.technoevents.app;end";
+  f.append(off, el("p", "crew-check", EN ? "🔒 No Play Store, no account. The app is signed by us; updates install over the old version." : "🔒 Kein Play Store, kein Konto. Die App ist von uns signiert; Updates installieren sich über die alte Version."));
+  popup(EN ? "📲 Android app" : "📲 Android-App", f);
+  try { localStorage.setItem("te-apk-hinweis", "1"); } catch (e) {}
+}
+if (IST_ANDROID_BROWSER) {
+  document.getElementById("apk-link").hidden = false; document.getElementById("apk-trenn").hidden = false;
+  document.getElementById("apk-link").onclick = () => apkDialog();
+  setTimeout(() => {   // einmalig, und nicht gleichzeitig mit «In der App öffnen»
+    try { if (localStorage.getItem("te-apk-hinweis") || document.querySelector(".app-oeffnen-leiste, .popup")) return; } catch (e) { return; }
+    const w = el("div", "apk-leiste");
+    const b = el("button", "apk-los", EN ? "📲 Get the Android app – reminders & radio in the background" : "📲 Hol dir die Android-App – mit Erinnerungen & Radio im Hintergrund"); b.type = "button";
+    const zu = el("button", "apk-zu", "✕"); zu.type = "button"; zu.setAttribute("aria-label", EN ? "Close" : "Schliessen");
+    const weg = () => { w.remove(); try { localStorage.setItem("te-apk-hinweis", "1"); } catch (e) {} };
+    b.onclick = () => { weg(); apkDialog(); }; zu.onclick = weg;
+    w.append(b, zu); document.body.append(w);
+  }, 6000);
+}
 setTimeout(sicherungPruefen, 600);
 // Geteilter Link (Crew-Einladung, Event, Sicherung) im Android-Browser geöffnet, obwohl die App installiert ist?
 // → «In der App öffnen» (intent:// klappt auch, wenn Android den Link nicht automatisch der App gibt)

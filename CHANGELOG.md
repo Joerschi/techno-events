@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.81.0 – 17.12.2026
+- Neu: «📲 Android-App» – im Android-Browser Knopf in der Fusszeile und einmaliger Hinweis; lädt die APK von howeverto.me/techno/TechnoEvents.apk, mit Kurzanleitung.
+
 ## v1.80.9 – 17.12.2026
 - Neu: «➕ Event fehlt?» (Fusszeile und bei leerer Suche) – Link zur Event-Seite melden, ohne Konto. Die wöchentliche Ausgabe prüft die Meldungen und nimmt passende Partys auf. Server-Datei melden.php.
 

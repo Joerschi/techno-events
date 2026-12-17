@@ -1315,7 +1315,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.80.8<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.80.9<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1927,6 +1927,35 @@ function popup(titel, inhalt) {
   hg.append(box); document.body.append(hg);
   return weg;
 }
+// ======================= EVENT FEHLT? =======================
+// Party People melden einen Link (Eventfrog, RA, Club-Seite …). Gespeichert wird nur der Link und eine freiwillige Notiz –
+// kein Konto, keine Geräte-Nummer. Die wöchentliche Ausgabe (donnerstags) nimmt passende Events auf.
+function fehltDialog() {
+  const f = el("div", "crew-form");
+  f.append(el("p", "", EN ? "Is a party missing? Paste the link to the event page (Eventfrog, Resident Advisor, the club’s website …). The next weekly update (Thursdays) checks it and adds it if it’s electronic music." : "Fehlt eine Party? Füg den Link zur Event-Seite ein (Eventfrog, Resident Advisor, Club-Website …). Die nächste Ausgabe (donnerstags) prüft ihn und nimmt die Party auf, wenn es elektronische Musik ist."));
+  f.append(el("label", "", EN ? "Link" : "Link"));
+  const li = el("input"); li.type = "url"; li.placeholder = "https://eventfrog.ch/…"; li.autocomplete = "off"; li.spellcheck = false;
+  f.append(li);
+  f.append(el("label", "", EN ? "Note (optional)" : "Notiz (freiwillig)"));
+  const no = el("input"); no.maxLength = 160; no.placeholder = EN ? "e.g. “trance night, 26.3.”" : "z. B. «Trance-Nacht, 26.3.»";
+  f.append(no);
+  const fe = el("div", "popup-fehler", "");
+  const ok = el("button", "btn acid", EN ? "📨 Send" : "📨 Melden"); ok.type = "button";
+  f.append(fe, ok, el("p", "crew-check", EN ? "🔒 Only the link and your note are stored – no account, no name, no device ID." : "🔒 Gespeichert werden nur der Link und deine Notiz – kein Konto, kein Name, keine Geräte-ID."));
+  const zu = popup(EN ? "➕ Party missing?" : "➕ Event fehlt?", f);
+  setTimeout(() => li.focus(), 50);
+  ok.onclick = async () => {
+    const m = li.value.match(/https:\/\/[^\s<>"']+/);   // auch aus einer eingefügten Nachricht herauspicken
+    if (!m) { fe.textContent = EN ? "Please paste a link starting with https://" : "Bitte einen Link einfügen, der mit https:// beginnt."; return; }
+    ok.disabled = true; fe.textContent = "";
+    try {
+      const r = await fetch(MELDEN_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ link: m[0].slice(0, 400), notiz: no.value.trim() }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.fehler || "");
+      zu(); toast(EN ? "Thanks! 🙌 It’ll be checked with the next update (Thursday)." : "Danke! 🙌 Wird mit der nächsten Ausgabe (Donnerstag) geprüft.");
+    } catch (e) { ok.disabled = false; fe.textContent = (e && e.message) || (EN ? "Couldn’t send – please try again later." : "Senden hat nicht geklappt – bitte später nochmals."); }
+  };
+}
 // ======================= SICHERN & WIEDERHERSTELLEN =======================
 // Alles, was nur auf diesem Gerät liegt (Crew, Favoriten, Zusagen, Geräte-ID, Einstellungen), als Link –
 // z. B. an sich selbst per WhatsApp. Kein Server: der Inhalt steckt komplett im Link.
@@ -2102,6 +2131,7 @@ function datenschutzZeigen() {
     ["Wetter", "Für die Vorhersage gehen nur die Koordinaten des Events an Open-Meteo – nie dein Standort."],
     ["Party-Karte", "Erst wenn du die Karte öffnest, lädt die App Kartenbilder von OpenStreetMap/CARTO – dabei sieht der Kartendienst, welchen Kartenausschnitt dein Gerät abruft. Dein Standort wird nicht gesendet."],
     ["Clubs folgen", "Welchen Clubs du folgst, bleibt nur auf deinem Handy."],
+    ["«Event fehlt?»", "Wenn du einen Link meldest, speichert howeverto.me nur den Link, deine freiwillige Notiz und das Datum – keinen Namen, keine Geräte-Nummer. Nach 60 Tagen gelöscht."],
     ["Crew-Mitglieder & «Ich bin hier»", "Nur für Leute mit deinem Crew-Code sichtbar: Spitzname und – wenn du «Ich bin hier» tippst – an welcher Party du bist. «Ich bin hier» verschwindet nach 10 Stunden, Mitglieder nach 90 Tagen ohne App-Start."],
     ["Nutzerzähler", "Einmal pro Tag meldet die App anonym «ein Gerät war da» (gehashte Zufallsnummer und ob App oder Browser) an howeverto.me – keine IP, kein Standort, kein Name."],
     ["Schriften", "Liegen direkt bei der App – es wird keine Verbindung zu Google Fonts aufgebaut."],
@@ -3631,6 +3661,7 @@ function saferZeigen() {
 
 // ======================= CREW-INFOS: Crew-Track & Treffpunkte =======================
 const CREWINFO_URL = "https://howeverto.me/techno/crewinfo.php";
+const MELDEN_URL = "https://howeverto.me/techno/melden.php";
 let crewInfo = { track: null, treff: {}, votes: [], mitglieder: [] };
 // Mitglieder: jedes Handy meldet sich einmal am Tag (Spitzname + anonymer Kurz-Hash) – so sieht man, wer in der Crew ist
 // «Ich bin hier»: der Crew zeigen, an welcher Party man gerade ist (nur auf Knopfdruck, 10 Std. gültig)
@@ -4478,7 +4509,7 @@ function sucheZeigen(liste) {
   const aus = (daten.ausblick || []).filter(e => sucheTreffer(e, q));
   document.getElementById("we-anzahl").textContent = `${evs.length + aus.length} ${EN ? "results" : "Treffer"}`;
   liste.append(el("div", "suche-kopf", `🔎 ${evs.length + aus.length} ${EN ? "results for" : "Treffer für"} «${suchText.trim()}»`));
-  if (!evs.length && !aus.length) { liste.append(el("div", "leer", EN ? "Nothing found – try a shorter word." : "Nichts gefunden – probier ein kürzeres Wort.")); return; }
+  if (!evs.length && !aus.length) { liste.append(el("div", "leer", EN ? "Nothing found – try a shorter word." : "Nichts gefunden – probier ein kürzeres Wort.")); const fk = el("button", "btn", EN ? "➕ Party missing? Send us the link" : "➕ Party fehlt? Link schicken"); fk.type = "button"; fk.onclick = () => fehltDialog(); liste.append(fk); return; }
   evs.forEach(e => liste.append(eventKarte(e)));
   for (const a of aus) { const z = el("button", "fav-zeile"); z.type = "button"; const m = el("span", "fz-mitte"); m.append(el("b", "", a.name), el("small", "", `${kurzDatum(a)} · ${[a.club, a.stadt].filter(Boolean).join(", ")}`)); z.append(el("span", "fz-stern", "🔭"), m, el("span", "fz-hin", "Ausblick")); z.onclick = () => document.getElementById("ausblick").scrollIntoView({ behavior: "smooth" }); liste.append(z); }
 }
@@ -4961,6 +4992,7 @@ document.getElementById("modus-btn").onclick = () => {
   si.onkeydown = (e) => { if (e.key === "Enter") si.blur(); if (e.key === "Escape") sw.onclick(); }; }
 document.getElementById("karte-knopf").onclick = () => karteZeigen();
 document.getElementById("sichern-link").onclick = () => sichernDialog();
+document.getElementById("fehlt-link").onclick = () => fehltDialog();
 setTimeout(sicherungPruefen, 600);
 // Geteilter Link (Crew-Einladung, Event, Sicherung) im Android-Browser geöffnet, obwohl die App installiert ist?
 // → «In der App öffnen» (intent:// klappt auch, wenn Android den Link nicht automatisch der App gibt)

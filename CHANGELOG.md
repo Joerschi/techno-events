@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.80.9 – 17.12.2026
+- Neu: «➕ Event fehlt?» (Fusszeile und bei leerer Suche) – Link zur Event-Seite melden, ohne Konto. Die wöchentliche Ausgabe prüft die Meldungen und nimmt passende Partys auf. Server-Datei melden.php.
+
 ## v1.80.8 – 12.12.2026
 - Partymodus: «Wo geht’s weiter?» – Pfeil-Knöpfe wieder klein rechts, Partyname und Ort gut lesbar.
 

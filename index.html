@@ -1330,7 +1330,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.82.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.82.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -5013,7 +5013,7 @@ document.getElementById("karte-knopf").onclick = () => karteZeigen();
 document.getElementById("sichern-link").onclick = () => sichernDialog();
 document.getElementById("fehlt-link").onclick = () => fehltDialog();
 // ======================= PUSH-ERINNERUNGEN (Web Push, v. a. iPhone) =======================
-// Erinnert 15 Min. vor dem Vorverkaufsstart von Favoriten und Zusagen – wie die Android-App.
+// Erinnert 15–30 Min. vor dem Vorverkaufsstart von Favoriten und Zusagen – wie die Android-App.
 const PUSH_SEITE = /(^|\.)techno\.howeverto\.me$|^joerschi\.github\.io$|^localhost$/.test(location.hostname);
 const pushKann = () => PUSH_SEITE && !window.TechnoApp && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 const pushAn = () => { try { return localStorage.getItem("te-push") === "1"; } catch (e) { return false; } };
@@ -5023,8 +5023,9 @@ function pushErinnerungen() {
   for (const ev of kandidaten) {
     const k = evKey(ev); if (gesehen.has(k) || !ev.vorverkauf || !/^\d{4}-\d{2}-\d{2}/.test(ev.vorverkauf)) continue; gesehen.add(k);
     const st = vorverkaufStart(ev).getTime(); if (!(st > jetzt)) continue;
-    const zeit = Math.max(st - 15 * 60e3, jetzt + 60e3);
-    liste.push({ titel: EN ? "🎟 Presale starts in 15 min" : "🎟 In 15 Min. startet der Vorverkauf", text: `${ev.name} · ${kurzDatum(ev)}${ev.club ? " · " + ev.club : ""}`, url: eventLink(ev), zeit: new Date(zeit).toISOString() });
+    const zeit = Math.max(st - 30 * 60e3, jetzt + 60e3);   // 30 Min. vorher: der Takt läuft alle 15 Min. → kommt 15–30 Min. vor dem Start
+    const uhr = ev.vorverkauf.slice(11, 16) || "";
+    liste.push({ titel: uhr ? (EN ? `🎟 Presale starts at ${uhr}` : `🎟 Um ${uhr} startet der Vorverkauf`) : (EN ? "🎟 Presale starts soon" : "🎟 Gleich startet der Vorverkauf"), text: `${ev.name} · ${kurzDatum(ev)}${ev.club ? " · " + ev.club : ""}`, url: eventLink(ev), zeit: new Date(zeit).toISOString() });
   }
   return liste.sort((a, b) => a.zeit.localeCompare(b.zeit)).slice(0, 60);
 }
@@ -5072,7 +5073,7 @@ function pushDialog() {
   }
   if (!pushKann()) { f.append(el("p", "", EN ? "This browser can’t show push reminders. Tip: add presales to your calendar with the ⏰ button." : "Dieser Browser kann keine Push-Erinnerungen. Tipp: Vorverkäufe mit dem ⏰-Knopf in den Kalender eintragen.")); popup(EN ? "🔔 Reminders" : "🔔 Erinnerungen", f); return; }
   const an = pushAn(), geplant = pushErinnerungen();
-  f.append(el("p", "", EN ? "Your phone reminds you 15 minutes before the presale starts – for your favourites and the parties you’re going to. No account, no ads." : "Dein Handy erinnert dich 15 Minuten bevor der Vorverkauf startet – für deine Favoriten und die Partys, für die du zugesagt hast. Kein Konto, keine Werbung."));
+  f.append(el("p", "", EN ? "Your phone reminds you about 15–30 minutes before the presale starts – for your favourites and the parties you’re going to. No account, no ads." : "Dein Handy erinnert dich etwa 15–30 Minuten bevor der Vorverkauf startet – für deine Favoriten und die Partys, für die du zugesagt hast. Kein Konto, keine Werbung."));
   const st = el("p", "push-status", an ? (EN ? `✓ On · ${geplant.length} reminder${geplant.length === 1 ? "" : "s"} planned` : `✓ Eingeschaltet · ${geplant.length} Erinnerung${geplant.length === 1 ? "" : "en"} geplant`) : (EN ? "Off" : "Ausgeschaltet"));
   f.append(st);
   if (an && geplant.length) { const ul = el("ul", "push-liste"); for (const g of geplant.slice(0, 5)) { const d = new Date(g.zeit); ul.append(el("li", "", `${TAGE[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}. ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} – ${g.text}`)); } f.append(ul); }

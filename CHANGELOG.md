@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.82.1 – 17.12.2026
+- Push-Erinnerung kommt 30 Min. vor dem Vorverkauf (Takt alle 15 Min.) und nennt die genaue Startzeit («Um 10:00 startet der Vorverkauf»).
+
 ## v1.82.0 – 17.12.2026
 - Neu: 🔔 Push-Erinnerungen (Web Push) – 15 Min. vor dem Vorverkaufsstart von Favoriten und Zusagen, v. a. fürs iPhone (als App auf dem Home-Bildschirm). Ein-/Ausschalten und Test unter «🔔 Erinnerungen» in der Fusszeile; einmaliger Hinweis in der iPhone-App. Server-Datei push.php.
 - iPhone-Anleitung «Zum Home-Bildschirm» neu: 4 bebilderte Schritte inkl. Erinnerungen.

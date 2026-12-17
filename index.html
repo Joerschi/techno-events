@@ -1120,6 +1120,14 @@
   .apk-los { flex: 1; padding: 11px 12px; background: var(--panel); color: #fff; border: 1px solid var(--acid); font: 700 .86rem Inter, sans-serif; text-align: left; box-shadow: 0 0 14px rgba(57,255,20,.25); }
   .apk-zu { width: 44px; border: 1px solid var(--line); background: var(--panel); color: #fff; }
   @keyframes apkRein { from { transform: translateY(20px); opacity: 0; } }
+  .ios-schritte { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+  .ios-schritte li { display: grid; grid-template-columns: 24px 66px 1fr; align-items: center; gap: 8px; padding: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+  .ios-nr { width: 24px; height: 24px; display: grid; place-items: center; background: var(--cyan); color: #000; font: 900 .78rem Unbounded, sans-serif; border-radius: 50%; }
+  .ios-sym { display: grid; place-items: center; min-height: 34px; font-size: 1.3rem; }
+  .ios-hinz { color: #0a84ff; font: 700 .66rem -apple-system, Inter, sans-serif; padding: 4px 5px; border: 1px solid #0a84ff; border-radius: 6px; white-space: nowrap; }
+  .ios-txt { display: flex; flex-direction: column; gap: 2px; } .ios-txt .ios-t { font-weight: 700; } .ios-txt small { color: #cfc6bd; font-size: .82rem; line-height: 1.35; }
+  .ios-warn { padding: 10px; border: 1px solid var(--gelb); color: #fff; font-size: .88rem; margin-bottom: 8px; }
+  .push-status { font-weight: 800; color: var(--acid); } .push-liste { margin: 0 0 10px 18px; padding: 0; font-size: .84rem; color: #cfc6bd; }
   .apk-schritte { margin: 12px 0 8px 18px; padding: 0; font-size: .9rem; line-height: 1.45; } .apk-schritte li { margin: 4px 0; }
   .crew-form a.btn { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
   .crew-form ol.apk-schritte + a { display: inline-block; margin: 4px 0 10px; color: var(--cyan); }
@@ -1322,7 +1330,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.81.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.82.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1959,14 +1967,14 @@ function fehltDialog() {
       const r = await fetch(MELDEN_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ link: m[0].slice(0, 400), notiz: no.value.trim() }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.fehler || "");
-      zu(); toast(EN ? "Thanks! 🙌 It’ll be checked with the next update (Thursday)." : "Danke! 🙌 Wird mit der nächsten Ausgabe (Donnerstag) geprüft.");
+      zu(); zeigeToast(EN ? "Thanks! 🙌 It’ll be checked with the next update (Thursday)." : "Danke! 🙌 Wird mit der nächsten Ausgabe (Donnerstag) geprüft.");
     } catch (e) { ok.disabled = false; fe.textContent = (e && e.message) || (EN ? "Couldn’t send – please try again later." : "Senden hat nicht geklappt – bitte später nochmals."); }
   };
 }
 // ======================= SICHERN & WIEDERHERSTELLEN =======================
 // Alles, was nur auf diesem Gerät liegt (Crew, Favoriten, Zusagen, Geräte-ID, Einstellungen), als Link –
 // z. B. an sich selbst per WhatsApp. Kein Server: der Inhalt steckt komplett im Link.
-const SICHERN_OHNE = /^te-(crew-kennt-|hier-|crew-stand-|party-sync|leistung|ios-hinweis|mitglied|radio-stat|sicherung)/;
+const SICHERN_OHNE = /^te-(push|apk-hinweis|crew-kennt-|hier-|crew-stand-|party-sync|leistung|ios-hinweis|mitglied|radio-stat|sicherung)/;
 function b64url(bytes) { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 function b64urlBytes(t) { const s = atob(t.replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(s, c => c.charCodeAt(0)); }
 async function packen(text) {
@@ -2138,6 +2146,7 @@ function datenschutzZeigen() {
     ["Wetter", "Für die Vorhersage gehen nur die Koordinaten des Events an Open-Meteo – nie dein Standort."],
     ["Party-Karte", "Erst wenn du die Karte öffnest, lädt die App Kartenbilder von OpenStreetMap/CARTO – dabei sieht der Kartendienst, welchen Kartenausschnitt dein Gerät abruft. Dein Standort wird nicht gesendet."],
     ["Clubs folgen", "Welchen Clubs du folgst, bleibt nur auf deinem Handy."],
+    ["Push-Erinnerungen (freiwillig)", "Nur wenn du sie einschaltest: Die Push-Adresse deines Geräts (vergibt Apple bzw. Google, ohne Name oder Nummer) und die Erinnerungen, die du dir wünschst (z. B. «Vorverkauf startet»), liegen auf howeverto.me. Gesendete Erinnerungen werden nach 2 Tagen gelöscht, das Gerät nach 120 Tagen ohne App-Start. Ausschalten jederzeit unter «🔔 Erinnerungen»."],
     ["«Event fehlt?»", "Wenn du einen Link meldest, speichert howeverto.me nur den Link, deine freiwillige Notiz und das Datum – keinen Namen, keine Geräte-Nummer. Nach 60 Tagen gelöscht."],
     ["Crew-Mitglieder & «Ich bin hier»", "Nur für Leute mit deinem Crew-Code sichtbar: Spitzname und – wenn du «Ich bin hier» tippst – an welcher Party du bist. «Ich bin hier» verschwindet nach 10 Stunden, Mitglieder nach 90 Tagen ohne App-Start."],
     ["Nutzerzähler", "Einmal pro Tag meldet die App anonym «ein Gerät war da» (gehashte Zufallsnummer und ob App oder Browser) an howeverto.me – keine IP, kein Standort, kein Name."],
@@ -3408,7 +3417,7 @@ function allesNeuZeichnen() {
   requestAnimationFrame(() => { neuZeichnenGeplant = false; allesNeuZeichnenJetzt(); });
 }
 function allesNeuZeichnenJetzt() {
-  androidMelden();
+  androidMelden(); pushSyncBald();
   document.body.classList.toggle("ohne-ampel", !startBeiBasis()); partyBannerZeigen(); ticketsZeigen(); topZeigen(); filterZeigen(); listeZeigen(); ausblickZeigen(); }
 let stillerStart = false;
 document.getElementById("standort-btn").onclick = (e) => { if (e) e.preventDefault(); standortDialog(); };
@@ -3670,6 +3679,7 @@ function saferZeigen() {
 const CREWINFO_URL = "https://howeverto.me/techno/crewinfo.php";
 const MELDEN_URL = "https://howeverto.me/techno/melden.php";
 const APK_URL = "https://howeverto.me/techno/TechnoEvents.apk";
+const PUSH_URL = "https://howeverto.me/techno/push.php";
 let crewInfo = { track: null, treff: {}, votes: [], mitglieder: [] };
 // Mitglieder: jedes Handy meldet sich einmal am Tag (Spitzname + anonymer Kurz-Hash) – so sieht man, wer in der Crew ist
 // «Ich bin hier»: der Crew zeigen, an welcher Party man gerade ist (nur auf Knopfdruck, 10 Std. gültig)
@@ -4318,6 +4328,7 @@ function favSpeichern() {
   setSpeichern("te-merk", merkliste);
   // eigene Android-App: Favoriten fürs Widget melden
   androidMelden();
+  pushSyncBald();
 }
 // Android-App: Favoriten (+ Zusagen) mit aktuellem Vorverkaufsstart melden → Widget & Erinnerungen (auch «Vorverkauf in 15 Min.»)
 let androidZuletzt = "";
@@ -5001,6 +5012,105 @@ document.getElementById("modus-btn").onclick = () => {
 document.getElementById("karte-knopf").onclick = () => karteZeigen();
 document.getElementById("sichern-link").onclick = () => sichernDialog();
 document.getElementById("fehlt-link").onclick = () => fehltDialog();
+// ======================= PUSH-ERINNERUNGEN (Web Push, v. a. iPhone) =======================
+// Erinnert 15 Min. vor dem Vorverkaufsstart von Favoriten und Zusagen – wie die Android-App.
+const PUSH_SEITE = /(^|\.)techno\.howeverto\.me$|^joerschi\.github\.io$|^localhost$/.test(location.hostname);
+const pushKann = () => PUSH_SEITE && !window.TechnoApp && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const pushAn = () => { try { return localStorage.getItem("te-push") === "1"; } catch (e) { return false; } };
+function pushErinnerungen() {
+  const quelle = [...(daten.events || []), ...(daten.ausblick || [])], jetzt = Date.now(), gesehen = new Set(), liste = [];
+  const kandidaten = [...favoriten.map(f => quelle.find(e => evKey(e) === f.fav_key) || f), ...quelle.filter(e => zusagen.has(evKey(e)))];
+  for (const ev of kandidaten) {
+    const k = evKey(ev); if (gesehen.has(k) || !ev.vorverkauf || !/^\d{4}-\d{2}-\d{2}/.test(ev.vorverkauf)) continue; gesehen.add(k);
+    const st = vorverkaufStart(ev).getTime(); if (!(st > jetzt)) continue;
+    const zeit = Math.max(st - 15 * 60e3, jetzt + 60e3);
+    liste.push({ titel: EN ? "🎟 Presale starts in 15 min" : "🎟 In 15 Min. startet der Vorverkauf", text: `${ev.name} · ${kurzDatum(ev)}${ev.club ? " · " + ev.club : ""}`, url: eventLink(ev), zeit: new Date(zeit).toISOString() });
+  }
+  return liste.sort((a, b) => a.zeit.localeCompare(b.zeit)).slice(0, 60);
+}
+async function pushSync(erzwingen) {
+  if (!pushKann() || !pushAn()) return;
+  try {
+    const reg = await navigator.serviceWorker.ready, abo = await reg.pushManager.getSubscription();
+    if (!abo) { localStorage.removeItem("te-push"); pushLinkZeigen(); return; }
+    const erinnerungen = pushErinnerungen(), stand = JSON.stringify([abo.endpoint, erinnerungen]);
+    if (!erzwingen && localStorage.getItem("te-push-stand") === stand && Date.now() - +(localStorage.getItem("te-push-zeit") || 0) < 7 * 864e5) return;
+    const r = await fetch(PUSH_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktion: "abo", endpoint: abo.endpoint, erinnerungen }) });
+    if (r.ok) { localStorage.setItem("te-push-stand", stand); localStorage.setItem("te-push-zeit", String(Date.now())); }
+  } catch (e) {}
+}
+let pushSyncTimer = 0;
+function pushSyncBald() { if (!pushAn()) return; clearTimeout(pushSyncTimer); pushSyncTimer = setTimeout(() => pushSync(false), 2500); }
+async function pushEinschalten(fe) {
+  // Erst die Erlaubnis – direkt aus dem Tipp heraus, sonst fragt das iPhone gar nicht
+  let erlaubt = Notification.permission;
+  if (erlaubt !== "granted") erlaubt = await Notification.requestPermission();
+  if (erlaubt !== "granted") { fe.textContent = EN ? "Notifications are blocked. Allow them in Settings → Notifications → Techno Events." : "Mitteilungen sind blockiert. Erlauben unter Einstellungen → Mitteilungen → Techno Events."; return false; }
+  const reg = await navigator.serviceWorker.ready;
+  const key = (await (await fetch(PUSH_URL + "?schluessel", { cache: "no-store" })).json()).key;
+  let abo = await reg.pushManager.getSubscription();
+  if (!abo) abo = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64urlBytes(key) });
+  localStorage.setItem("te-push", "1"); localStorage.removeItem("te-push-stand");
+  await pushSync(true);
+  await fetch(PUSH_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktion: "test", endpoint: abo.endpoint, titel: "🔊 Techno Events", text: EN ? "Reminders are on – see you on the dancefloor!" : "Erinnerungen sind an – wir sehen uns auf dem Dancefloor!" }) }).catch(() => {});
+  return true;
+}
+async function pushAusschalten() {
+  try {
+    const reg = await navigator.serviceWorker.ready, abo = await reg.pushManager.getSubscription();
+    if (abo) { fetch(PUSH_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktion: "ab", endpoint: abo.endpoint }) }).catch(() => {}); await abo.unsubscribe(); }
+  } catch (e) {}
+  localStorage.removeItem("te-push"); localStorage.removeItem("te-push-stand");
+}
+function pushDialog() {
+  const f = el("div", "crew-form");
+  try { localStorage.setItem("te-push-hinweis", "1"); } catch (e) {}
+  if (istIOS && !inEigenerApp) {
+    f.append(el("p", "", EN ? "On the iPhone, reminders only work once Techno Events is on your Home Screen – Apple’s rule. It takes 20 seconds:" : "Auf dem iPhone gehen Erinnerungen erst, wenn Techno Events auf dem Home-Bildschirm liegt – das ist Apples Regel. Dauert 20 Sekunden:"));
+    const b = el("button", "btn acid", EN ? "📲 Show me how" : "📲 Zeig mir wie"); b.type = "button";
+    f.append(b); const zu = popup(EN ? "🔔 Reminders" : "🔔 Erinnerungen", f); b.onclick = () => { zu(); iosAnleitung(); }; return;
+  }
+  if (!pushKann()) { f.append(el("p", "", EN ? "This browser can’t show push reminders. Tip: add presales to your calendar with the ⏰ button." : "Dieser Browser kann keine Push-Erinnerungen. Tipp: Vorverkäufe mit dem ⏰-Knopf in den Kalender eintragen.")); popup(EN ? "🔔 Reminders" : "🔔 Erinnerungen", f); return; }
+  const an = pushAn(), geplant = pushErinnerungen();
+  f.append(el("p", "", EN ? "Your phone reminds you 15 minutes before the presale starts – for your favourites and the parties you’re going to. No account, no ads." : "Dein Handy erinnert dich 15 Minuten bevor der Vorverkauf startet – für deine Favoriten und die Partys, für die du zugesagt hast. Kein Konto, keine Werbung."));
+  const st = el("p", "push-status", an ? (EN ? `✓ On · ${geplant.length} reminder${geplant.length === 1 ? "" : "s"} planned` : `✓ Eingeschaltet · ${geplant.length} Erinnerung${geplant.length === 1 ? "" : "en"} geplant`) : (EN ? "Off" : "Ausgeschaltet"));
+  f.append(st);
+  if (an && geplant.length) { const ul = el("ul", "push-liste"); for (const g of geplant.slice(0, 5)) { const d = new Date(g.zeit); ul.append(el("li", "", `${TAGE[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}. ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} – ${g.text}`)); } f.append(ul); }
+  const fe = el("div", "popup-fehler", "");
+  const ok = el("button", "btn acid", an ? (EN ? "🔔 Send a test" : "🔔 Test schicken") : (EN ? "🔔 Turn on" : "🔔 Einschalten")); ok.type = "button";
+  f.append(fe, ok);
+  let zu;
+  ok.onclick = async () => {
+    ok.disabled = true; fe.textContent = "";
+    try {
+      if (!pushAn()) { if (await pushEinschalten(fe)) { zu(); pushLinkZeigen(); zeigeToast(EN ? "🔔 Reminders on – a test is on its way" : "🔔 Erinnerungen an – ein Test ist unterwegs"); } else ok.disabled = false; }
+      else { const reg = await navigator.serviceWorker.ready, abo = await reg.pushManager.getSubscription();
+        await fetch(PUSH_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktion: "test", endpoint: abo.endpoint }) });
+        zeigeToast(EN ? "Test sent – arrives in a few seconds" : "Test geschickt – kommt in ein paar Sekunden"); ok.disabled = false; }
+    } catch (e) { ok.disabled = false; fe.textContent = EN ? "That didn’t work – please try again later." : "Hat nicht geklappt – bitte später nochmals."; }
+  };
+  if (an) { const aus = el("button", "btn", EN ? "Turn off" : "Ausschalten"); aus.type = "button"; aus.onclick = async () => { await pushAusschalten(); zu(); pushLinkZeigen(); zeigeToast(EN ? "Reminders off" : "Erinnerungen aus"); }; f.append(aus); }
+  zu = popup(EN ? "🔔 Reminders" : "🔔 Erinnerungen", f);
+}
+function pushLinkZeigen() {
+  const sichtbar = pushKann() || (istIOS && !inEigenerApp);
+  const b = document.getElementById("push-link"); b.hidden = !sichtbar; document.getElementById("push-trenn").hidden = !sichtbar;
+  b.textContent = pushAn() ? (EN ? "🔔 Reminders on" : "🔔 Erinnerungen an") : (EN ? "🔔 Reminders" : "🔔 Erinnerungen");
+}
+document.getElementById("push-link").onclick = () => pushDialog();
+// erst nach dem ganzen Skript (istIOS/inEigenerApp stehen weiter unten)
+setTimeout(() => { pushLinkZeigen();
+// Auf dem iPhone als App geöffnet und noch nie gefragt? → einmal dezent anbieten
+if (pushKann() && istIOS && inEigenerApp && !pushAn()) setTimeout(() => {
+  try { if (localStorage.getItem("te-push-hinweis") || Notification.permission === "denied" || document.querySelector(".popup")) return; } catch (e) { return; }
+  const w = el("div", "apk-leiste");
+  const b = el("button", "apk-los", EN ? "🔔 Get a reminder when presales start?" : "🔔 Erinnern, wenn ein Vorverkauf startet?"); b.type = "button";
+  const zu = el("button", "apk-zu", "✕"); zu.type = "button"; zu.setAttribute("aria-label", EN ? "Close" : "Schliessen");
+  const weg = () => { w.remove(); try { localStorage.setItem("te-push-hinweis", "1"); } catch (e) {} };
+  b.onclick = () => { weg(); pushDialog(); }; zu.onclick = weg;
+  w.append(b, zu); document.body.append(w);
+}, 5000);
+}, 0);
 // ======================= ANDROID-APP LADEN =======================
 // Nur im Android-Browser (nicht in der App selbst): Knopf in der Fusszeile + einmaliger, dezenter Hinweis.
 const IST_ANDROID_BROWSER = /Android/i.test(navigator.userAgent) && !window.TechnoApp;
@@ -5248,20 +5358,34 @@ const inEigenerApp = /; wv\)/.test(ua) || /Version\/[\d.]+ Chrome\//.test(ua) ||
 const istIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const inAppBrowser = /FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\/|CriOS|FxiOS|EdgiOS/.test(ua);
 function iosAnleitung() {
-  const f = el("div", "guide");
-  const teilen = '<svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-4px"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="11" width="16" height="10" rx="2" fill="none" stroke="#00f0ff" stroke-width="2"/></svg>';
+  const f = el("div", "guide ios-guide");
+  const ico = (pfad) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${pfad}</svg>`;
+  const TEILEN = ico('<path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="11" width="16" height="10" rx="2" fill="none" stroke="#00f0ff" stroke-width="2"/>');
+  const PLUS = ico('<rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="#00f0ff" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>');
   if (inAppBrowser) {
-    const p = el("p", ""); p.innerHTML = "Du bist gerade in einem App-Browser (z. B. WhatsApp). <b>Installieren geht nur in Safari:</b>";
-    const ul = el("ul", ""); ul.innerHTML = "<li>Unten/oben auf <b>⋯</b> oder das Kompass-Symbol tippen → <b>«In Safari öffnen»</b>.</li><li>Oder Link kopieren und in Safari einfügen: <b>techno.howeverto.me</b></li>";
-    f.append(p, ul);
+    const p = el("div", "ios-warn"); p.innerHTML = EN ? "⚠️ You’re in an in-app browser (e.g. WhatsApp). <b>Installing only works in Safari:</b> tap <b>⋯</b> or the compass icon → <b>“Open in Safari”</b> – or copy <b>techno.howeverto.me</b> into Safari."
+      : "⚠️ Du bist in einem App-Browser (z. B. WhatsApp). <b>Installieren geht nur in Safari:</b> auf <b>⋯</b> oder das Kompass-Symbol tippen → <b>«In Safari öffnen»</b> – oder <b>techno.howeverto.me</b> in Safari eingeben.";
+    f.append(p);
   }
-  const ul2 = el("ul", "");
-  ul2.innerHTML = `<li><b>1.</b> In Safari unten auf das Teilen-Symbol ${teilen} tippen.</li>
-    <li><b>2.</b> Nach unten scrollen → <b>«Zum Home-Bildschirm»</b> (evtl. zuerst «Mehr» bzw. «Bearbeiten»).</li>
-    <li><b>3.</b> Oben rechts <b>«Hinzufügen»</b> – fertig! Das Vinyl-Icon liegt jetzt auf deinem Home-Bildschirm.</li>
-    <li>💡 Öffne die App ab jetzt immer über das Icon – nur so bleiben Favoriten und Crew sicher gespeichert.</li>`;
-  f.append(el("p", "", "So kommt Techno Events als App auf dein iPhone:"), ul2);
-  popup("📲 Auf dem iPhone installieren", f);
+  const schritte = EN ? [
+    [TEILEN, "Tap <b>Share</b>", "At the bottom of Safari (on iPad: top right). If you don’t see the bar, scroll up a little."],
+    [PLUS, "<b>Add to Home Screen</b>", "Scroll down in the list. Not there? Tap <b>Edit Actions</b> and add it."],
+    ["<b class=\"ios-hinz\">Add</b>", "Tap <b>Add</b> top right", "Leave “Open as Web App” switched on (iOS 18)."],
+    ["🔔", "Turn on <b>reminders</b>", "Open the new icon, scroll to the bottom → <b>🔔 Reminders</b> – your iPhone then lets you know when a presale starts."]
+  ] : [
+    [TEILEN, "Auf <b>Teilen</b> tippen", "Unten in Safari (iPad: oben rechts). Siehst du die Leiste nicht, kurz nach oben scrollen."],
+    [PLUS, "<b>Zum Home-Bildschirm</b>", "In der Liste nach unten scrollen. Fehlt es? Ganz unten <b>Aktionen bearbeiten</b> und hinzufügen."],
+    ["<b class=\"ios-hinz\">Hinzufügen</b>", "Oben rechts <b>Hinzufügen</b>", "«Als Web-App öffnen» eingeschaltet lassen (iOS 18)."],
+    ["🔔", "<b>Erinnerungen</b> einschalten", "Das neue Icon öffnen, ganz nach unten → <b>🔔 Erinnerungen</b> – dann meldet sich dein iPhone, wenn ein Vorverkauf startet."]
+  ];
+  const ol = el("ol", "ios-schritte");
+  schritte.forEach(([symbol, titel, text], i) => {
+    const li = el("li", ""); li.innerHTML = `<span class="ios-nr">${i + 1}</span><span class="ios-sym">${symbol}</span><span class="ios-txt"><b class="ios-t">${titel}</b><small>${text}</small></span>`;
+    ol.append(li);
+  });
+  f.append(el("p", "", EN ? "Techno Events then works like a real app: own icon, full screen, push reminders." : "Danach läuft Techno Events wie eine echte App: eigenes Icon, Vollbild, Push-Erinnerungen."), ol,
+    el("p", "crew-check", EN ? "💡 From now on, always open it via the icon – Safari and the app have separate storage. Take your favourites and crew along with 💾 Save / Restore." : "💡 Ab jetzt immer über das Icon öffnen – Safari und die App haben getrennte Speicher. Favoriten und Crew mit 💾 Sichern / Zurückholen mitnehmen."));
+  popup(EN ? "📲 Install on iPhone" : "📲 Auf dem iPhone installieren", f);
 }
 if (inEigenerApp) document.getElementById("install").remove();
 else if (istIOS) {

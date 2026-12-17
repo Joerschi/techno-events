@@ -1,5 +1,10 @@
 # Changelog – Techno Events
 
+## v1.82.0 – 17.12.2026
+- Neu: 🔔 Push-Erinnerungen (Web Push) – 15 Min. vor dem Vorverkaufsstart von Favoriten und Zusagen, v. a. fürs iPhone (als App auf dem Home-Bildschirm). Ein-/Ausschalten und Test unter «🔔 Erinnerungen» in der Fusszeile; einmaliger Hinweis in der iPhone-App. Server-Datei push.php.
+- iPhone-Anleitung «Zum Home-Bildschirm» neu: 4 bebilderte Schritte inkl. Erinnerungen.
+- Fix: Dankes-Meldung nach «Event fehlt?» erschien nicht.
+
 ## v1.81.0 – 17.12.2026
 - Neu: «📲 Android-App» – im Android-Browser Knopf in der Fusszeile und einmaliger Hinweis; lädt die APK von howeverto.me/techno/TechnoEvents.apk, mit Kurzanleitung.
 

@@ -1,7 +1,7 @@
 // Service Worker: macht Techno Events installierbar und offline nutzbar.
 // Daten (JSON) immer zuerst frisch aus dem Netz, sonst aus dem Speicher.
 // Seite (HTML) ebenfalls frisch aus dem Netz; Icons aus dem Speicher.
-const CACHE = "techno-events-v1.81.0";
+const CACHE = "techno-events-v1.82.0";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fonts/unbounded-latin-900-normal.woff2", "fonts/space-mono-latin-700-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-700-normal.woff2"];
 
 self.addEventListener("install", (e) => {
@@ -43,4 +43,34 @@ self.addEventListener("fetch", (e) => {
       return cached || netz;
     })
   );
+});
+
+// ======================= PUSH-ERINNERUNGEN =======================
+// Der Server schickt einen leeren Push; der Text wird hier abgeholt (so braucht es keine Verschlüsselung).
+// iPhone: Jeder Push MUSS eine Mitteilung zeigen, sonst sperrt iOS die Erinnerungen.
+const PUSH_URL = "https://howeverto.me/techno/push.php";
+self.addEventListener("push", (e) => {
+  e.waitUntil((async () => {
+    let liste = [];
+    try {
+      const abo = await self.registration.pushManager.getSubscription();
+      if (abo) {
+        const r = await fetch(PUSH_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktion: "abholen", endpoint: abo.endpoint }) });
+        liste = ((await r.json()).meldungen) || [];
+      }
+    } catch (err) {}
+    if (!liste.length) liste = [{ titel: "🎟 Techno Events", text: "Ein Vorverkauf startet gleich – tippe zum Öffnen.", url: "./", tag: "te-allg" }];
+    await Promise.all(liste.map((m) => self.registration.showNotification(m.titel, {
+      body: m.text || "", icon: "icon-192.png", badge: "icon-192.png", tag: m.tag || undefined, data: { url: m.url || "./" }
+    })));
+  })());
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const ziel = (e.notification.data && e.notification.data.url) || "./";
+  e.waitUntil((async () => {
+    const fenster = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const f of fenster) { if ("focus" in f) { try { await f.navigate(ziel); } catch (err) {} return f.focus(); } }
+    return self.clients.openWindow(ziel);
+  })());
 });

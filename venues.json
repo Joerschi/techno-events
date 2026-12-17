@@ -52,5 +52,6 @@
 {"name": "Alte Kaserne", "adresse": "Kanonengasse 16, 8004 Zürich", "stadt": "Zürich", "lat": 47.3778, "lon": 8.5305, "auto_km": 74, "auto_min": 66, "oev_halt": "Zürich HB / Militär-/Langstrasse", "ampel": "gruen"},
 {"name": "Club Schlaflos", "adresse": "Tellistrasse 118, 5000 Aarau", "stadt": "Aarau", "lat": 47.396, "lon": 8.057, "auto_km": 78, "auto_min": 62, "oev_halt": "Aarau, Telli", "ampel": "orange"},
 {"name": "Heimat Basel", "adresse": "Erlenstrasse 59, 4058 Basel", "stadt": "Basel", "lat": 47.57, "lon": 7.606, "auto_km": 121, "auto_min": 97, "oev_halt": "Basel Badischer Bahnhof", "ampel": "gruen"},
-{"name": "Kinker", "adresse": "Barcelona-Strasse 4, 4142 Münchenstein", "stadt": "Münchenstein", "lat": 47.532, "lon": 7.611, "auto_km": 116, "auto_min": 93, "oev_halt": "Münchenstein, Dreispitz", "ampel": "gruen"}
+{"name": "Kinker", "adresse": "Barcelona-Strasse 4, 4142 Münchenstein", "stadt": "Münchenstein", "lat": 47.532, "lon": 7.611, "auto_km": 116, "auto_min": 93, "oev_halt": "Münchenstein, Dreispitz", "ampel": "gruen"},
+{"name": "Stadtchäller Winterthur", "adresse": "St. Gallerstrasse 184, 8404 Winterthur", "stadt": "Winterthur", "lat": 47.497461, "lon": 8.758622, "auto_km": 100, "auto_min": 92, "oev_halt": "Winterthur, Ohrbühl"}
 ]

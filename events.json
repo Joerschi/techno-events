@@ -4500,6 +4500,40 @@
    "tipp_en": ""
   },
   {
+   "id": "poseidon-trance-giants-2027",
+   "name": "Poseidon – The Trance Giants",
+   "datum": "2027-03-26",
+   "start": "20:00",
+   "club": "Stadtchäller Winterthur",
+   "adresse": "St. Gallerstrasse 184, 8404 Winterthur",
+   "stadt": "Winterthur",
+   "lat": 47.497461,
+   "lon": 8.758622,
+   "lineup": [
+    "Darren Porter",
+    "Big CMV",
+    "Madwave",
+    "James Dust",
+    "Anyken",
+    "Kaiser",
+    "Miss Cortex",
+    "DJ Shaboo"
+   ],
+   "genre": [
+    "Trance"
+   ],
+   "preis": "ab CHF 19",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "18+",
+   "veranstalter": "Technotronica",
+   "link": "https://eventfrog.ch/de/p/partys/trance-ambient/poseidon-the-trance-giants-winterthur-7519434192549059549.html",
+   "auto_min": 92,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Stadtch%C3%A4ller%20Winterthur%2C%20St.%20Gallerstrasse%20184%2C%208404%20Winterthur&travelmode=driving",
+   "tipp": "Neue Trance-Partyreihe von Technotronica: 10 Stunden mit Darren Porter und den Schweizer Trance Giants.",
+   "tipp_en": "Technotronica’s new trance series: ten hours with Darren Porter and Switzerland’s trance giants."
+  },
+  {
    "id": "celestial-solaris-easter-ga-0327",
    "name": "Celestial Solaris (Easter Gathering 2027)",
    "datum": "2027-03-27",

@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.84.1 – 18.12.2026
+- Fresh-Drop-Popup erscheint pro Ausgabe garantiert nur einmal.
+
 ## v1.84.0 – 18.12.2026
 - Radio: drei neue Sender – Sunshine Live (Hauptprogramm), Sunshine Live Hardstyle und Sunshine Live Hardcore. Hinten angehängt, damit gespeicherte Senderwahl stimmt.
 

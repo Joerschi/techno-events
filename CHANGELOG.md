@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.83.3 – 18.12.2026
+- «Heute Nacht»-Banner: Ist keine Party aus deinen Favoriten/Zusagen, heisst er jetzt «🌙 TIPP FÜR HEUTE NACHT» mit Grund (passt zu deinem Sound / Top 3 der Woche / gerade angesagt); mit Standort nur Partys bis ca. 1¼ Std. entfernt.
+
 ## v1.83.2 – 18.12.2026
 - Fix: APK-Download mit ?v=… – der Browser lädt nach einem Update nicht mehr die alte, zwischengespeicherte Datei.
 

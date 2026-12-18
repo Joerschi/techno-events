@@ -552,6 +552,7 @@
   .vote-knopf { grid-column: 1 / -1; font: 700 .78rem "Space Mono", monospace; padding: 8px; background: none; color: var(--cyan); border: 1px dashed rgba(0,240,255,.5); cursor: pointer; }
   .vote-knopf.an { background: rgba(0,240,255,.12); border-style: solid; color: #fff; }
   /* Party-Banner oben: Weekend-Countdown bzw. «Heute Nacht» */
+  .pb-grund { margin: -4px 0 10px; text-align: center; font: 700 .78rem "Space Mono", monospace; color: #cfc6bd; letter-spacing: .03em; }
   .party-banner { margin: 0 0 14px; border: 2px solid var(--laser); background: linear-gradient(135deg, rgba(255,16,240,.18), rgba(0,240,255,.10)); padding: 12px 14px; position: relative; overflow: hidden; }
   .party-banner::before { content: ""; position: absolute; inset: -50%; background: conic-gradient(from 0deg, transparent, rgba(255,16,240,.25), transparent 30%); animation: bannerDreh 6s linear infinite; pointer-events: none; }
   body.ruhig .party-banner::before { animation: none; }
@@ -1330,7 +1331,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.83.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.83.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -3918,9 +3919,17 @@ function heuteNachtEvent() {
   const heute = daten.events.filter(e => laeuftJetzt(e, jetzt) || (startDatum(e) > jetzt && startDatum(e) - jetzt < 10 * 3600e3));
   if (!heute.length) return null;
   const fav = heute.find(e => favoriten.some(f => evKey(f) === evKey(e)) || zusagen.has(evKey(e)));
-  const top = heute.find(e => (daten.top3 || []).includes(e.id));
-  const hot = heute.slice().sort((a, b) => (partyNeu[evKey(b)] || 0) - (partyNeu[evKey(a)] || 0))[0];
-  return fav || top || (partyNeu[evKey(hot)] ? hot : null) || heute.find(fuerDich) || heute[0];
+  if (fav) return { ev: fav, grund: "" };
+  // Kein eigener Plan → ein Tipp: zuerst passend zu deinem Sound, dann die Top 3 der Woche, dann was gerade angesagt ist –
+  // mit Standort bevorzugt nicht weiter als ca. 1¼ Std.
+  const nah = standort.aktiv ? heute.filter(e => reiseMin(e) <= 75) : heute, pool = nah.length ? nah : heute;
+  const fd = geschmack.length ? pool.find(fuerDich) : null;
+  const top = pool.find(e => (daten.top3 || []).includes(e.id));
+  const hot = pool.slice().sort((a, b) => (partyNeu[evKey(b)] || 0) - (partyNeu[evKey(a)] || 0))[0];
+  if (fd) return { ev: fd, grund: EN ? "matches your sound" : "passt zu deinem Sound" };
+  if (top) return { ev: top, grund: EN ? "top 3 of the week" : "Top 3 der Woche" };
+  if (hot && partyNeu[evKey(hot)]) return { ev: hot, grund: EN ? "popular right now" : "gerade angesagt" };
+  return { ev: pool[0], grund: EN ? "nearby tonight" : "heute in deiner Nähe" };
 }
 function partyBannerZeigen() {
   let b = document.getElementById("party-banner");
@@ -3929,9 +3938,10 @@ function partyBannerZeigen() {
   b.textContent = "";
   const d = new Date(), wt = d.getDay(), h = d.getHours();
   const nacht = ((wt === 5 || wt === 6) && h >= 18) || ((wt === 6 || wt === 0) && h < 4);
-  const ev = nacht ? heuteNachtEvent() : null;
+  const tipp = nacht ? heuteNachtEvent() : null, ev = tipp && tipp.ev;
   if (ev) {
-    b.append(el("div", "pb-titel", "🌙 HEUTE NACHT"));
+    b.append(el("div", "pb-titel", tipp.grund ? (EN ? "🌙 TIP FOR TONIGHT" : "🌙 TIPP FÜR HEUTE NACHT") : "🌙 HEUTE NACHT"));
+    if (tipp.grund) b.append(el("div", "pb-grund", (EN ? "Not in your favourites – " : "Nicht in deinen Favoriten – ") + tipp.grund));
     const z = el("div", "pb-nacht"); z.append(poster(ev, false, 360));
     const t = el("div"); t.append(el("b", "", ev.name), el("small", "", `${laeuftJetzt(ev) ? "● läuft gerade" : "ab " + (ev.start || "?")} · ${[ev.club, ev.stadt].filter(Boolean).join(", ")}`));
     if (standort.aktiv) t.append(el("small", "", `🚗 ${reiseMin(ev)} Min. von dir`));

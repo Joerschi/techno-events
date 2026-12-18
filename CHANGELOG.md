@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.84.0 – 18.12.2026
+- Radio: drei neue Sender – Sunshine Live (Hauptprogramm), Sunshine Live Hardstyle und Sunshine Live Hardcore. Hinten angehängt, damit gespeicherte Senderwahl stimmt.
+
 ## v1.83.4 – 18.12.2026
 - Update-Hinweis erscheint nach dem Antippen nach 12 s wieder (z. B. nach «Diese Quelle zulassen»), statt erst beim nächsten App-Start.
 

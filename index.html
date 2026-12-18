@@ -1330,7 +1330,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.83.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.83.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -5032,7 +5032,7 @@ document.getElementById("fehlt-link").onclick = () => fehltDialog();
   b.onclick = () => {
     w.remove();
     if (TechnoApp.apkUpdate) TechnoApp.apkUpdate(APK_URL);   // ab 3.7: lädt selbst und öffnet den Installer
-    else location.href = APK_URL;   // 3.6: die App gibt fremde Adressen an den Standard-Browser (Chrome, Samsung Internet …) weiter, der lädt die APK
+    else location.href = APK_URL + "?v=" + v.code;   // ?v=…: nie eine alte, zwischengespeicherte APK laden;   // 3.6: die App gibt fremde Adressen an den Standard-Browser (Chrome, Samsung Internet …) weiter, der lädt die APK
   };
   zu.onclick = () => { w.remove(); try { localStorage.setItem("te-update-spaeter-" + v.code, String(Date.now() + 3 * 864e5)); } catch (e) {} };
   w.append(b, zu);
@@ -5144,7 +5144,7 @@ const IST_ANDROID_BROWSER = /Android/i.test(navigator.userAgent) && !window.Tech
 function apkDialog() {
   const f = el("div", "crew-form");
   f.append(el("p", "", EN ? "The Android app has everything the web app has – plus reminders for presales, radio in the background and sharing pictures straight to your WhatsApp status." : "Die Android-App kann alles wie die Web-App – plus Erinnerungen an Vorverkäufe, Radio im Hintergrund und Bilder direkt in den WhatsApp-Status teilen."));
-  const lade = el("a", "btn acid", EN ? "📲 Download app (APK)" : "📲 App herunterladen (APK)"); lade.href = APK_URL; lade.setAttribute("download", "TechnoEvents.apk");
+  const lade = el("a", "btn acid", EN ? "📲 Download app (APK)" : "📲 App herunterladen (APK)"); lade.href = APK_URL + "?v=" + Date.now().toString(36).slice(0, 5); lade.setAttribute("download", "TechnoEvents.apk");
   f.append(lade);
   const ol = el("ol", "apk-schritte");
   for (const t of (EN ? ["Tap the download, then open the file.", "Android asks whether your browser may “install unknown apps” – allow it once.", "Install – done. Your crew, favourites and settings from the browser don’t move over automatically: use 💾 Save / Restore."]

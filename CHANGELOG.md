@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.83.2 – 18.12.2026
+- Fix: APK-Download mit ?v=… – der Browser lädt nach einem Update nicht mehr die alte, zwischengespeicherte Datei.
+
 ## v1.83.1 – 18.12.2026
 - Fix: Update aus App 3.6 öffnete nur Chrome («Keine passende App gefunden» ohne Chrome) – jetzt über den Standard-Browser.
 

@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.83.4 – 18.12.2026
+- Update-Hinweis erscheint nach dem Antippen nach 12 s wieder (z. B. nach «Diese Quelle zulassen»), statt erst beim nächsten App-Start.
+
 ## v1.83.3 – 18.12.2026
 - «Heute Nacht»-Banner: Ist keine Party aus deinen Favoriten/Zusagen, heisst er jetzt «🌙 TIPP FÜR HEUTE NACHT» mit Grund (passt zu deinem Sound / Top 3 der Woche / gerade angesagt); mit Standort nur Partys bis ca. 1¼ Std. entfernt.
 

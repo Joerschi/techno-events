@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.83.1 – 18.12.2026
+- Fix: Update aus App 3.6 öffnete nur Chrome («Keine passende App gefunden» ohne Chrome) – jetzt über den Standard-Browser.
+
 ## v1.83.0 – 18.12.2026
 - Android-App: Update-Hinweis «⬆️ Neue App-Version» mit «Aktualisieren» (Version steht in app-version.json; ab App 3.7 lädt die App das Update selbst).
 - Android-Widget: die Web-App meldet den zuletzt gewählten Radiosender ans Widget.

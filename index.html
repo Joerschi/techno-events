@@ -1330,7 +1330,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.82.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.83.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1974,7 +1974,7 @@ function fehltDialog() {
 // ======================= SICHERN & WIEDERHERSTELLEN =======================
 // Alles, was nur auf diesem Gerät liegt (Crew, Favoriten, Zusagen, Geräte-ID, Einstellungen), als Link –
 // z. B. an sich selbst per WhatsApp. Kein Server: der Inhalt steckt komplett im Link.
-const SICHERN_OHNE = /^te-(push|apk-hinweis|crew-kennt-|hier-|crew-stand-|party-sync|leistung|ios-hinweis|mitglied|radio-stat|sicherung)/;
+const SICHERN_OHNE = /^te-(push|apk-hinweis|update-spaeter|crew-kennt-|hier-|crew-stand-|party-sync|leistung|ios-hinweis|mitglied|radio-stat|sicherung)/;
 function b64url(bytes) { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 function b64urlBytes(t) { const s = atob(t.replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(s, c => c.charCodeAt(0)); }
 async function packen(text) {
@@ -2173,7 +2173,11 @@ const SENDER = [
 const radio = { audio: null, nr: 0, server: 0, laeuft: false };
 try { radio.nr = Math.min(SENDER.length - 1, Math.max(0, +localStorage.getItem("te-radio") || 0)); } catch (e) {}
 function radioUrl() { const s = SENDER[radio.nr]; if (Array.isArray(s.url)) return s.url[Math.min(radio.server, s.url.length - 1)]; if (s.url) return s.url; return `https://ice${[2, 4, 6, 1][radio.server]}.somafm.com/${SENDER[radio.nr].id}-128-mp3`; }
+// Android-Widget: zuletzt gewählten Sender melden (▶ im Widget spielt ihn)
+function radioSenderMelden() { try { if (window.TechnoApp && TechnoApp.radioSender) TechnoApp.radioSender(SENDER[radio.nr].name, radioUrl()); } catch (e) {} }
+if (window.TechnoApp) setTimeout(radioSenderMelden, 2000);   // beim App-Start: Widget kennt den Sender
 function radioAnzeigen() {
+  radioSenderMelden();
   const s = SENDER[radio.nr], an = radio.laeuft;
   document.getElementById("radio-name").textContent = s.name;
   const q = document.querySelector(".radio-quelle"); q.href = s.web || "https://somafm.com/"; q.textContent = tr("via " + (s.quelle || "SomaFM · werbefrei & hörerfinanziert"));
@@ -5012,6 +5016,28 @@ document.getElementById("modus-btn").onclick = () => {
 document.getElementById("karte-knopf").onclick = () => karteZeigen();
 document.getElementById("sichern-link").onclick = () => sichernDialog();
 document.getElementById("fehlt-link").onclick = () => fehltDialog();
+// ======================= UPDATE-HINWEIS IN DER ANDROID-APP =======================
+// Die App meldet ihre Version im User-Agent («TechnoEventsApp/19»; ältere 3.6 ohne Zahl = 18).
+// app-version.json im Repository sagt, welche Version aktuell ist → Hinweis mit «Aktualisieren».
+(async () => {
+  const m = navigator.userAgent.match(/TechnoEventsApp(?:\/(\d+))?/); if (!m || !window.TechnoApp) return;
+  const habe = +(m[1] || 18);
+  const v = await fetch("app-version.json", { cache: "no-store" }).then(r => r.json()).catch(() => null);
+  if (!v || !(v.code > habe)) return;
+  try { if (+(localStorage.getItem("te-update-spaeter-" + v.code) || 0) > Date.now()) return; } catch (e) {}
+  const w = el("div", "apk-leiste update-leiste");
+  const neu = (EN ? v.neu_en : v.neu_de) || [];
+  const b = el("button", "apk-los", (EN ? `⬆️ New app version ${v.name}` : `⬆️ Neue App-Version ${v.name}`) + (neu.length ? " – " + neu[0] : "") + (EN ? " · Update" : " · Aktualisieren")); b.type = "button";
+  const zu = el("button", "apk-zu", "✕"); zu.type = "button"; zu.setAttribute("aria-label", EN ? "Later" : "Später");
+  b.onclick = () => {
+    w.remove();
+    if (TechnoApp.apkUpdate) TechnoApp.apkUpdate(APK_URL);   // ab 3.7: lädt selbst und öffnet den Installer
+    else location.href = "intent://howeverto.me/techno/TechnoEvents.apk#Intent;scheme=https;package=com.android.chrome;end";   // 3.6: über Chrome laden
+  };
+  zu.onclick = () => { w.remove(); try { localStorage.setItem("te-update-spaeter-" + v.code, String(Date.now() + 3 * 864e5)); } catch (e) {} };
+  w.append(b, zu);
+  setTimeout(() => document.body.append(w), 3000);
+})();
 // ======================= PUSH-ERINNERUNGEN (Web Push, v. a. iPhone) =======================
 // Erinnert 15–30 Min. vor dem Vorverkaufsstart von Favoriten und Zusagen – wie die Android-App.
 const PUSH_SEITE = /(^|\.)techno\.howeverto\.me$|^joerschi\.github\.io$|^localhost$/.test(location.hostname);

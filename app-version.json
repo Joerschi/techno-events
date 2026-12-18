@@ -1,6 +1,6 @@
 {
-  "code": 19,
-  "name": "3.7",
-  "neu_de": ["Widget mit Radio-Knopf", "neues Widget-Design", "Updates direkt in der App"],
-  "neu_en": ["widget with radio button", "new widget design", "updates right in the app"]
+  "code": 20,
+  "name": "3.7.1",
+  "neu_de": ["Widget mit grossem Maskottchen", "Radio-Knopf im Widget", "Updates direkt in der App"],
+  "neu_en": ["widget with big mascot", "radio button in the widget", "updates right in the app"]
 }

@@ -144,7 +144,8 @@
   details.archiv .zeile div > span { display: block; color: var(--muted); font-family: "Space Mono", monospace; font-size: .9rem; }
 
   /* ---------- Filter ---------- */
-  .region { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; margin: 0 0 8px; }
+  .region { display: grid; gap: 5px; margin: 0 0 8px; }
+  .region-laender, .region-staedte { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
   .region button { font: 700 clamp(10px, 3.1vw, 13px) "Space Mono", monospace; text-transform: uppercase; letter-spacing: .04em; padding: 9px 4px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
   .region button.on { border-color: var(--orange); color: #000; background: var(--orange); }
   .region button { display: flex; align-items: center; justify-content: center; gap: 4px; letter-spacing: 0; white-space: nowrap; min-width: 0; overflow: hidden; padding: 9px 2px; font-size: clamp(9px, 2.7vw, 13px); }
@@ -171,6 +172,9 @@
   .aktionen .btn { font-size: clamp(10px, 3vw, 12.5px) !important; min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
   .filter .chip.on, .mehr-filter .chip.on { background: var(--acid); }
   .region button.on { background: var(--orange); }
+  /* zweite Reihe = Städte im gewählten Land: kleiner, aktiv nur orange umrandet */
+  .region .region-staedte button { padding: 6px 2px; font-size: clamp(11px, 3.1vw, 13px) !important; border-style: dashed; }
+  .region .region-staedte button.on { background: rgba(255,106,0,.14); color: var(--orange); border-style: solid; border-color: var(--orange); box-shadow: 0 0 8px rgba(255,106,0,.45); }
   .chip.klein { padding: 5px 9px; font-size: .8rem; cursor: default; }
 
   /* ---------- Event-Karten ---------- */
@@ -299,8 +303,11 @@
   .tor-knoepfe { display: grid; gap: 10px; width: min(340px, 100%); margin-top: 4px; }
   .tor-knoepfe button { font: 800 .95rem "Space Mono", monospace; padding: 14px 12px; border-radius: 12px; border: 2px solid var(--line); background: #0d0a12; color: #fff; cursor: pointer; }
   .tor-knoepfe .tor-gps { background: #39ff14; color: #000; border-color: #39ff14; box-shadow: 0 0 18px rgba(57,255,20,.55); }
-  .tor-regionen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .tor-regionen button:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* ungerade Anzahl: letzte Region über die ganze Breite statt Lücke */
+  .tor-regionen { display: grid; gap: 12px; }
+  .tor-staedte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tor-staedte button:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* ungerade Anzahl: letzte Stadt über die ganze Breite statt Lücke */
+  .tor-land-titel { font: 700 .75rem "Space Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #bfb3c9; margin: 0 0 6px; text-align: left; }
+  .tor-land-titel .flagge { width: 15px; height: 10px; vertical-align: -1px; margin-right: 6px; }
   .tor-regionen button.tor-tipp { border-color: var(--laser); box-shadow: 0 0 12px rgba(255,16,240,.5); }
   .tor-regionen .flagge { width: 18px; height: 12px; vertical-align: -1px; margin-right: 6px; }
   .tor-ort { background: none !important; border: 0 !important; color: var(--cyan) !important; font-size: .82rem !important; padding: 6px !important; text-decoration: underline; }
@@ -1350,7 +1357,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.86.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.87.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1444,7 +1451,7 @@ const DICT = {
   "Quellen: Resident Advisor, Eventfrog, technoairlines, Guidle, zuri.net, luzern.com, Club-Websites. Instagram/Facebook nicht einsehbar.": "Sources: Resident Advisor, Eventfrog, technoairlines, Guidle, zuri.net, luzern.com, club websites. Instagram/Facebook not accessible.",
   "📅 öffnet Google Kalender · 📍 öffnet Google Maps · 💬 fragt die Crew per WhatsApp · 🙋 sagt der Crew per WhatsApp zu.": "📅 opens your calendar · 📍 opens Google Maps · 💬 asks your crew on WhatsApp · 🙋 tells your crew you're in.",
   "Abspielen": "Play", "Lautstärke": "Volume", "Ausblenden": "Hide", "Nächster Sender": "Next station", "Schliessen": "Close", "Sound an/aus": "Sound on/off", "Startort wechseln": "Change start location",
-  "Alle": "All", "Fr": "Fri", "Sa": "Sat", "So": "Sun", "Schweiz": "Switzerland", "München": "Munich", "Rhein-Main": "Rhine-Main", "Merken": "Save", "Nur gemerkte Events": "Saved events only",
+  "Alle": "All", "Fr": "Fri", "Sa": "Sat", "So": "Sun", "Schweiz": "Switzerland", "München": "Munich", "Rhein-Main": "Rhine-Main", "Deutschland": "Germany", "Merken": "Save", "Nur gemerkte Events": "Saved events only",
   "Genre & Stadt": "Genre & city", "Sound": "Sound", "Stadt": "City", "Meine DJs": "My DJs", "alle": "all", "Kalender": "Calendar", "Navi": "Navi", "Crew": "Crew", "Tickets": "Tickets", "Ticket": "Ticket",
   "🎧 Reinhören": "🎧 Listen", "🙋 Ich bin dabei": "🙋 I'm in", "Zusage zurückziehen": "Withdraw", "🚗 Ich fahre": "🚗 I'm driving", "🙋 Suche Mitfahrt": "🙋 Need a ride", "🙋 Suche Mitfahrt ✓": "🙋 Need a ride ✓",
   "Keine Events mit diesen Filtern – grösseren Umkreis wählen?": "No events with these filters – try a bigger radius?",
@@ -1488,7 +1495,7 @@ const DICT = {
   "🔎 Filter": "🔎 Filter", "Tag": "Day", "Alle · Fr · Sa · So – und ★ zeigt nur deine Favoriten.": "All · Fri · Sat · Sun – and ★ shows only your favourites.", "Umkreis": "Radius", "10 · 25 · 50 · 100 km Luftlinie ab deinem Standort.": "10 · 25 · 50 · 100 km as the crow flies from your location.",
   "aufklappen und Sound oder Stadt wählen.": "open it and choose a sound or city.", "↕ Fahrt / Start": "↕ Drive / Start", "sortiert nach Fahrzeit oder Startzeit.": "sorts by drive time or start time.", "↕ Fahrt": "↕ Drive", "↕ Start": "↕ Start",
   "📍 Standort & Region": "📍 Location & region", "Pin oben": "Pin at the top", "oder 📍 in der Leiste: Fahrzeiten ab deinem Standort statt ab Beckenried bzw. München.": "or 📍 in the bar: choose your location or home town for drive times.", "Region": "Region",
-  "🇨🇭 Schweiz, 🇩🇪 München oder 🇩🇪 Rhein-Main (Frankfurt, Mannheim) – wird beim Öffnen automatisch nach Standort gewählt.": "🇨🇭 Switzerland, 🇩🇪 Munich or 🇩🇪 Rhine-Main (Frankfurt, Mannheim) – chosen automatically by location when you open the app.",
+  "Oben das Land (🇨🇭 Schweiz oder 🇩🇪 Deutschland), darunter die Stadt (München oder Rhein-Main mit Frankfurt und Mannheim) – wird beim Öffnen automatisch nach Standort gewählt.": "Country at the top (🇨🇭 Switzerland or 🇩🇪 Germany), city below (Munich or Rhine-Main with Frankfurt and Mannheim) – chosen automatically by location when you open the app.",
   "🎟 Die Event-Karte": "🎟 The event card", "trägt das Event mit allen Infos in deinen Kalender ein.": "adds the event to your calendar.", "öffnet die Route in Google Maps.": "opens the route in Google Maps.",
   "teilt das Event per WhatsApp – mit Link direkt zur Karte.": "shares the event on WhatsApp – with a link straight to the card.", "Farbbalken links": "Colour bar on the left", "grün = ÖV hin & zurück · orange = zurück nur Morgenzug · grau = besser Auto.": "green = public transport both ways · orange = way back only by morning train · grey = better by car.",
   "👥 Crew & Zusagen": "👥 Crew & RSVPs", "Crew gründen": "Start a crew", "unten auf «👥 Crew» → «Neue Crew gründen» → Freunde per WhatsApp einladen.": "tap “👥 Crew” at the bottom → “Start a new crew” → invite friends on WhatsApp.",
@@ -3143,7 +3150,7 @@ function guideZeigen() {
       ["Wochenende", "bis zu 3 Wochenenden – oben umschalten und früher planen."]]],
     ["📍 Standort & Region", [
       ["Pin oben", "oder 📍 in der Leiste: Fahrzeiten ab deinem Standort oder Wohnort."],
-      ["Region", "🇨🇭 Schweiz, 🇩🇪 München oder 🇩🇪 Rhein-Main (Frankfurt, Mannheim) – wird beim Öffnen automatisch nach Standort gewählt."]]],
+      ["Region", "Oben das Land (🇨🇭 Schweiz oder 🇩🇪 Deutschland), darunter die Stadt (München oder Rhein-Main mit Frankfurt und Mannheim) – wird beim Öffnen automatisch nach Standort gewählt."]]],
     ["🎟 Die Event-Karte", [
       ["Kalender", "trägt das Event mit allen Infos in deinen Kalender ein."],
       ["Navi", "öffnet die Route in Google Maps."],
@@ -3540,11 +3547,21 @@ function tonightZeigen(liste) {
 // Funktioniert nur ausserhalb von Claude (GitHub-Seite / Android-App), weil dort Anfragen nach aussen erlaubt sind.
 const standort = { aktiv: false, lat: null, lon: null, zeiten: {} };
 // ---- Regionen: jede Region hat eigene Wochenend-Ausgabe und eigenen Basis-Startort ----
+// Neue Stadt (z. B. Berlin, Hamburg): nur hier eine Zeile mit land: "de" ergänzen – Land- und Stadt-Auswahl bauen sich von selbst.
 const REGIONEN = {
-  ch:  { name: "Schweiz", flagge: "🇨🇭", datei: "events.json",     basis: "Beckenried", lat: 46.966857, lon: 8.475245 },
-  muc: { name: "München", flagge: "🇩🇪", datei: "events-muc.json", basis: "München",    lat: 48.1402,   lon: 11.5600 },
-  rm:  { name: "Rhein-Main", flagge: "🇩🇪", datei: "events-rm.json", basis: "Frankfurt",  lat: 50.1070,   lon: 8.6625 }
+  ch:  { name: "Schweiz", land: "ch", flagge: "🇨🇭", datei: "events.json",     basis: "Beckenried", lat: 46.966857, lon: 8.475245 },
+  muc: { name: "München", land: "de", flagge: "🇩🇪", datei: "events-muc.json", basis: "München",    lat: 48.1402,   lon: 11.5600 },
+  rm:  { name: "Rhein-Main", land: "de", flagge: "🇩🇪", datei: "events-rm.json", basis: "Frankfurt",  lat: 50.1070,   lon: 8.6625 }
 };
+// Länder: oben die Land-Knöpfe, darunter (nur wenn ein Land mehrere Regionen hat) die Städte
+const LAENDER = {
+  ch: { name: "Schweiz",     svg: '<svg class="flagge" viewBox="0 0 18 12"><rect width="18" height="12" fill="#e30613"/><rect x="7.5" y="2.5" width="3" height="7" fill="#fff"/><rect x="5.5" y="4.5" width="7" height="3" fill="#fff"/></svg>' },
+  de: { name: "Deutschland", svg: '<svg class="flagge" viewBox="0 0 18 12"><rect width="18" height="4" fill="#000"/><rect y="4" width="18" height="4" fill="#dd0000"/><rect y="8" width="18" height="4" fill="#ffce00"/></svg>' }
+};
+function regionenVon(land) { return Object.keys(REGIONEN).filter(k => REGIONEN[k].land === land); }
+// zuletzt gewählte Stadt pro Land merken, damit «Deutschland» wieder dort landet, wo man war
+const letzteRegion = {};
+try { Object.assign(letzteRegion, JSON.parse(localStorage.getItem("te-land-region") || "{}")); } catch (e) {}
 // Region folgt beim Start immer dem Standort; Umschalten von Hand gilt nur bis zum nächsten Öffnen
 let region = "ch", regionManuell = false;
 try { const r = localStorage.getItem("te-start-region"); if (r && REGIONEN[r]) region = r; } catch (e) {}
@@ -3565,18 +3582,37 @@ function naechsteRegion(lat, lon) {
 }
 function regionZeigen() {
   const box = document.getElementById("region"); box.innerHTML = "";
-  for (const k of Object.keys(REGIONEN)) {
-    const b = el("button", k === region ? "on" : "");
-    b.innerHTML = (k === "ch"
-      ? '<svg class="flagge" viewBox="0 0 18 12"><rect width="18" height="12" fill="#e30613"/><rect x="7.5" y="2.5" width="3" height="7" fill="#fff"/><rect x="5.5" y="4.5" width="7" height="3" fill="#fff"/></svg>'
-      : '<svg class="flagge" viewBox="0 0 18 12"><rect width="18" height="4" fill="#000"/><rect y="4" width="18" height="4" fill="#dd0000"/><rect y="8" width="18" height="4" fill="#ffce00"/></svg>');
-    b.append(document.createTextNode(REGIONEN[k].name));
-    b.onclick = () => { if (k === region) return; regionManuell = true; regionWechseln(k); };
-    box.append(b);
+  const land = basis().land;
+  const laender = el("div", "region-laender");
+  for (const l of Object.keys(LAENDER)) {
+    const b = el("button", l === land ? "on" : ""); b.type = "button";
+    b.innerHTML = LAENDER[l].svg;
+    b.append(document.createTextNode(LAENDER[l].name));
+    b.onclick = () => {
+      if (l === land) return;
+      const liste = regionenVon(l); if (!liste.length) return;
+      // mit Standort: nächste Stadt in diesem Land, sonst die zuletzt gewählte, sonst die erste
+      const k = standort.aktiv ? liste.reduce((a, c) => km(standort.lat, standort.lon, REGIONEN[c].lat, REGIONEN[c].lon) < km(standort.lat, standort.lon, REGIONEN[a].lat, REGIONEN[a].lon) ? c : a)
+        : (liste.includes(letzteRegion[l]) ? letzteRegion[l] : liste[0]);
+      regionManuell = true; regionWechseln(k);
+    };
+    laender.append(b);
+  }
+  box.append(laender);
+  const staedte = regionenVon(land);
+  if (staedte.length > 1) {
+    const reihe = el("div", "region-staedte");
+    for (const k of staedte) {
+      const b = el("button", k === region ? "on" : "", REGIONEN[k].name); b.type = "button";
+      b.onclick = () => { if (k === region) return; regionManuell = true; regionWechseln(k); };
+      reihe.append(b);
+    }
+    box.append(reihe);
   }
 }
 async function regionWechseln(k) {
-  region = k; filter.we = null; filter.tag = "Alle"; filter.genre = "Alle"; filter.stadt = "Alle";
+  region = k; letzteRegion[REGIONEN[k].land] = k;
+  try { localStorage.setItem("te-land-region", JSON.stringify(letzteRegion)); } catch (e) {} filter.we = null; filter.tag = "Alle"; filter.genre = "Alle"; filter.stadt = "Alle";
   if (!standort.aktiv) { metaStart(); standortAnzeigen(); }
   await start();
   if (standort.aktiv) { try { await fahrzeitenLaden(); } catch (e) {} allesNeuZeichnen(); }
@@ -3750,12 +3786,20 @@ function torZeigen(meldung) {
     const knoepfe = el("div", "tor-knoepfe");
     const gps = el("button", "tor-gps", "📍 Meinen Standort verwenden"); gps.type = "button";
     const reg = el("div", "tor-regionen"); const tipp = torVorschlag();
-    for (const k of Object.keys(REGIONEN)) {
-      const r = el("button", k === tipp ? "tor-tipp" : ""); r.type = "button";
-      r.innerHTML = document.querySelector(`#region button:nth-child(${Object.keys(REGIONEN).indexOf(k) + 1}) svg`)?.outerHTML || "";
-      r.append(document.createTextNode(REGIONEN[k].name));
-      r.onclick = () => torRegion(k);
-      reg.append(r);
+    // nach Land gruppiert: Land mit einer Region = ein Knopf; Land mit mehreren = Überschrift + Städte
+    for (const l of Object.keys(LAENDER)) {
+      const liste = regionenVon(l); if (!liste.length) continue;
+      const gruppe = el("div", "tor-land");
+      if (liste.length > 1) { const h = el("div", "tor-land-titel"); h.innerHTML = LAENDER[l].svg; h.append(document.createTextNode(LAENDER[l].name)); gruppe.append(h); }
+      const knoepfe = el("div", "tor-staedte");
+      for (const k of liste) {
+        const r = el("button", k === tipp ? "tor-tipp" : ""); r.type = "button";
+        if (liste.length === 1) r.innerHTML = LAENDER[l].svg;
+        r.append(document.createTextNode(liste.length === 1 ? LAENDER[l].name : REGIONEN[k].name));
+        r.onclick = () => torRegion(k);
+        knoepfe.append(r);
+      }
+      gruppe.append(knoepfe); reg.append(gruppe);
     }
     const ort = el("button", "tor-ort", "🏠 Wohnort eingeben"); ort.type = "button";
     knoepfe.append(gps, reg, ort);

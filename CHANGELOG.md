@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.90.0 – 19.12.2026
+- Neu ganz unten in der Fusszeile: «📣 App empfehlen» (leuchtet grün). Erzeugt ein Bäääm-Teilen-Bild als Club-Szene – Maskottchen am DJ-Pult, Laser, Crowd, Sprechblase «Hol sie dir! 🔥» und eine Neon-«App-Eintrittskarte» (Alle Partys an einem Ort · Gratis · ohne Konto, Stempel «✓ Empfohlen»). Text mit Link geht mit und liegt zusätzlich in der Zwischenablage.
+- Ganz unten: «Created with 🖤 by Joerschi».
+
 ## v1.89.0 – 19.12.2026
 - Event-Karten entrümpelt (vor allem Favoriten): Kalender, Navi, Crew und Ticket stehen auch auf schmalen Karten in einer Reihe statt 2×2.
 - Lange Lineups zeigen erst 4 Namen, der Rest kommt mit «+N mehr».

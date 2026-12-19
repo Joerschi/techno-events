@@ -425,6 +425,9 @@
   .nutzer { display: block; margin-top: 12px; font: 700 .8rem Inter, sans-serif; color: var(--acid); letter-spacing: .03em; }
   .nutzer[hidden] { display: none; }
   .fuss-links { display: block; margin-top: 12px; font: 700 .72rem "Space Mono", monospace; letter-spacing: .04em; }
+  .fuss-links button.empfehlen { color: var(--acid); text-shadow: 0 0 6px rgba(57,255,20,.55); }
+  .abschluss .created { display: block; margin-top: 14px; color: var(--muted); text-shadow: none; font: 700 .68rem "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .abschluss .created b { color: var(--orange, #ff6a00); font-weight: 800; }
   .fuss-links button { padding: 4px 2px; background: none; border: 0; color: var(--cyan); font: inherit; letter-spacing: inherit; cursor: pointer; }
   .dabei-zeile .btn.dabei { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dabei-zeile .weg { flex: none; width: 48px; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--line); color: var(--muted); font-size: 1rem; cursor: pointer; }
@@ -1372,7 +1375,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.89.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.90.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1457,6 +1460,7 @@ const DICT = {
   "Die App in 1 Minute erklärt.": "The app explained in 1 minute.", "Favoriten": "Favourites", "Neu hier?": "New here?", "Nur Morgenzug": "Morning train only",
   "ÖV hin & zurück": "Public transport both ways", "Standort": "Location", "Standort freigeben:": "Allow location:", "TAGE": "DAYS", "STD": "HRS", "SEK": "SEC",
   "nächste Wochen": "next weeks", "via SomaFM · werbefrei & hörerfinanziert": "via SomaFM · ad-free & listener-supported", "via NTS Radio · werbefrei": "via NTS Radio · ad-free", "↓ ZIEHEN ZUM AKTUALISIEREN": "↓ PULL TO REFRESH",
+  "📣 App empfehlen": "📣 Recommend the app", "📣 MEIN APP-TIPP FÜR DICH": "📣 MY APP TIP FOR YOU", "HOL SIE DIR! 🔥": "GET IT! 🔥", "ALLE PARTYS": "ALL PARTIES", "AN EINEM ORT": "IN ONE PLACE", "▲ DIE PARTY-APP": "▲ THE PARTY APP", "🎧 Techno · House · Trance": "🎧 Techno · House · Trance", "📍 Schweiz & Deutschland": "📍 Switzerland & Germany", "👥 Crew, Zusagen & Treffpunkt": "👥 Crew, RSVPs & meeting point", "⏰ Vorverkauf-Erinnerungen": "⏰ Presale reminders", "EINTRITT": "ADMISSION", "GRATIS · OHNE KONTO": "FREE · NO ACCOUNT", "✓ EMPFOHLEN": "✓ RECOMMENDED",
   "⚠️ Effekte reduzieren": "⚠️ Reduce effects", "✨ Effekte an": "✨ Effects on", "❓ Anleitung": "❓ Guide", "🎆 Party-Jahr": "🎆 Party year", "🎖 Party-Pass": "🎖 Party pass",
   "👥 Crew beitreten": "👥 Join a crew", "📸 Als Story teilen": "📸 Share as story", "🔒 Datenschutz": "🔒 Privacy", "🔗 Techno Events an die Crew – Link kopieren": "🔗 Send Techno Events to your crew – copy link",
   "Made by Party People – for Party People 🎧": "Made by Party People – for Party People 🎧",
@@ -2964,7 +2968,7 @@ async function partyStory(ev, o) {
   await maskottchenZeichnen(g, 540, 625, 500, o.pose || "jubel");
   pultZeichnen(g, 540, 700, 640, 120, F);
   if (o.blase) sprechblase(g, o.blase, 700, 438, 350, 650, 560, F);
-  const t = ticketBauen(ev, F, o.ticket || {});
+  const t = o.ticketBild || ticketBauen(ev, F, o.ticket || {});
   const tb = Math.min(940, 640 * t.width / t.height), th = t.height * tb / t.width;   // hohe Tickets etwas kleiner – die Crowd soll nur den Rand verdecken
   ticketZeichnen(g, t, 540, 870 + th / 2, tb, -.035, F);
   crowdZeichnen(g, 1080, 1920, 1, F);
@@ -3010,6 +3014,59 @@ async function storyTeilen(ev, dabei) {
     : { klein: tr("NUR NOCH"), gross: `${tage} ${tr("TAGE")}`, blase: "WER KOMMT MIT? 🔥" });
   statusTeilen(c, "techno-events-story.png", eventLink(ev));
 }
+
+// ======================= APP EMPFEHLEN =======================
+// Ganz unten in der Fusszeile: die App weiterempfehlen – als Club-Szene wie alle Teilen-Bilder.
+// Statt eines Events steckt eine «App-Eintrittskarte» in der Szene. Link + kurzer Text gehen mit (für den Chat).
+function appTicketBauen(F) {
+  const W = 940, P = 54, c = document.createElement("canvas"), g = c.getContext("2d"), lf = leuchtFarbe(F), r = zufall(F.h ^ 0xa99);
+  const punkte = ["🎧 Techno · House · Trance", "📍 Schweiz & Deutschland", "👥 Crew, Zusagen & Treffpunkt", "⏰ Vorverkauf-Erinnerungen"].map(tr);
+  const titel = [tr("ALLE PARTYS"), tr("AN EINEM ORT")];
+  const yTitel = 128, gr = 84, yPunkte = yTitel + titel.length * gr * 1.08 + 40, yRiss = yPunkte + punkte.length * 66 + 30, H = yRiss + 132;
+  c.width = W; c.height = H;
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#1a1424"); bg.addColorStop(.55, "#0c0a12"); bg.addColorStop(1, "#14101c");
+  g.fillStyle = bg; g.beginPath(); g.roundRect(4, 4, W - 8, H - 8, 30); g.fill();
+  g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = .07; g.fillStyle = "#fff";
+  g.beginPath(); g.moveTo(W * .55, 0); g.lineTo(W * .72, 0); g.lineTo(W * .42, H); g.lineTo(W * .25, H); g.fill(); g.restore();
+  const rand = g.createLinearGradient(0, 0, W, H); rand.addColorStop(0, F.f1); rand.addColorStop(1, F.f2);
+  g.strokeStyle = rand; g.lineWidth = 5; g.beginPath(); g.roundRect(4, 4, W - 8, H - 8, 30); g.stroke();
+  g.fillStyle = rand; g.fillRect(34, 4, W - 68, 10);
+  g.font = "700 30px 'Space Mono', monospace"; g.textAlign = "left"; g.fillStyle = lf; g.fillText(tr("▲ DIE PARTY-APP"), P, 70);
+  g.textAlign = "right"; g.fillStyle = "#8d8698"; g.fillText("№ 0001", W - P, 70); g.textAlign = "left";
+  g.font = `900 ${gr}px Unbounded, sans-serif`;
+  titel.forEach((z, i) => { let gg = gr; while (g.measureText(z).width > W - 2 * P && gg > 40) { gg -= 4; g.font = `900 ${gg}px Unbounded, sans-serif`; }
+    g.save(); g.shadowColor = F.f1; g.shadowBlur = 22; g.fillStyle = "#fff"; g.fillText(z, P, yTitel + (i + 1) * gr * 1.08 - gr * .2); g.restore(); g.font = `900 ${gr}px Unbounded, sans-serif`; });
+  g.font = "700 40px Inter, sans-serif"; g.fillStyle = "#ece4da";
+  punkte.forEach((z, i) => g.fillText(z, P, yPunkte + 20 + i * 66));
+  g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 3; g.setLineDash([14, 12]);
+  g.beginPath(); g.moveTo(44, yRiss); g.lineTo(W - 44, yRiss); g.stroke(); g.setLineDash([]);
+  g.save(); g.globalCompositeOperation = "destination-out"; for (const x of [0, W]) { g.beginPath(); g.arc(x, yRiss, 30, 0, 7); g.fill(); } g.restore();
+  g.font = "700 26px 'Space Mono', monospace"; g.fillStyle = "#8d8698"; g.fillText(tr("EINTRITT"), P, yRiss + 52);
+  g.font = "800 36px Inter, sans-serif"; g.fillStyle = "#fff";
+  let u2 = tr("GRATIS · OHNE KONTO"); while (u2.length > 6 && g.measureText(u2).width > W - 2 * P - 300) u2 = u2.slice(0, -2).trim() + "…";
+  g.fillText(u2, P, yRiss + 98);
+  for (let x = W - P - 240; x < W - P;) { const b = 2 + Math.floor(r() * 4) * 2; g.fillRect(x, yRiss + 30, b, 76); x += b + 3 + Math.floor(r() * 3) * 2; }
+  g.save(); g.translate(W - P - 150, yRiss + 40); g.rotate(-.2);
+  const st = tr("✓ EMPFOHLEN"); let sg = 52; g.font = `900 ${sg}px Unbounded, sans-serif`;
+  while (g.measureText(st).width > 280 && sg > 26) { sg -= 2; g.font = `900 ${sg}px Unbounded, sans-serif`; }
+  const tw = g.measureText(st).width + 60;
+  g.globalAlpha = .92; g.strokeStyle = FARBE.acid; g.lineWidth = 8; g.shadowColor = FARBE.acid; g.shadowBlur = 24;
+  g.beginPath(); g.roundRect(-tw / 2, -50, tw, 100, 18); g.fillStyle = "rgba(10,8,16,.75)"; g.fill(); g.stroke();
+  g.fillStyle = FARBE.acid; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(st, 0, 4); g.restore();
+  return c;
+}
+async function appEmpfehlen(knopf) {
+  if (knopf) knopf.disabled = true;
+  try {
+    const F = eventFarben(null);
+    const c = await partyStory(null, { farben: F, klein: "📣 MEIN APP-TIPP FÜR DICH", gross: "TECHNO EVENTS", grossFarbe: FARBE.orange, blase: "HOL SIE DIR! 🔥", ticketBild: appTicketBauen(F) });
+    const text = EN ? `🎧 Do you know Techno Events? All techno, house & trance parties in Switzerland and Germany in one place – free, no account. 👉 ${GUIDE_URL}`
+                    : `🎧 Kennst du schon Techno Events? Alle Techno-, House- & Trance-Partys in der Schweiz und Deutschland an einem Ort – gratis, ohne Konto. 👉 ${GUIDE_URL}`;
+    try { navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
+    await bildTeilen(c, "techno-events-app.png", text);
+  } finally { if (knopf) knopf.disabled = false; }
+}
+document.getElementById("empfehlen-link").onclick = (e) => appEmpfehlen(e.currentTarget);
 
 // ---- Party bewerten (nur auf dem Handy) ----
 function bewertenDialog(t) {

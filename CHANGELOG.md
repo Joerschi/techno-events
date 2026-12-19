@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.88.0 – 19.12.2026
+- Top 3 kompakter (alle Regionen): Platz 1 bleibt als grosse Karte, Platz 2 und 3 sind je eine Zeile (🥈/🥉 · Name · Tag · Club). Antippen springt zur Karte in der Wochenend-Liste – deutlich weniger Scrollen.
+
 ## v1.87.0 – 19.12.2026
 - Regionen nach Land und Stadt geordnet: oben 🇨🇭 Schweiz / 🇩🇪 Deutschland, darunter (nur bei Deutschland) die Städte München und Rhein-Main. Die App merkt sich, welche Stadt du in Deutschland zuletzt hattest; mit Standort springt «Deutschland» auf die nächste Stadt.
 - Startfenster «Wo feierst du?»: Schweiz als eigener Knopf, darunter «Deutschland» mit den Städten.

@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.86.0 – 19.12.2026
+- Teilen-Bilder neu als Club-Szene: Laser und Licht in den Farben des Events, das Maskottchen legt am DJ-Pult auf, Sprechblase («Wer kommt mit? 🔥»), Crowd mit Händen und Handy-Lichtern, und das Event als Neon-Ticket mit Abriss, Strichcode und Stempel.
+- Gilt für Story/Countdown, «Ich bin dabei», «Ich bin hier» (LIVE), «Wir waren dabei», das Crew-Bild im Chat (Querformat), «Mein Moment» und «Mein Party-Jahr».
 ## v1.85.0 – 19.12.2026
 - Neue Testregion 🇩🇪 Rhein-Main (Frankfurt, Offenbach, Mannheim, Heidelberg) mit eigener Datei events-rm.json und Safer-Clubbing-Nummern.
 - Abzeichen «Grenzgänger» gilt für alle Regionen ausserhalb der Schweiz.

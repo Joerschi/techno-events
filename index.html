@@ -1332,7 +1332,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.85.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.86.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1574,7 +1574,7 @@ Object.assign(DICT, {
   "Leichter Niesel": "Light drizzle", "Niesel": "Drizzle", "Starker Niesel": "Heavy drizzle", "Gefrierender Niesel": "Freezing drizzle", "Leichter Regen": "Light rain",
   "Regen": "Rain", "Starker Regen": "Heavy rain", "Gefrierender Regen": "Freezing rain", "Leichter Schnee": "Light snow", "Schnee": "Snow", "Starker Schnee": "Heavy snow",
   "Schneegriesel": "Snow grains", "Regenschauer": "Rain showers", "Heftige Schauer": "Heavy showers", "Schneeschauer": "Snow showers", "Starke Schneeschauer": "Heavy snow showers",
-  "Gewitter": "Thunderstorm", "Gewitter mit Hagel": "Thunderstorm with hail", "du": "you", "✓ Dabei · teilen": "✓ I'm in · share"
+  "Gewitter": "Thunderstorm", "Gewitter mit Hagel": "Thunderstorm with hail", "du": "you", "✓ Dabei · teilen": "✓ I'm in · share", "📍 ICH BIN GRAD HIER": "📍 I'M HERE RIGHT NOW", "KOMM VORBEI! 🔊": "COME BY! 🔊", "🔊 LET'S RAVE": "🔊 LET'S RAVE", "🙋 ICH BIN": "🙋 I'M", "KOMMST DU AUCH? 🔥": "ARE YOU COMING? 🔥", "DU + DEINE CREW": "YOU + YOUR CREW", "🔥 ES GEHT LOS": "🔥 HERE WE GO", "⏳ NUR NOCH 1 NACHT SCHLAFEN": "⏳ ONLY ONE MORE SLEEP", "MORGEN!": "TOMORROW!", "NUR NOCH": "ONLY", "WAS FÜR EINE NACHT! 🤯": "WHAT A NIGHT! 🤯", "ENTWERTET": "STAMPED", "BIS ZUM NÄCHSTEN MAL": "SEE YOU NEXT TIME", "✓ ERLEBT": "✓ BEEN THERE", "EINLASS": "ADMIT"
 });
 REGELN.push([/ ab deinem Standort$/, " from your location"], [/genaue Zeit und Location folgen/g, "exact time and venue to follow"], [/Details folgen/g, "details to follow"], [/^🚗 Losfahren ca\. /, "🚗 Leave approx. "], [/Ende nicht angegeben/g, "end time not given"], [/^du · /, "you · "], [/ · du( · |$)/, " · you$1"],
   [/\bletzte (\d)/g, "last $1"], [/erster Zug /g, "first train "], [/kein Nachtanschluss/g, "no night connection"],
@@ -2536,34 +2536,7 @@ function bildTeilenMoeglich() {
     return !!(navigator.canShare && navigator.canShare({ files: [new File([""], "x.png", { type: "image/png" })] }));
   } catch (e) { return false; }
 }
-async function posterBild(ev) {
-  const W = 1200, H = 630;
-  const c = document.createElement("canvas"); c.width = W; c.height = H;
-  const g = c.getContext("2d");
-  g.fillStyle = "#08070b"; g.fillRect(0, 0, W, H);
-  // Poster (SVG) mit eingebetteten Schriften als Bild zeichnen
-  const svg = poster(ev, true, 400).querySelector("svg");
-  svg.setAttribute("xmlns", "http://www.w3.org/2000/svg"); svg.setAttribute("width", W); svg.setAttribute("height", 480);
-  const css = await posterSchriftenLaden();
-  if (css) { const st = document.createElementNS("http://www.w3.org/2000/svg", "style"); st.textContent = css; svg.prepend(st); }
-  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
-  await new Promise(r => { const img = new Image(); img.onload = () => { g.drawImage(img, 0, 0, W, 480); r(); }; img.onerror = r; img.src = url; });
-  URL.revokeObjectURL(url);
-  // Fussleiste: Ort, Aufruf, Adresse der App
-  const f1 = (familien(ev)[0] && POSTER_STIL[familien(ev)[0]]) ? POSTER_STIL[familien(ev)[0]].f[0] : "#39ff14";
-  g.fillStyle = f1; g.shadowColor = f1; g.shadowBlur = 18; g.fillRect(0, 480, W, 4); g.shadowBlur = 0;
-  try { await document.fonts.ready; } catch (e) {}
-  g.textBaseline = "middle";
-  g.fillStyle = "#fff"; g.font = "700 38px Inter, sans-serif";
-  const ort = [ev.club, ev.stadt].filter(Boolean).join(", ");
-  let o = ort; while (o.length > 4 && g.measureText(o).width > 640) o = o.slice(0, -2).trim() + "…";
-  g.fillText(o, 44, 545);
-  g.fillStyle = "#8a8a96"; g.font = "700 24px 'Space Mono', monospace";
-  g.fillText("TECHNO.HOWEVERTO.ME", 44, 597);
-  g.textAlign = "right"; g.fillStyle = "#39ff14"; g.shadowColor = "#39ff14"; g.shadowBlur = 16;
-  g.font = "900 36px Unbounded, sans-serif"; g.fillText(tr("WER KOMMT MIT? 🔥"), W - 44, 560);
-  return c;
-}
+async function posterBild(ev) { return partyQuer(ev); }   // Crew-Chat: Club-Szene mit Maskottchen und Event-Ticket
 async function teilenMitPoster(ev) {
   zeigeToast(tr("📸 Poster wird erstellt …"));
   try {
@@ -2647,17 +2620,6 @@ function nachtModus(t) {
 
 // ---- Bilder erzeugen & teilen (Story, Party-Jahr) ----
 function leinwand() { const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; return c; }
-function hintergrund(g) {
-  g.fillStyle = "#070403"; g.fillRect(0, 0, 1080, 1920);
-  const farben = [FARBE.acid, FARBE.laser, FARBE.cyan, FARBE.orange, FARBE.gelb];
-  farben.forEach((f, i) => {
-    g.save(); g.translate(540, -80); g.rotate((-0.55 + i * 0.27));
-    const lg = g.createLinearGradient(0, 0, 0, 2000); lg.addColorStop(0, f); lg.addColorStop(.75, "rgba(0,0,0,0)");
-    g.fillStyle = lg; g.shadowColor = f; g.shadowBlur = 30; g.globalAlpha = .55; g.fillRect(-4, 0, 8, 2100); g.restore();
-  });
-  const v = g.createRadialGradient(540, 960, 200, 540, 960, 1100); v.addColorStop(0, "rgba(7,4,3,.2)"); v.addColorStop(1, "rgba(7,4,3,.85)");
-  g.fillStyle = v; g.fillRect(0, 0, 1080, 1920);
-}
 function zeilen(g, text, maxB) {
   const w = String(text).split(/\s+/), out = []; let z = "";
   for (const x of w) { const t = z ? z + " " + x : x; if (g.measureText(t).width > maxB && z) { out.push(z); z = x; } else z = t; }
@@ -2699,75 +2661,299 @@ async function bildTeilen(canvas, name, text) {
   f.append(img, el("p", "", "Speichern und dann als WhatsApp-Status oder Instagram-Story posten."), a);
   popup("📸 Dein Bild", f);
 }
-// Party läuft: «Ich bin grad hier» – Party-Name gross auf dem Poster des Events, ohne «Wer kommt mit?»
+// ======================= TEILEN-BILDER «BÄÄM» =======================
+// Alles, was man teilt, wird zur kleinen Club-Szene: Laser in den Farben des Events, das Maskottchen legt am DJ-Pult auf,
+// die Crowd reisst die Hände hoch – und das Event steckt als Neon-Ticket mittendrin. Alles wird im Canvas gezeichnet (kein Server, keine Bilder laden).
+function eventFarben(ev) {
+  if (!ev) return { f1: FARBE.laser, f2: FARBE.cyan, bg: "#07040a", fam: "", h: 7 };
+  const h = hashText((ev.id || ev.name || "") + (ev.datum || ""));
+  const fam = familien(ev)[0] || "Techno";
+  const stil = POSTER_STIL[fam] || { f: [NEON[h % NEON.length], NEON[(h >>> 4) % NEON.length]], bg: "#07050a" };
+  let [f1, f2] = stil.f; if (f1 === f2) f2 = "#ffffff";
+  return { f1, f2, bg: stil.bg, fam, h };
+}
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+function hellGenug(hex) { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) > 110; }
+function leuchtFarbe(F) { return hellGenug(F.f1) ? F.f1 : hellGenug(F.f2) ? F.f2 : "#ffffff"; }
+// Bühne: Dunst, Scheinwerfer, Laser-Fächer und Funken – alles in den Event-Farben
+function szeneHintergrund(g, W, H, F, sx, sy) {
+  const r = zufall(F.h ^ 0x5eed);
+  g.fillStyle = F.bg; g.fillRect(0, 0, W, H);
+  let rg = g.createRadialGradient(sx, sy, 0, sx, sy, Math.max(W, H) * .75);
+  rg.addColorStop(0, rgba(F.f1, .5)); rg.addColorStop(.4, rgba(F.f2, .16)); rg.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  g.save(); g.globalCompositeOperation = "lighter";
+  // zwei breite Scheinwerfer von oben in die Menge
+  [[W * .06, F.f2, 1], [W * .94, F.f1, -1]].forEach(([x0, f, dir]) => {
+    const lg = g.createLinearGradient(x0, 0, x0 + dir * W * .3, H); lg.addColorStop(0, rgba(f, .32)); lg.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = lg; g.beginPath(); g.moveTo(x0 - W * .02, 0); g.lineTo(x0 + W * .02, 0);
+    g.lineTo(x0 + dir * W * .42 + W * .16, H); g.lineTo(x0 + dir * W * .42 - W * .16, H); g.closePath(); g.fill();
+  });
+  // Laser-Fächer aus dem DJ-Pult nach oben
+  const n = 26, lang = Math.max(W, H) * 1.6;
+  for (let i = 0; i < n; i++) {
+    const w = Math.PI + (i + .5) / n * Math.PI, f = i % 2 ? F.f1 : F.f2, dick = i % 5 === 2;
+    g.strokeStyle = f; g.globalAlpha = dick ? .85 : .45 + r() * .2; g.lineWidth = (dick ? 5 : 2.4) * W / 1080;
+    g.shadowColor = f; g.shadowBlur = dick ? 30 : 16;
+    g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + Math.cos(w) * lang, sy + Math.sin(w) * lang); g.stroke();
+  }
+  // ein paar flache Laser über die Köpfe
+  for (let i = 0; i < 8; i++) {
+    const seite = i % 2 ? 1 : -1, w = (seite > 0 ? 0 : Math.PI) + seite * (.06 + i * .035), f = i % 3 ? F.f1 : F.f2;
+    g.strokeStyle = f; g.globalAlpha = .5; g.lineWidth = 2 * W / 1080; g.shadowColor = f; g.shadowBlur = 14;
+    g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + Math.cos(w) * lang, sy + Math.sin(w) * lang); g.stroke();
+  }
+  // Funken / Lichtpunkte im Nebel
+  g.shadowBlur = 0;
+  for (let i = 0; i < 90; i++) {
+    const x = r() * W, y = r() * H * .8, rr = (.8 + r() * 2.6) * W / 1080;
+    g.globalAlpha = .25 + r() * .6; g.fillStyle = r() > .5 ? F.f1 : (r() > .5 ? F.f2 : "#ffffff");
+    g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill();
+  }
+  g.restore();
+  // Nebelschwaden
+  for (let i = 0; i < 3; i++) {
+    const y = H * (.3 + i * .18), ng = g.createLinearGradient(0, y - H * .06, 0, y + H * .06);
+    ng.addColorStop(0, "rgba(255,255,255,0)"); ng.addColorStop(.5, `rgba(255,255,255,${.035 + i * .01})`); ng.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = ng; g.fillRect(0, y - H * .06, W, H * .12);
+  }
+}
+// Das Radio-Maskottchen (Schallplatte mit Kopfhörern) – hier mit Armen hoch und breitem Grinsen
+function maskottchenSvg(pose) {
+  const arm = (d, cx, cy) => `<path d="${d}" stroke="#ff6a00" stroke-width="6.5" fill="none" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#ff6a00"/>`;
+  const arme = pose === "dj"
+    ? arm("M27 74 Q10 64 6 32", 6, 29) + arm("M73 74 Q92 74 88 52", 88, 50)   // eine Hand hoch, eine am Kopfhörer
+    : arm("M27 74 Q8 62 4 28", 4, 25) + arm("M73 74 Q92 62 96 28", 96, 25);   // beide Hände hoch
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 140 140" width="560" height="560">${arme}
+<path d="M18 50 A32 32 0 0 1 82 50" fill="none" stroke="#ff10f0" stroke-width="7" stroke-linecap="round"/>
+<circle cx="50" cy="56" r="30" fill="#070608" stroke="#3a3a46" stroke-width="1.5"/>
+<circle cx="50" cy="56" r="23" fill="none" stroke="#2a2a34" stroke-width="1.2"/><circle cx="50" cy="56" r="17" fill="none" stroke="#2a2a34" stroke-width="1.2"/>
+<path d="M30 40 A26 26 0 0 1 44 31" stroke="rgba(255,255,255,.45)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="50" cy="56" r="13" fill="#ff6a00"/>
+<path d="M42 53 q3 -3.5 6 0 M52 53 q3 -3.5 6 0" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+<ellipse cx="40.5" cy="58.5" rx="2.6" ry="1.6" fill="#ff10f0" opacity=".8"/><ellipse cx="59.5" cy="58.5" rx="2.6" ry="1.6" fill="#ff10f0" opacity=".8"/>
+<path d="M43.5 58 q6.5 8 13 0 z" fill="#000"/>
+<rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
+<rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".9"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".9"/>
+</svg>`;
+}
+const maskottchenBilder = {};
+function maskottchenBild(pose) {
+  if (!maskottchenBilder[pose]) maskottchenBilder[pose] = new Promise(ok => {
+    const img = new Image(); img.onload = () => ok(img); img.onerror = () => ok(null);
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(maskottchenSvg(pose));
+  });
+  return maskottchenBilder[pose];
+}
+// Maskottchen mit Plattenmitte bei (cx, cy); groesse = Breite des Bildes
+async function maskottchenZeichnen(g, cx, cy, groesse, pose) {
+  const img = await maskottchenBild(pose); if (!img) return;
+  const s = groesse / 140;   // viewBox 140 breit, Plattenmitte bei (70, 76)
+  g.save(); g.shadowColor = "#ff10f0"; g.shadowBlur = groesse * .12;
+  g.drawImage(img, cx - 70 * s, cy - 76 * s, groesse, groesse); g.restore();
+}
+// DJ-Pult mit zwei Plattentellern und leuchtendem EQ vorne
+function pultZeichnen(g, cx, y, w, h, F) {
+  const r = zufall(F.h ^ 0xd1), s = w / 640;
+  g.save();
+  for (const dx of [-.3, .3]) {   // Plattenteller, ragen etwas übers Pult
+    g.fillStyle = "#16131d"; g.strokeStyle = F.f2; g.lineWidth = 3 * s; g.shadowColor = F.f2; g.shadowBlur = 14 * s;
+    g.beginPath(); g.ellipse(cx + dx * w, y + 4 * s, w * .17, 15 * s, 0, 0, 7); g.fill(); g.stroke();
+  }
+  g.shadowBlur = 0;
+  const fl = g.createLinearGradient(0, y, 0, y + h); fl.addColorStop(0, "#1a1622"); fl.addColorStop(1, "#050407");
+  g.fillStyle = fl; g.beginPath(); g.moveTo(cx - w / 2, y + 10 * s); g.lineTo(cx + w / 2, y + 10 * s); g.lineTo(cx + w / 2 - 34 * s, y + h); g.lineTo(cx - w / 2 + 34 * s, y + h); g.closePath(); g.fill();
+  g.strokeStyle = F.f1; g.lineWidth = 5 * s; g.shadowColor = F.f1; g.shadowBlur = 24 * s;   // LED-Kante
+  g.beginPath(); g.moveTo(cx - w / 2, y + 10 * s); g.lineTo(cx + w / 2, y + 10 * s); g.stroke();
+  const n = 22, bw = (w - 140 * s) / n;   // EQ-Balken
+  g.globalCompositeOperation = "lighter";
+  for (let i = 0; i < n; i++) {
+    const hh = (h - 50 * s) * (.25 + .75 * Math.sin((i + .5) / n * Math.PI) * (.55 + r() * .45)), f = i % 3 ? F.f1 : F.f2;
+    g.fillStyle = f; g.shadowColor = f; g.shadowBlur = 12 * s; g.globalAlpha = .85;
+    for (let yy = y + h - 16 * s; yy > y + h - 16 * s - hh; yy -= 9 * s) g.fillRect(cx - w / 2 + 70 * s + i * bw + 2 * s, yy - 6 * s, bw - 5 * s, 6 * s);
+  }
+  g.restore();
+}
+// Crowd im Gegenlicht: zwei Reihen, viele Hände oben, ein paar Handy-Lichter
+function crowdZeichnen(g, W, H, s, F) {
+  const r = zufall(F.h ^ 0xc0), lichter = [];
+  const reihe = (farbe, glow, kopf, yKopf, schritt, armQuote, handys) => {
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const k = c.getContext("2d");
+    k.fillStyle = "#000"; k.strokeStyle = "#000"; k.lineCap = "round";
+    for (let x = -kopf * .5 + r() * kopf; x < W + kopf; x += schritt * (.8 + r() * .45)) {
+      const rk = kopf * (.85 + r() * .3), yk = yKopf + (r() - .5) * kopf * .7;
+      k.beginPath(); k.arc(x, yk, rk, 0, 7); k.fill();
+      const sb = rk * 3.1; k.beginPath(); k.roundRect(x - sb / 2, yk + rk * .9, sb, H, rk * .9); k.fill();
+      const arme = r() < armQuote ? (r() < .45 ? 2 : 1) : 0;
+      for (let a = 0; a < arme; a++) {
+        const seite = arme === 2 ? (a ? 1 : -1) : (r() < .5 ? -1 : 1);
+        const x0 = x + seite * sb * .4, y0 = yk + rk * 1.5, x1 = x0 + seite * rk * (.4 + r() * .9), y1 = yk - rk * (2.4 + r() * 1.2);
+        k.lineWidth = rk * .55; k.beginPath(); k.moveTo(x0, y0); k.quadraticCurveTo(x0 + seite * rk * .8, (y0 + y1) / 2, x1, y1); k.stroke();
+        k.beginPath(); k.arc(x1, y1, rk * .36, 0, 7); k.fill();
+        if (handys && r() < .35) { k.fillRect(x1 - rk * .25, y1 - rk * .95, rk * .5, rk * .85); lichter.push([x1, y1 - rk * .8, rk]); }
+      }
+    }
+    g.save(); g.shadowColor = glow; g.shadowBlur = 26 * s; g.globalAlpha = 1;
+    if (farbe !== "#000") { k.globalCompositeOperation = "source-in"; k.fillStyle = farbe; k.fillRect(0, 0, W, H); }
+    g.drawImage(c, 0, 0); g.drawImage(c, 0, 0); g.restore();   // zweimal: kräftigerer Lichtrand
+  };
+  reihe("#0d0915", F.f2, 30 * s, H - 270 * s, 66 * s, .4, false);
+  reihe("#000", F.f1, 46 * s, H - 150 * s, 104 * s, .55, true);
+  g.save(); g.globalCompositeOperation = "lighter";   // Handy-Taschenlampen
+  for (const [x, y, rk] of lichter) {
+    const lg = g.createRadialGradient(x, y, 0, x, y, rk * 2.2); lg.addColorStop(0, "rgba(255,255,255,.95)"); lg.addColorStop(.25, "rgba(255,255,240,.5)"); lg.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = lg; g.fillRect(x - rk * 2.2, y - rk * 2.2, rk * 4.4, rk * 4.4);
+  }
+  g.restore();
+}
+// Sprechblase (weiss, leicht schräg) – Comic-Moment fürs Maskottchen
+function sprechblase(g, text, x, y, w, zuX, zuY, F) {
+  text = tr(text);
+  let gr = Math.round(w / 6.2), zl;
+  for (;;) { g.font = `900 ${gr}px Unbounded, sans-serif`; zl = zeilen(g, text, w - 60); if ((zl.length <= 2 && zl.every(z => g.measureText(z).width <= w - 50)) || gr <= 24) break; gr -= 2; }
+  const h = zl.length * gr * 1.15 + 50;
+  g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(.05);
+  g.shadowColor = F.f1; g.shadowBlur = 40; g.fillStyle = "#fff";
+  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h * .38); g.fill();
+  g.beginPath(); g.moveTo(-w * .32, h * .3); g.lineTo(zuX - x - w / 2, zuY - y - h / 2); g.lineTo(-w * .12, h * .42); g.closePath(); g.fill();
+  g.shadowBlur = 0; g.fillStyle = "#0a0710"; g.textAlign = "center"; g.textBaseline = "middle";
+  zl.forEach((z, i) => g.fillText(z, 0, (i - (zl.length - 1) / 2) * gr * 1.15 + 2));
+  g.restore(); g.textBaseline = "alphabetic";
+}
+// Neon-Ticket des Events (eigene Leinwand, 940 breit) – mit Abriss, Strichcode und optionalem Stempel
+function ticketBauen(ev, F, o = {}) {
+  const W = 940, P = 54, c = document.createElement("canvas"); c.width = W; c.height = 1200;
+  const g = c.getContext("2d"), lf = leuchtFarbe(F), r = zufall(F.h ^ 0x71c);
+  g.textBaseline = "alphabetic";
+  // erst messen, dann zeichnen
+  const name = String(ev.name || "").toUpperCase().replace(/\s+/g, " ").trim();
+  let gr = 104, nz;
+  for (;;) { g.font = `900 ${gr}px Unbounded, sans-serif`; nz = zeilen(g, name, W - 2 * P); if ((nz.length <= 3 && nz.every(z => g.measureText(z).width <= W - 2 * P)) || gr <= 46) break; gr -= 4; }
+  nz = nz.slice(0, 3);
+  g.font = "700 34px 'Space Mono', monospace";
+  const lu = (ev.lineup || []).slice(0, 6).join(" · "), luz = lu ? zeilen(g, "🎧 " + lu, W - 2 * P).slice(0, 2) : [];
+  const yName = 128, yDatum = yName + nz.length * gr * 1.04 + 26, yOrt = yDatum + 62, yLu = yOrt + 70;
+  const yRiss = (luz.length ? yLu + (luz.length - 1) * 46 : yOrt) + 52, H = yRiss + 132;
+  c.height = H;   // setzt die Leinwand zurück – darum erst jetzt zeichnen
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#1a1424"); bg.addColorStop(.55, "#0c0a12"); bg.addColorStop(1, "#14101c");
+  g.fillStyle = bg; g.beginPath(); g.roundRect(4, 4, W - 8, H - 8, 30); g.fill();
+  g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = .07; g.fillStyle = "#fff";   // Holo-Glanz
+  g.beginPath(); g.moveTo(W * .55, 0); g.lineTo(W * .72, 0); g.lineTo(W * .42, H); g.lineTo(W * .25, H); g.fill(); g.restore();
+  const rand = g.createLinearGradient(0, 0, W, H); rand.addColorStop(0, F.f1); rand.addColorStop(1, F.f2);
+  g.strokeStyle = rand; g.lineWidth = 5; g.beginPath(); g.roundRect(4, 4, W - 8, H - 8, 30); g.stroke();
+  g.fillStyle = rand; g.fillRect(4 + 30, 4, W - 68, 10);   // farbiger Balken oben
+  g.font = "700 30px 'Space Mono', monospace"; g.fillStyle = lf; g.textAlign = "left";
+  g.fillText("▲ " + (F.fam || "TECHNO").toUpperCase(), P, 70);
+  g.textAlign = "right"; g.fillStyle = "#8d8698"; g.fillText("№ " + String(1000 + F.h % 9000), W - P, 70);
+  g.textAlign = "left";
+  g.font = `900 ${gr}px Unbounded, sans-serif`;
+  nz.forEach((z, i) => { const y = yName + (i + 1) * gr * 1.04 - gr * .2; g.save(); g.shadowColor = F.f1; g.shadowBlur = 22; g.fillStyle = "#fff"; g.fillText(z, P, y); g.restore(); });
+  const d = startDatum(ev);
+  g.font = "800 50px Inter, sans-serif"; g.fillStyle = hellGenug(F.f2) ? F.f2 : lf;
+  g.fillText(`${kurzDatum(ev).toUpperCase()}${ev.start ? " · " + ev.start : ""}`, P, yDatum + 20);
+  g.font = "700 40px Inter, sans-serif"; g.fillStyle = "#ece4da";
+  let ort = "📍 " + [ev.club, ev.stadt].filter((x, i, a) => x && a.indexOf(x) === i).join(", ");
+  while (ort.length > 6 && g.measureText(ort).width > W - 2 * P) ort = ort.slice(0, -2).trim() + "…";
+  g.fillText(ort, P, yOrt + 20);
+  g.font = "700 34px 'Space Mono', monospace"; g.fillStyle = "#cfc3ff";
+  luz.forEach((z, i) => g.fillText(z, P, yLu + 20 + i * 46));
+  // Abriss: gestrichelte Linie + ausgestanzte Halbkreise
+  g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 3; g.setLineDash([14, 12]);
+  g.beginPath(); g.moveTo(44, yRiss); g.lineTo(W - 44, yRiss); g.stroke(); g.setLineDash([]);
+  g.save(); g.globalCompositeOperation = "destination-out";
+  for (const x of [0, W]) { g.beginPath(); g.arc(x, yRiss, 30, 0, 7); g.fill(); }
+  g.restore();
+  // Abschnitt unten: Einlass-Text + Strichcode
+  g.font = "700 26px 'Space Mono', monospace"; g.fillStyle = "#8d8698"; g.fillText(tr(o.unten1 || "EINLASS"), P, yRiss + 52);
+  g.font = "800 36px Inter, sans-serif"; g.fillStyle = "#fff";
+  let u2 = tr(o.unten2 || "DU + DEINE CREW"); while (u2.length > 6 && g.measureText(u2).width > W - 2 * P - 280) u2 = u2.slice(0, -2).trim() + "…";
+  g.fillText(u2, P, yRiss + 98);
+  g.fillStyle = "#fff";
+  for (let x = W - P - 240; x < W - P;) { const b = 2 + Math.floor(r() * 4) * 2; g.fillRect(x, yRiss + 30, b, 76); x += b + 3 + Math.floor(r() * 3) * 2; }
+  if (o.stempel) {   // Stempel quer übers Ticket
+    g.save(); g.translate(W - P - 150, yRiss + 40); g.rotate(-.2);
+    g.font = "900 60px Unbounded, sans-serif"; const t = tr(o.stempel), tw = g.measureText(t).width + 60;
+    const sf = o.stempelFarbe || FARBE.acid;
+    g.globalAlpha = .92; g.strokeStyle = sf; g.lineWidth = 8; g.shadowColor = sf; g.shadowBlur = 24;
+    g.beginPath(); g.roundRect(-tw / 2, -54, tw, 108, 18); g.fillStyle = "rgba(10,8,16,.75)"; g.fill(); g.stroke();
+    g.fillStyle = sf; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 0, 4);
+    g.restore();
+  }
+  return c;
+}
+function ticketZeichnen(g, t, cx, cy, breite, winkel, F) {
+  const s = breite / t.width;
+  g.save(); g.translate(cx, cy); g.rotate(winkel);
+  g.shadowColor = F.f1; g.shadowBlur = 60 * s; g.drawImage(t, -t.width * s / 2, -t.height * s / 2, breite, t.height * s);
+  g.restore();
+}
+// Notenzeichen ums Maskottchen
+function noten(g, F, punkte) {
+  g.save(); g.textAlign = "center";
+  punkte.forEach(([x, y, gr, z], i) => { const f = i % 2 ? F.f1 : F.f2; g.font = `700 ${gr}px sans-serif`; g.shadowColor = f; g.shadowBlur = 20; g.fillStyle = f; g.fillText(z, x, y); });
+  g.restore();
+}
+// Story-Bild 1080×1920: Überschrift oben, Maskottchen am Pult, Ticket, Crowd
+async function partyStory(ev, o) {
+  try { await document.fonts.ready; } catch (e) {}
+  const F = o.farben || eventFarben(ev), c = leinwand(), g = c.getContext("2d"), lf = leuchtFarbe(F);
+  szeneHintergrund(g, 1080, 1920, F, 540, 720);
+  g.textAlign = "center";
+  g.font = "700 34px 'Space Mono', monospace"; neonText(g, "// TECHNO EVENTS", 540, 96, FARBE.orange, 14);
+  // Überschrift: kleine Zeile + riesiges Neon
+  if (o.klein) { g.font = "800 50px Inter, sans-serif"; g.fillStyle = "#fff"; g.fillText(tr(o.klein), 540, 192); }
+  const gt = tr(o.gross); let gr = 190;
+  g.font = `900 ${gr}px Unbounded, sans-serif`; while (g.measureText(gt).width > 990 && gr > 70) { gr -= 6; g.font = `900 ${gr}px Unbounded, sans-serif`; }
+  g.save(); g.shadowColor = o.grossFarbe || lf; g.shadowBlur = 60; g.fillStyle = o.grossFarbe || lf; g.fillText(gt, 540, 228 + gr * .78);
+  g.shadowBlur = 8; g.fillStyle = "rgba(255,255,255,.35)"; g.fillText(gt, 540, 228 + gr * .78); g.restore();
+  noten(g, F, [[190, 560, 70, "♪"], [250, 470, 50, "♫"], [150, 660, 44, "♪"]]);
+  await maskottchenZeichnen(g, 540, 625, 500, o.pose || "jubel");
+  pultZeichnen(g, 540, 700, 640, 120, F);
+  if (o.blase) sprechblase(g, o.blase, 700, 438, 350, 650, 560, F);
+  const t = ticketBauen(ev, F, o.ticket || {});
+  const tb = Math.min(940, 640 * t.width / t.height), th = t.height * tb / t.width;   // hohe Tickets etwas kleiner – die Crowd soll nur den Rand verdecken
+  ticketZeichnen(g, t, 540, 870 + th / 2, tb, -.035, F);
+  crowdZeichnen(g, 1080, 1920, 1, F);
+  const v = g.createLinearGradient(0, 1760, 0, 1920); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.6)"); g.fillStyle = v; g.fillRect(0, 1760, 1080, 160);
+  g.textAlign = "center"; g.font = "800 46px Inter, sans-serif"; g.fillStyle = "#fff"; g.fillText("techno.howeverto.me", 540, 1840);
+  g.font = "700 26px 'Space Mono', monospace"; g.fillStyle = "#a89f97"; g.fillText("MADE BY PARTY PEOPLE – FOR PARTY PEOPLE", 540, 1884);
+  return c;
+}
+// Querformat 1200×630 für den Crew-Chat: links Maskottchen am Pult, rechts das Ticket
+async function partyQuer(ev, o = {}) {
+  try { await document.fonts.ready; } catch (e) {}
+  const F = eventFarben(ev), W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  szeneHintergrund(g, W, H, F, 260, 330);
+  noten(g, F, [[70, 200, 44, "♪"], [440, 150, 36, "♫"]]);
+  await maskottchenZeichnen(g, 260, 270, 270, "jubel");
+  pultZeichnen(g, 260, 310, 380, 80, F);
+  crowdZeichnen(g, W, H, .52, F);
+  const t = ticketBauen(ev, F, o.ticket || {}), tb = 600, th = t.height * tb / t.width;
+  ticketZeichnen(g, t, 860, Math.min(300, H - 40 - th / 2), tb, -.03, F);
+  sprechblase(g, o.blase || "WER KOMMT MIT? 🔥", 24, 22, 300, 200, 150, F);
+  g.textAlign = "left"; g.font = "700 22px 'Space Mono', monospace"; g.fillStyle = "#fff"; g.fillText("TECHNO.HOWEVERTO.ME", 28, H - 22);
+  return c;
+}
+function tageText(tage) { return tage <= 0 ? tr("HEUTE NACHT") : tage === 1 ? tr("MORGEN") : `${tr("IN")} ${tage} ${tr("TAGEN")}`; }
+// Party läuft: «Ich bin grad hier» – LIVE-Szene, ohne Countdown
 async function hierBinIchTeilen(ev) {
   liveMelden(ev);
-  try { await document.fonts.ready; } catch (e) {}
-  const c = leinwand(), g = c.getContext("2d");
-  g.fillStyle = "#070403"; g.fillRect(0, 0, 1080, 1920);
-  try {
-    const svg = posterBauen(ev, true, 405, 720).querySelector("svg");   // klein bauen, gross zeichnen: Linien bleiben kräftig
-    svg.setAttribute("xmlns", "http://www.w3.org/2000/svg"); svg.setAttribute("width", 1080); svg.setAttribute("height", 1920);
-    svg.querySelectorAll("text").forEach(t => t.remove());   // Schrift zeichnen wir selbst (SVG-Bilder laden keine Webfonts)
-    const img = new Image();
-    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg)); });
-    g.drawImage(img, 0, 0, 1080, 1920);
-  } catch (e) { hintergrund(g); }
-  const v = g.createLinearGradient(0, 0, 0, 1920); v.addColorStop(0, "rgba(0,0,0,.15)"); v.addColorStop(.35, "rgba(0,0,0,.45)"); v.addColorStop(.75, "rgba(0,0,0,.6)"); v.addColorStop(1, "rgba(0,0,0,.85)");
-  g.fillStyle = v; g.fillRect(0, 0, 1080, 1920);
-  kopfUndFuss(g); g.textAlign = "center";
-  g.font = "900 56px Unbounded, sans-serif"; neonText(g, "● LIVE", 540, 440, FARBE.laser, 26);
-  const name = String(ev.name).toUpperCase(); let gr = 150, zl;
-  for (;;) { g.font = `900 ${gr}px Unbounded, sans-serif`; zl = zeilen(g, name, 960); if ((zl.length <= 4 && zl.every(z => g.measureText(z).width <= 980)) || gr <= 60) break; gr -= 8; }
-  let y = 500 + gr;
-  for (const z of zl.slice(0, 4)) { neonText(g, z, 540, y, FARBE.acid, 30); y += Math.round(gr * 1.08); }
-  g.font = "700 50px Inter, sans-serif"; g.fillStyle = FARBE.cyan;
-  g.fillText("📍 " + [ev.club, ev.stadt].filter(Boolean).join(", ").slice(0, 40), 540, y + 30);
-  if (ev.lineup && ev.lineup.length) {
-    g.font = "700 40px 'Space Mono', monospace"; g.fillStyle = "#e6dcd2"; let yy = y + 130;
-    for (const z of zeilen(g, ev.lineup.slice(0, 6).join(" · "), 940).slice(0, 3)) { g.fillText(z, 540, yy); yy += 56; }
-  }
-  g.font = "900 64px Unbounded, sans-serif"; neonText(g, "🔊 LET'S RAVE", 540, 1690, FARBE.orange, 26);
+  const c = await partyStory(ev, { klein: "📍 ICH BIN GRAD HIER", gross: "● LIVE", grossFarbe: FARBE.laser, pose: "dj", blase: "KOMM VORBEI! 🔊",
+    ticket: { unten1: "LÄUFT GERADE", unten2: "🔊 LET'S RAVE", stempel: "● LIVE", stempelFarbe: FARBE.laser } });
   statusTeilen(c, "ich-bin-hier.png", eventLink(ev));
 }
 async function storyTeilen(ev, dabei) {
   if (laeuftJetzt(ev)) return hierBinIchTeilen(ev);   // während der Party: «Ich bin grad hier» statt Countdown
-  try { await document.fonts.ready; } catch (e) {}
-  const c = leinwand(), g = c.getContext("2d"); hintergrund(g); kopfUndFuss(g);
   const tage = tageBis(ev);
-  g.textAlign = "center";
-  if (dabei) {   // «Ich bin dabei» als Status-Bild: Maskottchen-Pose als Emoji, grosses Neon
-    g.font = "120px sans-serif"; g.fillText("🙋", 540, 420);
-    g.font = "900 96px Unbounded, sans-serif"; neonText(g, tr("ICH BIN"), 540, 600, "#ffffff", 22);
-    let gd = 210; const dt = tr("DABEI!"); g.font = `900 ${gd}px Unbounded, sans-serif`;
-    while (g.measureText(dt).width > 940 && gd > 90) { gd -= 10; g.font = `900 ${gd}px Unbounded, sans-serif`; }
-    neonText(g, dt, 540, 800, FARBE.acid, 40);
-    g.font = "800 52px Inter, sans-serif"; g.fillStyle = FARBE.gelb;
-    g.fillText(tage <= 0 ? tr("HEUTE NACHT") : tage === 1 ? tr("MORGEN") : `${tr("IN")} ${tage} ${tr("TAGEN")}`, 540, 900);
-  } else {
-  g.font = "800 64px Inter, sans-serif"; g.fillStyle = "#fff";
-  g.fillText(tage <= 0 ? "" : tr("NOCH"), 540, 470);
-  const grossText = tage <= 0 ? tr("HEUTE") : String(tage);
-  let gr = 300; g.font = `900 ${gr}px Unbounded, sans-serif`;
-  while (g.measureText(grossText).width > 900 && gr > 90) { gr -= 10; g.font = `900 ${gr}px Unbounded, sans-serif`; }   // «HEUTE» passt sonst nicht aufs Bild
-  neonText(g, grossText, 540, tage <= 0 ? 640 + gr / 4 : 760, FARBE.gelb, 40);
-  g.font = "900 80px Unbounded, sans-serif";
-  if (tage > 0) neonText(g, tage === 1 ? "TAG" : "TAGE", 540, 870, FARBE.gelb, 24);
-  }
-  g.font = "900 82px Unbounded, sans-serif"; g.fillStyle = "#fff";
-  let y = 1060;
-  for (const z of zeilen(g, String(ev.name).toUpperCase(), 940).slice(0, 3)) { neonText(g, z, 540, y, "#ffffff", 18); y += 96; }
-  g.font = "700 46px Inter, sans-serif"; g.fillStyle = FARBE.cyan;
-  g.fillText(`${kurzDatum(ev)}${ev.start ? " · " + ev.start : ""}`, 540, y + 30);
-  g.fillStyle = "#e6dcd2"; g.fillText([ev.club, ev.stadt].filter(Boolean).join(", ").slice(0, 44), 540, y + 95);
-  if (ev.lineup && ev.lineup.length) {
-    g.font = "700 40px 'Space Mono', monospace"; g.fillStyle = FARBE.acid; let yy = y + 200;
-    for (const z of zeilen(g, ev.lineup.slice(0, 5).join(" · "), 940).slice(0, 3)) { g.fillText(z, 540, yy); yy += 56; }
-  }
-  g.font = "900 64px Unbounded, sans-serif"; neonText(g, "WER KOMMT MIT? 🔥", 540, 1690, FARBE.orange, 26);
   if (dabei) {   // Nur das Bild schicken: mit Text daneben macht WhatsApp beim Status einen reinen Text-Status. Link liegt in der Zwischenablage.
+    const c = await partyStory(ev, { klein: "🙋 ICH BIN", gross: "DABEI!", grossFarbe: FARBE.acid, blase: "KOMMST DU AUCH? 🔥",
+      ticket: { unten1: tageText(tage), unten2: "DU + DEINE CREW", stempel: "✓ DABEI" } });
     statusTeilen(c, "ich-bin-dabei.png", eventLink(ev)); return;
   }
+  const c = await partyStory(ev, tage <= 0 ? { klein: "🔥 ES GEHT LOS", gross: "HEUTE NACHT", blase: "WER KOMMT MIT? 🔥" }
+    : tage === 1 ? { klein: "⏳ NUR NOCH 1 NACHT SCHLAFEN", gross: "MORGEN!", blase: "WER KOMMT MIT? 🔥" }
+    : { klein: tr("NUR NOCH"), gross: `${tage} ${tr("TAGE")}`, blase: "WER KOMMT MIT? 🔥" });
   statusTeilen(c, "techno-events-story.png", eventLink(ev));
 }
 
@@ -2887,7 +3073,10 @@ function jahrZeigen() {
 }
 async function jahrBild(r) {
   try { await document.fonts.ready; } catch (e) {}
-  const c = leinwand(), g = c.getContext("2d"); hintergrund(g); kopfUndFuss(g);
+  const c = leinwand(), g = c.getContext("2d");
+  const F = { f1: FARBE.laser, f2: FARBE.cyan, bg: "#0a0410", fam: "", h: r.jahr * 31 + r.anzahl };
+  szeneHintergrund(g, 1080, 1920, F, 540, 1500); crowdZeichnen(g, 1080, 1920, .75, F);
+  kopfUndFuss(g);
   g.textAlign = "center";
   g.font = "900 76px Unbounded, sans-serif"; neonText(g, "MEIN PARTY-JAHR", 540, 330, "#fff", 20);
   g.font = "900 120px Unbounded, sans-serif"; neonText(g, String(r.jahr), 540, 470, FARBE.laser, 30);
@@ -2901,8 +3090,8 @@ async function jahrBild(r) {
     r.hoechste ? [`⛰ ${r.hoechste.hoehe} m – höchste Party`, FARBE.gelb] : null,
     r.beste ? [`🏅 ${r.beste.name}`.slice(0, 30), FARBE.laser] : null
   ].filter(Boolean);
-  g.font = "800 56px Inter, sans-serif"; let y = 1040;
-  for (const [t, farbe] of zeilenTxt) { neonText(g, t, 540, y, farbe, 14); y += 110; }
+  g.font = "800 54px Inter, sans-serif"; let y = 1010;
+  for (const [t, farbe] of zeilenTxt) { neonText(g, t, 540, y, farbe, 14); y += 96; }
   statusTeilen(c, `mein-party-jahr-${r.jahr}.png`, tr(`Mein Party-Jahr ${r.jahr} 🎆 – ${r.anzahl} Events!`) + " " + GUIDE_URL);
 }
 
@@ -3801,25 +3990,11 @@ function tracksDialog(ev) {
 
 // ======================= ERINNERUNGSBILD «Wir waren dabei» =======================
 async function erinnerungsBild(t) {
-  try { await document.fonts.ready; } catch (e) {}
-  const c = leinwand(), g = c.getContext("2d"); hintergrund(g); kopfUndFuss(g);
-  g.textAlign = "center";
-  g.font = "900 120px Unbounded, sans-serif";
-  let gr = 120; while (g.measureText(tr("WIR WAREN")).width > 940 && gr > 60) { gr -= 8; g.font = `900 ${gr}px Unbounded, sans-serif`; }
-  neonText(g, tr("WIR WAREN"), 540, 470, FARBE.laser, 34);
-  neonText(g, tr("DABEI ✓"), 540, 470 + gr * 1.1, FARBE.laser, 34);
-  g.font = "900 78px Unbounded, sans-serif"; g.fillStyle = "#fff";
-  let y = 800; for (const z of zeilen(g, (t.name || "").toUpperCase(), 940).slice(0, 3)) { g.fillText(z, 540, y); y += 92; }
-  g.font = "700 46px Inter, sans-serif"; g.fillStyle = FARBE.cyan;
-  g.fillText(`${kurzDatum(t)} · ${[t.club, t.stadt].filter(Boolean).join(", ").slice(0, 40)}`, 540, y + 20);
-  if (t.bewertung) { g.font = "700 70px Inter, sans-serif"; g.fillStyle = FARBE.gelb; g.fillText("★".repeat(t.bewertung), 540, y + 120); }
   const liste = crew.code && crewZusagen[evKey(t)];
-  const namen = liste && liste.length ? liste.map(p => p.ich === ichHash ? (crew.name || tr("ich")) : p.name) : (crew.name ? [crew.name] : []);
-  if (namen.length) {
-    g.font = "900 52px Unbounded, sans-serif"; neonText(g, crew.code ? "👥 " + tr("MIT DER CREW") : "👋", 540, y + 250, FARBE.orange, 22);   // Crew-Code nie aufs Bild – sonst könnte jeder beitreten
-    g.font = "700 44px 'Space Mono', monospace"; g.fillStyle = FARBE.acid; let yy = y + 330;
-    for (const z of zeilen(g, namen.join(" · "), 940).slice(0, 3)) { g.fillText(z, 540, yy); yy += 58; }
-  }
+  const namen = liste && liste.length ? liste.map(p => p.ich === ichHash ? (crew.name || tr("ich")) : p.name) : (crew.name ? [crew.name] : []);   // Crew-Code nie aufs Bild – sonst könnte jeder beitreten
+  const c = await partyStory(t, { klein: "🔥 " + tr("WIR WAREN"), gross: "DABEI!", grossFarbe: FARBE.laser, pose: "dj", blase: "WAS FÜR EINE NACHT! 🤯",
+    ticket: { unten1: namen.length ? "👥 " + tr("MIT DER CREW") : "ENTWERTET", unten2: namen.length ? namen.join(" · ") : "BIS ZUM NÄCHSTEN MAL",
+      stempel: t.bewertung ? "★".repeat(t.bewertung) : "✓ ERLEBT", stempelFarbe: t.bewertung ? FARBE.gelb : FARBE.laser } });
   try { localStorage.setItem("te-hat-erinnerung", "1"); } catch (e) {}
   await statusTeilen(c, "wir-waren-dabei.png", `${t.name} – wir waren dabei 🔥 ${location.origin}`);
 }
@@ -4038,15 +4213,16 @@ function co2() {
 }
 async function momentTeilen() {
   try { await document.fonts.ready; } catch (e) {}
-  const c = leinwand(), g = c.getContext("2d"); hintergrund(g);
-  const fc = getComputedStyle(document.body).getPropertyValue("--fc").trim() || "#ff10f0";
-  // Laser-Strahlen in der aktuellen Farbe
-  g.save(); g.globalCompositeOperation = "lighter";
-  for (let i = 0; i < 22; i++) { const w = -Math.PI / 2 + (i - 11) * .09; g.strokeStyle = fc; g.globalAlpha = .55; g.lineWidth = 4; g.shadowColor = fc; g.shadowBlur = 24;
-    g.beginPath(); g.moveTo(540, 1500); g.lineTo(540 + Math.cos(w) * 2200, 1500 + Math.sin(w) * 2200); g.stroke(); }
-  g.restore(); g.globalAlpha = 1;
-  kopfUndFuss(g); g.textAlign = "center";
+  const c = leinwand(), g = c.getContext("2d");
+  let fc = getComputedStyle(document.body).getPropertyValue("--fc").trim() || "#ff10f0"; if (!/^#[0-9a-f]{6}$/i.test(fc)) fc = "#ff10f0";
   const ev = favoriten.find(f => laeuftJetzt(f)) || daten.events.find(e => laeuftJetzt(e) && zusagen.has(evKey(e)));
+  // Club-Szene in der aktuellen Lichtfarbe: Maskottchen am Pult, Crowd mit Händen oben
+  const F = { ...eventFarben(ev), f1: fc };
+  szeneHintergrund(g, 1080, 1920, F, 540, 1330);
+  await maskottchenZeichnen(g, 540, 1240, 400, "dj");
+  pultZeichnen(g, 540, 1300, 520, 100, F);
+  crowdZeichnen(g, 1080, 1920, 1, F);
+  kopfUndFuss(g); g.textAlign = "center";
   const d = new Date(), zeit = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   g.font = "900 200px Unbounded, sans-serif"; neonText(g, zeit, 540, 560, "#fff", 40);
   g.font = "900 72px Unbounded, sans-serif"; g.fillStyle = "#fff";

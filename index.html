@@ -1378,7 +1378,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.91.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.91.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -3732,7 +3732,7 @@ function regionZeigen() {
       // mit Standort: nächste Stadt in diesem Land, sonst die zuletzt gewählte, sonst die erste
       const k = standort.aktiv ? liste.reduce((a, c) => km(standort.lat, standort.lon, REGIONEN[c].lat, REGIONEN[c].lon) < km(standort.lat, standort.lon, REGIONEN[a].lat, REGIONEN[a].lon) ? c : a)
         : (liste.includes(letzteRegion[l]) ? letzteRegion[l] : liste[0]);
-      regionManuell = true; regionWechseln(k);
+      regionManuell = true; regionWechseln(k, true);
     };
     laender.append(b);
   }
@@ -3742,18 +3742,27 @@ function regionZeigen() {
     const reihe = el("div", "region-staedte");
     for (const k of staedte) {
       const b = el("button", k === region ? "on" : "", REGIONEN[k].name); b.type = "button";
-      b.onclick = () => { if (k === region) return; regionManuell = true; regionWechseln(k); };
+      b.onclick = () => { if (k === region) return; regionManuell = true; regionWechseln(k, true); };
       reihe.append(b);
     }
     box.append(reihe);
   }
 }
-async function regionWechseln(k) {
+// anker = true (Tipp in der Land-/Stadt-Leiste): die Leiste bleibt an derselben Stelle am Bildschirm.
+// Sonst springt die Seite, weil darüber Favoriten, Top 3 usw. neu gezeichnet werden und andere Höhen bekommen.
+function leisteFesthalten() {
+  const box = document.getElementById("region"); if (!box) return () => {};
+  const vorher = box.getBoundingClientRect().top;
+  return () => { const diff = box.getBoundingClientRect().top - vorher; if (Math.abs(diff) > 1) window.scrollTo(0, window.scrollY + diff); };
+}
+async function regionWechseln(k, anker) {
+  const zurueck = anker ? leisteFesthalten() : () => {};
   region = k; letzteRegion[REGIONEN[k].land] = k;
   try { localStorage.setItem("te-land-region", JSON.stringify(letzteRegion)); } catch (e) {} filter.we = null; filter.tag = "Alle"; filter.genre = "Alle"; filter.stadt = "Alle";
   if (!standort.aktiv) { metaStart(); standortAnzeigen(); }
-  await start();
-  if (standort.aktiv) { try { await fahrzeitenLaden(); } catch (e) {} allesNeuZeichnen(); }
+  await start(); zurueck();
+  if (standort.aktiv) { try { await fahrzeitenLaden(); } catch (e) {} allesNeuZeichnen(); zurueck(); }
+  requestAnimationFrame(zurueck);
   zeigeToast(`📍 ${basis().name}`); hihat();
 }
 function hatKoordinaten(ev) { return typeof ev.lat === "number" && typeof ev.lon === "number"; }

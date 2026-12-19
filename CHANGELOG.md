@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.91.1 – 19.12.2026
+- Fix: Beim Tippen auf Schweiz / Deutschland bzw. eine Stadt sprang die Seite weg (weil Favoriten, Top 3 usw. darüber neu gezeichnet werden). Die Land-/Stadt-Leiste bleibt jetzt an derselben Stelle am Bildschirm.
+
 ## v1.91.0 – 19.12.2026
 - Festivals sind jetzt eine eigene Kategorie: gelber Chip «🎪 Festival · 3 Tage» auf der Karte, bei Street Parade, Lake Parade & Co. «🎉 Parade». Erkannt wird «festival: true» in den Daten, sonst der Name (Festival, Parade, Planet Love, Time Warp …).
 - Mehrtägige Festivals zeigen die Tage statt einer Uhrzeit: «SA 19. – MO 21. DEZ.» auf der Karte, «5.–7.3. Fr–So» im Ausblick. Neues Datenfeld «datum_bis»; «(5.–7.3.)» im Namen wird beim Laden automatisch übernommen. Festivals bleiben bis zum letzten Tag sichtbar und laufen in «Läuft jetzt» mit.

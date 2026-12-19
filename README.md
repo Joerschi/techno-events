@@ -12,3 +12,5 @@ Alle Techno-Events der Schweiz fürs Wochenende – mit Fahrzeit ab Beckenried (
 | `tickets.json` | Eigene Tickets |
 | `venues.json` | Cache: Koordinaten & Fahrzeiten der Locations |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | Macht die Seite als App installierbar |
+| `rohdaten/` | Täglich gesammelte Roh-Events (z. B. Eventfrog), Grundlage für die Wochen-Aufgabe |
+| `tools/sammeln_eventfrog.py`, `.github/workflows/sammeln.yml` | Täglicher Cronjob auf GitHub Actions, der die Rohdaten sammelt |

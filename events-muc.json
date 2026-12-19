@@ -992,6 +992,50 @@
    "tipp_en": ""
   },
   {
+   "id": "muc-printhouse-1226",
+   "name": "Printhouse Edition 0005",
+   "tag": "Sa",
+   "datum": "2026-12-26",
+   "start": "20:00",
+   "ende": "05:00",
+   "ende_folgetag": true,
+   "club": "Printhouse",
+   "adresse": "Dessauerstrasse 10, 80992 München",
+   "stadt": "München",
+   "lat": 48.1803,
+   "lon": 11.5325,
+   "lineup": [
+    "Chami",
+    "Laure Croft",
+    "Len Faki",
+    "Zenker Brothers",
+    "Adi",
+    "DJ Dustin",
+    "Unai Trotti"
+   ],
+   "genre": [
+    "Techno"
+   ],
+   "preis": "ab 15 €",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "",
+   "veranstalter": "",
+   "link": "https://tickets-printhouse.vivenushop.com/event/printhouse-edition-0005-mg4qw5",
+   "auto_km": 6.5,
+   "auto_min": 15,
+   "losfahren": "",
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Printhouse%2C%20Dessauerstrasse%2010%2C%2080992%20M%C3%BCnchen&travelmode=driving",
+   "oev_min": null,
+   "oev_hin": null,
+   "oev_letzte": null,
+   "oev_erste": null,
+   "oev_hinweis": "U1/U3 Olympia-Einkaufszentrum · 4 Min. zu Fuss",
+   "ampel": "gruen",
+   "tipp": "Neue Location in der ehemaligen Druckerei in Moosach, zwei Floors: Printhouse und Paper Warehouse.",
+   "tipp_en": "New venue in a former printing house in Moosach, two floors: Printhouse and Paper Warehouse."
+  },
+  {
    "id": "muc-pimpernel-all-night-long-mit-sirius-plai-1227",
    "name": "Pimpernel All Night Long mit Sirius Plain",
    "tag": "So",
@@ -1526,6 +1570,39 @@
    "tipp_en": ""
   },
   {
+   "id": "muc-printhouse-0109",
+   "name": "Printhouse Edition 0006",
+   "datum": "2027-01-09",
+   "start": "20:00",
+   "club": "Printhouse",
+   "adresse": "Dessauerstrasse 10, 80992 München",
+   "stadt": "München",
+   "lat": 48.1803,
+   "lon": 11.5325,
+   "lineup": [
+    "Altinbas",
+    "Cecilia Tosh",
+    "Glaskin",
+    "Marrøn",
+    "Cosmo",
+    "Lena Willikens",
+    "Vladimir Ivkovic"
+   ],
+   "genre": [
+    "Techno",
+    "Electro"
+   ],
+   "preis": "ab 15 €",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "",
+   "link": "https://tickets-printhouse.vivenushop.com/event/printhouse-edition-0006-9xg0fl",
+   "auto_min": 15,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Printhouse%2C%20Dessauerstrasse%2010%2C%2080992%20M%C3%BCnchen&travelmode=driving",
+   "tipp": "",
+   "tipp_en": ""
+  },
+  {
    "id": "muc-saturday-with-the-magician-0116",
    "name": "Saturday with The Magician",
    "datum": "2027-01-16",
@@ -1627,6 +1704,39 @@
    "navi": "https://www.google.com/maps/dir/?api=1&destination=Ampere%2C%20Zellstra%C3%9Fe%204%2C%2081667%20M%C3%BCnchen&travelmode=driving",
    "tipp": "Winter-Clubnacht zweier Münchner Kollektive im Ampere.",
    "tipp_en": "Winter club night by two Munich collectives at Ampere."
+  },
+  {
+   "id": "muc-printhouse-0213",
+   "name": "Printhouse Edition 0007",
+   "datum": "2027-02-13",
+   "start": "20:00",
+   "club": "Printhouse",
+   "adresse": "Dessauerstrasse 10, 80992 München",
+   "stadt": "München",
+   "lat": 48.1803,
+   "lon": 11.5325,
+   "lineup": [
+    "Anna Wall",
+    "Binh",
+    "Boya",
+    "Jako Jako",
+    "Kinzua",
+    "Quelza",
+    ".Vril & Wata Igragashi : Phantom Circuits Live"
+   ],
+   "genre": [
+    "House",
+    "Techno"
+   ],
+   "preis": "ab 15 €",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "",
+   "link": "https://tickets-printhouse.vivenushop.com/event/printhouse-edition-0007-az0buw",
+   "auto_min": 15,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Printhouse%2C%20Dessauerstrasse%2010%2C%2080992%20M%C3%BCnchen&travelmode=driving",
+   "tipp": "",
+   "tipp_en": ""
   },
   {
    "id": "muc-saturday-w-gaskin-ellia-jaya-0220",
@@ -1795,6 +1905,35 @@
    "tipp_en": "Gravagerz with Markus Klee and Malouna at Lieberscholli."
   },
   {
+   "id": "muc-printhouse-0320",
+   "name": "Printhouse Edition 0008",
+   "datum": "2027-03-20",
+   "start": "20:00",
+   "club": "Printhouse",
+   "adresse": "Dessauerstrasse 10, 80992 München",
+   "stadt": "München",
+   "lat": 48.1803,
+   "lon": 11.5325,
+   "lineup": [
+    "Blawan",
+    "Efdemin",
+    "Euphrat",
+    "Gigi FM"
+   ],
+   "genre": [
+    "Techno"
+   ],
+   "preis": "ab 15 €",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "",
+   "link": "https://tickets-printhouse.vivenushop.com/event/printhouse-edition-0008-jpymt1",
+   "auto_min": 15,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Printhouse%2C%20Dessauerstrasse%2010%2C%2080992%20M%C3%BCnchen&travelmode=driving",
+   "tipp": "",
+   "tipp_en": ""
+  },
+  {
    "id": "muc-bonobo-0321",
    "name": "Bonobo",
    "datum": "2027-03-21",
@@ -1820,6 +1959,35 @@
    "navi": "https://www.google.com/maps/dir/?api=1&destination=TonHalle%20M%C3%BCnchen%2C%20Atelierstra%C3%9Fe%2024%2C%2081671%20M%C3%BCnchen&travelmode=driving",
    "tipp": "Bonobo mit Live-Show in der TonHalle, eher Konzert als Rave.",
    "tipp_en": "Bonobo live show at TonHalle, more concert than rave."
+  },
+  {
+   "id": "muc-printhouse-0410",
+   "name": "Printhouse Offset Weekender",
+   "datum": "2027-04-10",
+   "start": "14:00",
+   "club": "Printhouse",
+   "adresse": "Dessauerstrasse 10, 80992 München",
+   "stadt": "München",
+   "lat": 48.1803,
+   "lon": 11.5325,
+   "lineup": [
+    "Fadi Mohem",
+    "Ignez",
+    "Rene Wise",
+    "Rødhåd"
+   ],
+   "genre": [
+    "Techno"
+   ],
+   "preis": "ab 38 €",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "",
+   "link": "https://tickets-printhouse.vivenushop.com/event/printhouse-offset-weekender-edition-0009-mhbjqo",
+   "auto_min": 15,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Printhouse%2C%20Dessauerstrasse%2010%2C%2080992%20M%C3%BCnchen&travelmode=driving",
+   "tipp": "Offset Weekender: zwei Tage im Ex-Druckhaus, ab Samstagnachmittag.",
+   "tipp_en": "Offset Weekender: two days in the former printing house, from Saturday afternoon."
   }
  ]
 }

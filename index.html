@@ -403,9 +403,13 @@
   .herz.an { border-color: var(--laser); }
   .fahrt-zeile { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .fahrt-knopf { padding: 6px 9px; border: 1px solid var(--line); background: #0c0705; color: #fff; font: 700 .74rem Inter, sans-serif; cursor: pointer; }
-  .crew-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-  .crew-knoepfe .treff-knopf { margin-top: 0; }
-  .crew-knoepfe > * { min-height: 32px; }
+  /* Crew-Knöpfe wie die Aktions-Knöpfe: Symbol oben, Wort darunter, alle in EINER Reihe */
+  .crew-knoepfe { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; margin-top: 7px; }
+  .crew-knoepfe > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; min-width: 0; margin: 0 !important; padding: 5px 2px !important; font: 700 .7rem Inter, sans-serif !important; letter-spacing: 0 !important; }
+  .crew-knoepfe > * span:not(.i) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crew-knoepfe .i { font-size: 1rem; line-height: 1; }
+  .crew-knoepfe > :only-child { flex-direction: row; gap: 6px; min-height: 34px; }
+  .crew-knoepfe .treff-knopf { border-style: solid; }
   .lineup-mehr { margin-left: 2px; padding: 1px 7px; border: 1px solid rgba(255,255,255,.25); background: none; color: var(--cyan); font: 700 .74rem Inter, sans-serif; cursor: pointer; white-space: nowrap; }
   .info-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 6px; }
   .info-reihe .reinhoeren { margin: 0; }
@@ -1378,7 +1382,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.91.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.91.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1629,6 +1633,7 @@ REGELN.push([/ ab deinem Standort$/, " from your location"], [/genaue Zeit und L
 Object.assign(DICT, { "Die neue Ausgabe ist da!": "The new edition is here!", "neu": "new", "🚀 Let's go – zum Wochenende": "🚀 Let's go – to the weekend" });
 REGELN.push([/^❤️ Deine DJs: /, "❤️ Your DJs: "]);
 REGELN.push([/^\+(\d+) mehr$/, "+$1 more"]);
+Object.assign(DICT, { "Ich fahre": "I'm driving", "Mitfahrt": "Need ride", "Mitfahrt ✓": "Need ride ✓", "Suche Mitfahrt": "Need a ride", "Treffpunkt": "Meet-up", "Ändern": "Change", "Treffpunkt ändern": "Change meeting point", "Treffpunkt festlegen": "Set meeting point" });
 Object.assign(DICT, { "📍 Treffpunkt": "📍 Meeting point" });
 Object.assign(DICT, { "Wochenende": "Weekend", "bis zu 3 Wochenenden – oben umschalten und früher planen.": "up to 3 weekends – switch at the top and plan ahead.",
   "oder 📍 in der Leiste: Fahrzeiten ab deinem Standort oder Wohnort.": "or 📍 in the bar: drive times from your location or home town.",
@@ -1866,12 +1871,17 @@ function aktionen(ev, mitTicket) {
     if (!crewBox) crewBox = el("div", "crew-zeile");
     let kr = crewBox.querySelector(".crew-knoepfe"); if (!kr) { kr = el("div", "crew-knoepfe"); crewBox.append(kr); }
     const ich = (crewZusagen[evKey(ev)] || []).find(p => p.ich === ichHash), meine = (ich && ich.fahrt) || "";
-    const fahre = el("button", "fahrt-knopf" + (meine.startsWith("fahre:") ? " an" : ""), meine.startsWith("fahre:") ? `🚗 Ich fahre · ${meine.slice(6)} frei` : "🚗 Ich fahre"); fahre.type = "button";
-    const beiWem = meine.startsWith("mit:") && (crewZusagen[evKey(ev)] || []).find(p => p.ich.slice(0, 6) === meine.slice(4));
-    const suche = el("button", "fahrt-knopf" + (meine === "suche" || beiWem ? " an" : ""), beiWem ? `🙌 ${EN ? "With" : "Bei"} ${beiWem.name} ✓` : meine === "suche" ? "🙋 Suche Mitfahrt ✓" : "🙋 Suche Mitfahrt"); suche.type = "button";
-    fahre.onclick = (e) => { e.stopPropagation(); meine.startsWith("fahre:") ? fahrtSetzen(ev, "") : plaetzeWaehlen(ev); };
-    suche.onclick = (e) => { e.stopPropagation(); fahrtSetzen(ev, meine === "suche" || beiWem ? "" : "suche"); };
-    kr.prepend(fahre, suche);
+    // Sitzt du schon in einem Auto (deinem oder dem einer anderen Person), steht das in der Auto-Zeile mit eigenem Knopf –
+    // dann hier keine Fahrt-Chips mehr, sonst steht alles doppelt.
+    const imAuto = meine.startsWith("fahre:") || (meine.startsWith("mit:") && (crewZusagen[evKey(ev)] || []).some(p => p.ich.slice(0, 6) === meine.slice(4) && p.fahrt && p.fahrt.startsWith("fahre:")));
+    if (!imAuto) {
+      const fahre = label(el("button", "fahrt-knopf", ""), "🚗", "Ich fahre"); fahre.type = "button";
+      const suche = label(el("button", "fahrt-knopf" + (meine === "suche" ? " an" : ""), ""), "🙋", meine === "suche" ? "Mitfahrt ✓" : "Mitfahrt"); suche.type = "button";
+      suche.title = "Suche Mitfahrt"; suche.setAttribute("aria-label", "Suche Mitfahrt");
+      fahre.onclick = (e) => { e.stopPropagation(); plaetzeWaehlen(ev); };
+      suche.onclick = (e) => { e.stopPropagation(); fahrtSetzen(ev, meine === "suche" ? "" : "suche"); };
+      kr.prepend(fahre, suche);
+    }
   }
   if (crewBox) box.append(crewBox);
   return huelle;
@@ -1917,7 +1927,11 @@ function crewZeile(ev) {
     txt.append(el("b", "", `🚗 ${d.ich === ichHash ? (EN ? "You drive" : "Du fährst") : (EN ? d.name + " drives" : d.name + " fährt")}`));
     txt.append(document.createTextNode(` · ${frei ? `${frei} ${EN ? "free" : "frei"}` : (EN ? "full" : "voll")}${drin.length ? ` · ${EN ? "with" : "mit"} ${drin.map(p => p.ich === ichHash ? (EN ? "you" : "dir") : p.name).join(", ")}` : ""}`));
     auto.append(txt);
-    if (ichDabei && d.ich !== ichHash) {
+    if (d.ich === ichHash) {   // eigenes Auto: hier aussteigen statt mit einem zweiten Knopf weiter unten
+      const b = el("button", "auto-knopf an", EN ? "Not driving" : "Nicht fahren"); b.type = "button";
+      b.onclick = (e) => { e.stopPropagation(); fahrtSetzen(ev, ""); };
+      auto.append(b);
+    } else if (ichDabei) {
       const ichDrin = meineF === "mit:" + d.ich.slice(0, 6);
       if (ichDrin || (frei > 0 && !meineF.startsWith("fahre:"))) {
         const b = el("button", "auto-knopf" + (ichDrin ? " an" : ""), ichDrin ? (EN ? "Leave car" : "Aussteigen") : (EN ? "🙌 Ride along" : "🙌 Mitfahren")); b.type = "button";
@@ -1929,8 +1943,9 @@ function crewZeile(ev) {
   }
   const tr_ = crewInfo.treff[evKey(ev)];
   if (tr_) { const t = el("div", "treff"); t.append(el("b", "", "📍 Treffpunkt: "), document.createTextNode(tr_.wert + (tr_.name ? ` (${tr_.name})` : ""))); z.append(t); }
-  if (zusagen.has(evKey(ev))) { const kr = el("div", "crew-knoepfe"), tb = el("button", "treff-knopf", tr_ ? "📍 Treffpunkt ändern" : "📍 Treffpunkt"); tb.type = "button"; tb.onclick = (e) => { e.stopPropagation(); treffDialog(ev); }; kr.append(tb); z.append(kr); }
-  if (sucher.length) z.append(el("div", "fahrt-info", `🙋 ${sucher.map(nameVon).join(", ")} ${sucher.length === 1 && sucher[0].ich !== ichHash ? (EN ? "needs a ride" : "sucht Mitfahrt") : (EN ? "need a ride" : "suchen Mitfahrt")}`));
+  if (zusagen.has(evKey(ev))) { const kr = el("div", "crew-knoepfe"), tb = label(el("button", "treff-knopf", ""), "📍", tr_ ? "Ändern" : "Treffpunkt"); tb.type = "button"; tb.setAttribute("aria-label", tr_ ? "Treffpunkt ändern" : "Treffpunkt festlegen"); tb.onclick = (e) => { e.stopPropagation(); treffDialog(ev); }; kr.append(tb); z.append(kr); }
+  const andereSucher = sucher.filter(p => p.ich !== ichHash);   // dass du selbst suchst, zeigt schon der Knopf «🙋 Mitfahrt ✓»
+  if (andereSucher.length) z.append(el("div", "fahrt-info", `🙋 ${andereSucher.map(nameVon).join(", ")} ${andereSucher.length === 1 ? (EN ? "needs a ride" : "sucht Mitfahrt") : (EN ? "need a ride" : "suchen Mitfahrt")}`));
   return z;
 }
 async function crewLaden() {

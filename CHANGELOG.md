@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.91.2 – 19.12.2026
+- Crew-Box aufgeräumt: Sitzt du schon in einem Auto, stehen keine doppelten Fahrt-Knöpfe mehr darunter («Bonzai70 fährt … mit dir» + «Aussteigen» genügt). Fährst du selbst, hat dein Auto den Knopf «Nicht fahren».
+- «Ich fahre», «Mitfahrt» und «Treffpunkt» stehen als kleine Knöpfe (Symbol oben, Wort darunter) in einer Reihe.
+- «… sucht Mitfahrt» zeigt nur noch die anderen, nicht dich selbst.
 ## v1.91.1 – 19.12.2026
 - Fix: Beim Tippen auf Schweiz / Deutschland bzw. eine Stadt sprang die Seite weg (weil Favoriten, Top 3 usw. darüber neu gezeichnet werden). Die Land-/Stadt-Leiste bleibt jetzt an derselben Stelle am Bildschirm.
 

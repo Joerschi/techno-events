@@ -1,5 +1,12 @@
 # Changelog – Techno Events
 
+## v1.89.0 – 19.12.2026
+- Event-Karten entrümpelt (vor allem Favoriten): Kalender, Navi, Crew und Ticket stehen auch auf schmalen Karten in einer Reihe statt 2×2.
+- Lange Lineups zeigen erst 4 Namen, der Rest kommt mit «+N mehr».
+- Favoriten: «🎧 Reinhören» und die Fahrzeit stehen nebeneinander; «ab deinem Standort» fällt weg (steht oben beim 📍).
+- Mit Zusage verschwindet «🗳 Hier will ich hin» (wäre doppelt). «Ich fahre», «Suche Mitfahrt» und «📍 Treffpunkt» sind jetzt kleine Knöpfe in der Crew-Box statt eigener grosser Reihen.
+- Das Radio-Maskottchen weicht beim Scrollen zur Seite aus und verdeckt so keine Knöpfe mehr.
+
 ## v1.88.0 – 19.12.2026
 - Top 3 kompakter (alle Regionen): Platz 1 bleibt als grosse Karte, Platz 2 und 3 sind je eine Zeile (🥈/🥉 · Name · Tag · Club). Antippen springt zur Karte in der Wochenend-Liste – deutlich weniger Scrollen.
 

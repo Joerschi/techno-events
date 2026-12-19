@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.85.0 – 19.12.2026
+- Neue Testregion 🇩🇪 Rhein-Main (Frankfurt, Offenbach, Mannheim, Heidelberg) mit eigener Datei events-rm.json und Safer-Clubbing-Nummern.
+- Abzeichen «Grenzgänger» gilt für alle Regionen ausserhalb der Schweiz.
+
 ## v1.84.1 – 18.12.2026
 - Fresh-Drop-Popup erscheint pro Ausgabe garantiert nur einmal.
 

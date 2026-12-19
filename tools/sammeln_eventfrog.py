@@ -196,7 +196,7 @@ def ausgabe_index(pfad: Path) -> tuple[set[str], set[tuple[str, str]], set[tuple
 
 def in_ausgabe(ev: dict, index) -> bool:
     ids, clubs, namen = index
-    if ev["ef_id"] and ev["ef_id"] in ids:
+    if ev.get("ef_id") and ev["ef_id"] in ids:
         return True
     loc, name = _norm(ev["location"]), _norm(ev["name"])
     for datum, club in clubs:

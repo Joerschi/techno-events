@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.87.0 – 19.12.2026
+- Regionen nach Land und Stadt geordnet: oben 🇨🇭 Schweiz / 🇩🇪 Deutschland, darunter (nur bei Deutschland) die Städte München und Rhein-Main. Die App merkt sich, welche Stadt du in Deutschland zuletzt hattest; mit Standort springt «Deutschland» auf die nächste Stadt.
+- Startfenster «Wo feierst du?»: Schweiz als eigener Knopf, darunter «Deutschland» mit den Städten.
+- Vorbereitet für weitere Städte (z. B. Berlin, Hamburg): eine Zeile in REGIONEN genügt.
 ## v1.86.1 – 19.12.2026
 - Flüssiger: Mini-Equalizer auf den Event-Karten animiert jetzt per Grafikkarte (transform statt Höhe). Beim Scrollen auf schwachen Handys deutlich weniger Ruckler (Test mit 4× gedrosselter CPU: lange Blockaden 31 → 2).
 - Responsive: Neon-Poster auf schmalen Handys (320–360 px) nicht mehr links/rechts abgeschnitten; lange Titel werden mit der echten Schriftbreite eingepasst.

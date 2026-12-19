@@ -1,0 +1,50 @@
+# Täglicher Cronjob: sammelt Partys von Eventfrog in rohdaten/eventfrog-ch.json.
+# Läuft auf GitHub (kostenlos für öffentliche Repositories), nicht auf Strato.
+# Von Hand starten: GitHub → Actions → «Events sammeln» → «Run workflow».
+name: Events sammeln
+
+on:
+  schedule:
+    # 05:17 Uhr Zürich im Winter (04:17 UTC), 06:17 Uhr im Sommer.
+    # Bewusst nicht zur vollen Stunde, dann sind GitHubs Cronjobs überlastet.
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: events-sammeln
+  cancel-in-progress: false
+
+jobs:
+  eventfrog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Eventfrog Schweiz sammeln
+        run: python tools/sammeln_eventfrog.py
+
+      - name: Speichern, falls sich etwas geändert hat
+        run: |
+          git config user.name "techno-events-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rohdaten/
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          git commit -m "Rohdaten Eventfrog $(TZ=Europe/Zurich date '+%d.%m.%Y %H:%M')"
+          # Die Claude-Aufgabe schreibt parallel ins selbe Repository:
+          # vor dem Hochladen deren Stand holen und neu aufsetzen.
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

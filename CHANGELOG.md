@@ -1,5 +1,11 @@
 # Changelog – Techno Events
 
+## v1.88.0 – 19.12.2026
+- Event-Karten entrümpelt (vor allem Favoriten): Kalender, Navi, Crew und Ticket stehen auch auf schmalen Karten in einer Reihe statt 2×2.
+- Lange Lineups zeigen erst 4 Namen, der Rest kommt mit «+N mehr».
+- Favoriten: «🎧 Reinhören» und die Fahrzeit stehen nebeneinander; «ab deinem Standort» fällt weg (steht oben beim 📍).
+- Mit Zusage verschwindet «🗳 Hier will ich hin» (wäre doppelt). «Ich fahre», «Suche Mitfahrt» und «📍 Treffpunkt» sind jetzt kleine Knöpfe in der Crew-Box statt eigener grosser Reihen.
+- Das Radio-Maskottchen weicht beim Scrollen zur Seite aus und verdeckt so keine Knöpfe mehr.
 ## v1.87.0 – 19.12.2026
 - Regionen nach Land und Stadt geordnet: oben 🇨🇭 Schweiz / 🇩🇪 Deutschland, darunter (nur bei Deutschland) die Städte München und Rhein-Main. Die App merkt sich, welche Stadt du in Deutschland zuletzt hattest; mit Standort springt «Deutschland» auf die nächste Stadt.
 - Startfenster «Wo feierst du?»: Schweiz als eigener Knopf, darunter «Deutschland» mit den Städten.

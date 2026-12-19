@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19 12:38",
+ "stand": "2026-12-19 12:56",
  "quelle": "Programme der Locations aus neue-locations.json",
  "anzahl": 6,
  "nicht_in_ausgabe": 1,
@@ -27,8 +27,8 @@
    "abgesagt": false,
    "veranstalter": "SAMT & SONDERS, Gastronomie GmbH",
    "rubrik": "Location-Programm",
-   "beschreibung": "Line Up A-Z",
-   "bild": "",
+   "beschreibung": "Line Up A-Z - 26.12.2026PRINTHOUSE:CHAMILAURE CROFT LEN FAKIZENKER BROTHERSPAPER WAREHOUSE:ADI DJ DUSTIN UNAI TROTTI",
+   "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/6bed78b2-a229-4148-b4ae-bfd725815492.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0005-mg4qw5",
    "lineup": [
     "Chami",
@@ -65,8 +65,8 @@
    "abgesagt": false,
    "veranstalter": "SAMT & SONDERS, Gastronomie GmbH",
    "rubrik": "Location-Programm",
-   "beschreibung": "Line Up A-Z",
-   "bild": "",
+   "beschreibung": "LINE UP A-Z - 09.01.2027PRINTHOUSE: ALTINBASCECILIA TOSH GLASKINMARRØNPAPER WAREHOUSE:COSMO LENA WILLIKENS VLADIMIR IVKOVIC",
+   "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/89be6326-b7aa-4764-9319-771a602698f9.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0006-9xg0fl",
    "lineup": [
     "Altinbas",
@@ -103,8 +103,8 @@
    "abgesagt": false,
    "veranstalter": "SAMT & SONDERS, Gastronomie GmbH",
    "rubrik": "Location-Programm",
-   "beschreibung": "Line Up A-Z",
-   "bild": "",
+   "beschreibung": "Line Up A-Z - 13.02.2027ANNA WALLBINHBOYAJAKO JAKOKINZUA QUELZA.VRIL & WATA IGRAGASHI : PHANTOM CIRCUITS LIVE",
+   "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/58247d7e-2f99-45a6-87f2-f732395a03ce.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0007-az0buw",
    "lineup": [
     "Anna Wall",
@@ -141,8 +141,8 @@
    "abgesagt": false,
    "veranstalter": "SAMT & SONDERS, Gastronomie GmbH",
    "rubrik": "Location-Programm",
-   "beschreibung": "Line Up A-Z",
-   "bild": "",
+   "beschreibung": "Line Up A-Z - 20.03.27BLAWANEFDEMIN EUPHRATGIGI FMMore to be announced",
+   "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/c6b8c8e5-d227-4d40-ae5f-4b0a3f959287.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0008-jpymt1",
    "lineup": [
     "Blawan",
@@ -176,8 +176,8 @@
    "abgesagt": false,
    "veranstalter": "SAMT & SONDERS, Gastronomie GmbH",
    "rubrik": "Location-Programm",
-   "beschreibung": "Line Up A-Z",
-   "bild": "",
+   "beschreibung": "Line Up A-Z - 10.04.27FADI MOHEM IGNEZ RENE WISERØDHÅDMore to be announcedLine Up A-Z - 11.04.27More to be announced",
+   "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/4cbb757f-06ad-4cb9-9fb5-47318cf98868.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-offset-weekender-edition-0009-mhbjqo",
    "lineup": [
     "Fadi Mohem",
@@ -211,8 +211,8 @@
    "abgesagt": false,
    "veranstalter": "SAMT & SONDERS, Gastronomie GmbH",
    "rubrik": "Location-Programm",
-   "beschreibung": "Line Up A-Z",
-   "bild": "",
+   "beschreibung": "Line Up A-Z - 08.05.27BEN KLOCK D.DAN PHILIPPA PACHO MARI SAKURAI SHINSUKE GOTO More to be announced",
+   "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/d2c2ee18-8a31-4990-a308-3d5577110535.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0009-wftmtq",
    "lineup": [
     "Ben Klock",

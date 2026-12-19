@@ -1613,7 +1613,8 @@
    "auto_min": 50,
    "navi": "https://www.google.com/maps/dir/?api=1&destination=Maimarkthalle%2C%20Xaver-Fuhr-Stra%C3%9Fe%20101%2C%2068163%20Mannheim&travelmode=driving",
    "tipp": "Grosses Indoor-Hardstyle-Festival in der Maimarkthalle, Tickets über apexfest.de.",
-   "tipp_en": "Big indoor hardstyle festival at Maimarkthalle, tickets via apexfest.de."
+   "tipp_en": "Big indoor hardstyle festival at Maimarkthalle, tickets via apexfest.de.",
+   "festival": true
   },
   {
    "id": "rm-electric-friday-ricardo-villalobos-0312",
@@ -1676,7 +1677,8 @@
    "auto_min": 50,
    "navi": "https://www.google.com/maps/dir/?api=1&destination=Maimarkthalle%2C%20Xaver-Fuhr-Stra%C3%9Fe%20101%2C%2068163%20Mannheim&travelmode=driving",
    "tipp": "Das Indoor-Techno-Highlight des Frühlings: 17 Stunden bis So 14 Uhr, rund 49 Acts.",
-   "tipp_en": "The spring indoor techno highlight: 17 hours until Sunday 2 pm, about 49 acts."
+   "tipp_en": "The spring indoor techno highlight: 17 hours until Sunday 2 pm, about 49 acts.",
+   "festival": true
   },
   {
    "id": "rm-strings-of-live-live-orchestra-meets-ele-0409",

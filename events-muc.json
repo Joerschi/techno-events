@@ -1207,7 +1207,8 @@
    "oev_hinweis": "U Poccistraße · 5 Min. zu Fuss",
    "ampel": "gruen",
    "tipp": "Die grösste Silvester-Sause der Szene: 7 Floors drinnen und draussen.",
-   "tipp_en": "The scene's biggest NYE party: 7 floors indoors and open air."
+   "tipp_en": "The scene's biggest NYE party: 7 floors indoors and open air.",
+   "festival": true
   },
   {
    "id": "muc-pacha-silvester-2026-with-awen",

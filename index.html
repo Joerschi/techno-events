@@ -480,6 +480,9 @@
   .aus-datum { position: absolute; left: 8px; top: 8px; display: flex; align-items: baseline; gap: 7px; padding: 3px 8px; background: rgba(0,0,0,.78); border: 1px solid var(--cyan); }   /* flach – lange Titel auf 2 Zeilen haben darunter Platz */
   .aus-datum b { font: 900 .9rem/1.2 Unbounded, sans-serif; color: var(--cyan); text-shadow: var(--glow-c); }
   .aus-datum small { font: 700 .7rem/1.2 "Space Mono", monospace; color: #e6dcd2; }
+  .aus-datum.festival { border-color: var(--gelb, #f4ff00); } .aus-datum.festival b { color: #f4ff00; text-shadow: 0 0 8px rgba(244,255,0,.6); }
+  .chip.festival-chip, .karte .chip.klein.festival-chip, .ticket .chip.klein.festival-chip { color: #f4ff00 !important; border-color: rgba(244,255,0,.55) !important; font-weight: 800; }   /* gelb wie das Festival-Datum – sonst so ruhig wie die anderen Chips */
+  .festival-reihe { margin: 0 0 10px; }
   .aus-stern { position: absolute !important; right: 10px; top: 10px; background: rgba(0,0,0,.6) !important; }
   .aus-text { padding: 10px 12px 4px; }
   .aus-name { font: 800 1.15rem Inter, sans-serif; margin-bottom: 2px; }
@@ -1375,7 +1378,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.90.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.91.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1551,7 +1554,7 @@ const DICT = {
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "📱 In der Techno-Events-App öffnen": "📱 Open in the Techno Events app", "💾 Sichern": "💾 Backup", "💾 Wiederherstellen": "💾 Restore", "💾 Crew & Favoriten sichern": "💾 Back up crew & favourites", "💬 Per WhatsApp an mich": "💬 Send to myself via WhatsApp", "📋 Link kopieren": "📋 Copy link", "📤 Teilen …": "📤 Share …", "✓ Wiederherstellen": "✓ Restore", "Wiederherstellen ersetzt die Daten auf diesem Gerät.": "Restoring replaces the data on this device.", "Schick dir diesen Link selbst (z. B. per WhatsApp an dich oder als Notiz). Nach einem Neuinstallieren oder auf einem neuen Handy: Link antippen – Crew, Favoriten, Zusagen und Einstellungen sind wieder da.": "Send this link to yourself (e.g. via WhatsApp or as a note). After reinstalling or on a new phone: tap the link – crew, favourites, RSVPs and settings are back.", "⚠️ Der Link enthält deine Geräte-ID – wer ihn hat, kann in deiner Crew als du auftreten. Nur an dich selbst schicken.": "⚠️ The link contains your device ID – anyone who has it can appear as you in your crew. Only send it to yourself.", "📋 Sicherungs-Link kopiert": "📋 Backup link copied", "✓ Wiederhergestellt – lädt neu …": "✓ Restored – reloading …", "Sicherungs-Link ist beschädigt": "Backup link is damaged", "Vorverkauf in den Kalender": "Add ticket sale to calendar", "🎟 Tickets": "🎟 Tickets", "Mitfahren braucht das neue Server-Update": "Riding along needs the new server update", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "📱 In der Techno-Events-App öffnen": "📱 Open in the Techno Events app", "💾 Sichern": "💾 Backup", "💾 Wiederherstellen": "💾 Restore", "💾 Crew & Favoriten sichern": "💾 Back up crew & favourites", "💬 Per WhatsApp an mich": "💬 Send to myself via WhatsApp", "📋 Link kopieren": "📋 Copy link", "📤 Teilen …": "📤 Share …", "✓ Wiederherstellen": "✓ Restore", "Wiederherstellen ersetzt die Daten auf diesem Gerät.": "Restoring replaces the data on this device.", "Schick dir diesen Link selbst (z. B. per WhatsApp an dich oder als Notiz). Nach einem Neuinstallieren oder auf einem neuen Handy: Link antippen – Crew, Favoriten, Zusagen und Einstellungen sind wieder da.": "Send this link to yourself (e.g. via WhatsApp or as a note). After reinstalling or on a new phone: tap the link – crew, favourites, RSVPs and settings are back.", "⚠️ Der Link enthält deine Geräte-ID – wer ihn hat, kann in deiner Crew als du auftreten. Nur an dich selbst schicken.": "⚠️ The link contains your device ID – anyone who has it can appear as you in your crew. Only send it to yourself.", "📋 Sicherungs-Link kopiert": "📋 Backup link copied", "✓ Wiederhergestellt – lädt neu …": "✓ Restored – reloading …", "Sicherungs-Link ist beschädigt": "Backup link is damaged", "Vorverkauf in den Kalender": "Add ticket sale to calendar", "🎟 Tickets": "🎟 Tickets", "Mitfahren braucht das neue Server-Update": "Riding along needs the new server update", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "🎪 FESTIVAL": "🎪 FESTIVAL", "🎉 PARADE": "🎉 PARADE", "TAGE": "DAYS", "FESTIVAL-PASS": "FESTIVAL PASS", "🎪 DU + DEINE CREW": "🎪 YOU + YOUR CREW", "FESTIVAL-CREW? 🎪": "FESTIVAL CREW? 🎪", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -1674,14 +1677,43 @@ function link(cls, href, text) {
 function startDatum(ev) {
   return new Date(`${ev.datum}T${ev.start || "20:00"}:00`);
 }
+// ---- Festivals: mehrere Tage, früh ausverkauft – darum eigene Kategorie ----
+// Erkennt «festival: true» in den Daten; sonst am Namen/Tipp («…Festival…») oder an mehreren Tagen.
+// Die Tage kommen aus «datum_bis» oder aus «(5.–7.3.)» im Namen (so schreibt es die Wochen-Aufgabe oft).
+const FESTIVAL_TAGE_RE = /\s*\((\d{1,2})\.(?:(\d{1,2})\.)?\s*[–-]\s*(\d{1,2})\.(\d{1,2})\.(\d{2,4})?\)\s*$/;
+function festivalBis(ev) {
+  if (ev.datum_bis && /^\d{4}-\d{2}-\d{2}$/.test(ev.datum_bis) && ev.datum_bis > ev.datum) return ev.datum_bis;
+  const m = String(ev.name || "").match(FESTIVAL_TAGE_RE); if (!m || !ev.datum) return "";
+  const jahr0 = +ev.datum.slice(0, 4), mon0 = +ev.datum.slice(5, 7), mon = +m[4];
+  const jahr = m[5] ? (m[5].length === 2 ? 2000 + +m[5] : +m[5]) : jahr0 + (mon < mon0 ? 1 : 0);
+  const bis = `${jahr}-${String(mon).padStart(2, "0")}-${String(+m[3]).padStart(2, "0")}`;
+  return bis > ev.datum ? bis : "";
+}
+function istFestival(ev) {
+  if (!ev || ev.festival === false) return false;
+  return ev.festival === true || !!festivalBis(ev) || FESTIVAL_NAME_RE.test(ev.name || "") || /festival/i.test(ev.tipp || "");
+}
+// Grossanlässe wie Street Parade, Lake Parade oder Planet Love gehören auch dazu (Joerschi, 19.12.2026)
+const FESTIVAL_NAME_RE = /festival|parade|planet\s*love|energy\s*(zürich|zurich)?\s*20\d\d|time\s*warp|nature\s*one|awakenings|tomorrowland/i;
+const istParade = ev => /parade/i.test(ev.name || "");
+function festivalTage(ev) { const b = festivalBis(ev); return b ? Math.round((new Date(b + "T12:00") - new Date(ev.datum + "T12:00")) / 864e5) + 1 : 1; }
+// Beim Laden: «(5.–7.3.)» aus dem Namen nach «datum_bis» verschieben – die Karte zeigt die Tage ja schon gross
+function festivalAufraeumen(ev) {
+  if (!ev || !ev.name) return ev;
+  const bis = festivalBis(ev);
+  if (bis && FESTIVAL_TAGE_RE.test(ev.name)) { ev.datum_bis = bis; ev.name = ev.name.replace(FESTIVAL_TAGE_RE, "").trim(); ev.festival = ev.festival !== false; }
+  return ev;
+}
 function endDatum(ev) {
+  { const bis = festivalBis(ev); if (bis) { const d = new Date(`${bis}T${ev.ende || "23:59"}:00`); if (ev.ende_folgetag) d.setDate(d.getDate() + 1); return d; } }   // Festival: läuft bis zum letzten Tag
   if (!ev.ende) return new Date(startDatum(ev).getTime() + 6 * 3600e3);
   const d = new Date(`${ev.datum}T${ev.ende}:00`);
   if (ev.ende_folgetag || d <= startDatum(ev)) d.setDate(d.getDate() + 1);
   return d;
 }
 function kurzDatum(ev) {
-  const d = startDatum(ev);
+  const d = startDatum(ev), bis = festivalBis(ev);
+  if (bis) { const b = new Date(bis + "T12:00"); return `${TAGE[d.getDay()]} ${d.getDate()}.${d.getMonth() === b.getMonth() ? "" : d.getMonth() + 1 + "."}–${TAGE[b.getDay()]} ${b.getDate()}.${b.getMonth() + 1}.`; }   // «Fr 5.–So 7.3.»
   return `${TAGE[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
 }
 function fmtMin(min) {
@@ -2901,14 +2933,14 @@ function ticketBauen(ev, F, o = {}) {
   g.strokeStyle = rand; g.lineWidth = 5; g.beginPath(); g.roundRect(4, 4, W - 8, H - 8, 30); g.stroke();
   g.fillStyle = rand; g.fillRect(4 + 30, 4, W - 68, 10);   // farbiger Balken oben
   g.font = "700 30px 'Space Mono', monospace"; g.fillStyle = lf; g.textAlign = "left";
-  g.fillText("▲ " + (F.fam || "TECHNO").toUpperCase(), P, 70);
+  g.fillText("▲ " + (istFestival(ev) ? (istParade(ev) ? tr("🎉 PARADE") : tr("🎪 FESTIVAL")) + (festivalTage(ev) > 1 ? " · " + festivalTage(ev) + " " + tr("TAGE") : "") : (F.fam || "TECHNO").toUpperCase()), P, 70);
   g.textAlign = "right"; g.fillStyle = "#8d8698"; g.fillText("№ " + String(1000 + F.h % 9000), W - P, 70);
   g.textAlign = "left";
   g.font = `900 ${gr}px Unbounded, sans-serif`;
   nz.forEach((z, i) => { const y = yName + (i + 1) * gr * 1.04 - gr * .2; g.save(); g.shadowColor = F.f1; g.shadowBlur = 22; g.fillStyle = "#fff"; g.fillText(z, P, y); g.restore(); });
   const d = startDatum(ev);
   g.font = "800 50px Inter, sans-serif"; g.fillStyle = hellGenug(F.f2) ? F.f2 : lf;
-  g.fillText(`${kurzDatum(ev).toUpperCase()}${ev.start ? " · " + ev.start : ""}`, P, yDatum + 20);
+  g.fillText(`${kurzDatum(ev).toUpperCase()}${ev.start && !festivalBis(ev) ? " · " + ev.start : ""}`, P, yDatum + 20);
   g.font = "700 40px Inter, sans-serif"; g.fillStyle = "#ece4da";
   let ort = "📍 " + [ev.club, ev.stadt].filter((x, i, a) => x && a.indexOf(x) === i).join(", ");
   while (ort.length > 6 && g.measureText(ort).width > W - 2 * P) ort = ort.slice(0, -2).trim() + "…";
@@ -2956,6 +2988,8 @@ async function partyStory(ev, o) {
   try { await document.fonts.ready; } catch (e) {}
   const F = o.farben || eventFarben(ev), c = leinwand(), g = c.getContext("2d"), lf = leuchtFarbe(F);
   szeneHintergrund(g, 1080, 1920, F, 540, 720);
+  const fest = istFestival(ev);
+  if (fest) { wimpelKette(g, 1080, 0, 28, F, 30); if (!o.ticketBild) o = Object.assign({}, o, { ticket: Object.assign({ unten1: "FESTIVAL-PASS", unten2: "🎪 DU + DEINE CREW" }, o.ticket || {}) }); if (o.blase === "WER KOMMT MIT? 🔥") o = Object.assign({}, o, { blase: "FESTIVAL-CREW? 🎪" }); }
   g.textAlign = "center";
   g.font = "700 34px 'Space Mono', monospace"; neonText(g, "// TECHNO EVENTS", 540, 96, FARBE.orange, 14);
   // Überschrift: kleine Zeile + riesiges Neon
@@ -2977,6 +3011,22 @@ async function partyStory(ev, o) {
   g.font = "700 26px 'Space Mono', monospace"; g.fillStyle = "#a89f97"; g.fillText("MADE BY PARTY PEOPLE – FOR PARTY PEOPLE", 540, 1884);
   return c;
 }
+// Festival-Look: bunte Wimpelkette quer über die Szene (zwei Bögen, Farben aus dem Event)
+function wimpelKette(g, W, y0, durchhang, F, gr) {
+  const farben = [F.f1, F.f2, FARBE.gelb, FARBE.cyan, FARBE.laser, FARBE.acid];
+  g.save();
+  for (const [x1, x2, tief] of [[-20, W * .55, durchhang], [W * .45, W + 20, durchhang * .8]]) {
+    const ym = y0 + gr * 1.2, cy = ym + tief * 2;   // quadratischer Bogen: Mitte hängt um «tief» durch
+    g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 2; g.beginPath(); g.moveTo(x1, ym); g.quadraticCurveTo((x1 + x2) / 2, cy, x2, ym); g.stroke();
+    const n = Math.max(5, Math.round((x2 - x1) / (gr * 2.1)));
+    for (let i = 1; i < n; i++) {
+      const t = i / n, x = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * (x1 + x2) / 2 + t * t * x2, y = (1 - t) * (1 - t) * ym + 2 * (1 - t) * t * cy + t * t * ym;
+      g.fillStyle = farben[i % farben.length]; g.shadowColor = g.fillStyle; g.shadowBlur = gr * .6;
+      g.beginPath(); g.moveTo(x - gr * .55, y); g.lineTo(x + gr * .55, y); g.lineTo(x, y + gr * 1.3); g.closePath(); g.fill();
+    }
+  }
+  g.restore();
+}
 // Querformat 1200×630 für den Crew-Chat: links Maskottchen am Pult, rechts das Ticket
 async function partyQuer(ev, o = {}) {
   try { await document.fonts.ready; } catch (e) {}
@@ -2987,9 +3037,11 @@ async function partyQuer(ev, o = {}) {
   await maskottchenZeichnen(g, 260, 270, 270, "jubel");
   pultZeichnen(g, 260, 310, 380, 80, F);
   crowdZeichnen(g, W, H, .52, F);
-  const t = ticketBauen(ev, F, o.ticket || {}), tb = 600, th = t.height * tb / t.width;
+  const fest = istFestival(ev);
+  if (fest) wimpelKette(g, W, 0, 70, F, 22);
+  const t = ticketBauen(ev, F, Object.assign(fest ? { unten1: "FESTIVAL-PASS", unten2: "🎪 DU + DEINE CREW" } : {}, o.ticket || {})), tb = 600, th = t.height * tb / t.width;
   ticketZeichnen(g, t, 860, Math.min(300, H - 40 - th / 2), tb, -.03, F);
-  sprechblase(g, o.blase || "WER KOMMT MIT? 🔥", 24, 22, 300, 200, 150, F);
+  sprechblase(g, o.blase || (fest ? "FESTIVAL-CREW? 🎪" : "WER KOMMT MIT? 🔥"), 24, fest ? 70 : 22, 300, 200, fest ? 190 : 150, F);
   g.textAlign = "left"; g.font = "700 22px 'Space Mono', monospace"; g.fillStyle = "#fff"; g.fillText("TECHNO.HOWEVERTO.ME", 28, H - 22);
   return c;
 }
@@ -3368,11 +3420,13 @@ function eventKarte(ev, rang) {
   k.append(poster(ev, !!rang));   // generiertes Neon-Poster für jedes Event
   if (rang) k.append(el("div", "rang", "0" + rang));
   const oben = el("div", "zeile-oben");
-  const zeitText = `${ev.start || "?"}${ev.ende ? "–" + ev.ende : ""}`;
+  const zeitText = festivalBis(ev) ? (ev.start ? (EN ? "from " : "ab ") + ev.start : `${festivalTage(ev)} ${EN ? "days" : "Tage"}`) : `${ev.start || "?"}${ev.ende ? "–" + ev.ende : ""}`;
   { // Zeile 1: Datum ausgeschrieben, Zeile 2: Uhrzeit (immer sichtbar, auch bei den Top 3)
-    const z = el("div", "zeit zwei-zeilen"), sd = startDatum(ev);
+    const z = el("div", "zeit zwei-zeilen"), sd = startDatum(ev), bis = festivalBis(ev);
     let dt = sd.toLocaleDateString(EN ? "en-GB" : "de-CH", { weekday: "long", day: "numeric", month: "long" });
-    if (dt.length > 21) dt = sd.toLocaleDateString(EN ? "en-GB" : "de-CH", { weekday: "long", day: "numeric", month: "short" });   // «Donnerstag, 30. Sept.» – passt auch auf kleine Handys
+    if (bis) { const b = new Date(bis + "T12:00"), wt = x => x.toLocaleDateString(EN ? "en-GB" : "de-CH", { weekday: "short" }).replace(".", "");   // Festival: «FR 5. – SO 7. MÄRZ»
+      dt = `${wt(sd)} ${sd.getDate()}.${sd.getMonth() === b.getMonth() ? "" : " " + sd.toLocaleDateString(EN ? "en-GB" : "de-CH", { month: "short" })} – ${wt(b)} ${b.toLocaleDateString(EN ? "en-GB" : "de-CH", { day: "numeric", month: "short" })}`; }
+    else if (dt.length > 21) dt = sd.toLocaleDateString(EN ? "en-GB" : "de-CH", { weekday: "long", day: "numeric", month: "short" });   // «Donnerstag, 30. Sept.» – passt auch auf kleine Handys
     z.append(el("div", "z-datum", dt.toUpperCase()), el("div", "z-uhr", zeitText));
     oben.append(z);
   }
@@ -3400,6 +3454,7 @@ function eventKarte(ev, rang) {
   }
   { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(ev); }; k.append(h); }
   const tags = el("div", "tags");
+  if (istFestival(ev)) tags.append(festivalChip(ev));
   (ev.genre || []).forEach(g => tags.append(genreChip(g)));
   if (ev.preis) tags.append(el("span", "chip klein", ev.preis));
   const TS = { ausverkauft: ["🚫 Ausverkauft", "ts-rot"], wenige: ["🔥 Wenige Tickets", "ts-gelb"], abendkasse: ["🎟 Nur Abendkasse", "ts-blau"], gratis: ["🆓 Eintritt frei", "ts-gruen"] };
@@ -4676,7 +4731,7 @@ setInterval(tick, 1000);
 
 // ======================= WOCHENENDE =======================
 let daten = { events: [], top3: [], ausblick: [] };
-const filter = { jetzt: false, we: null, tag: "Alle", km: 100, genre: "Alle", stadt: "Alle", sort: "zeit", merk: false, djs: false };
+const filter = { jetzt: false, we: null, tag: "Alle", km: 100, genre: "Alle", stadt: "Alle", sort: "zeit", merk: false, djs: false, festival: false };
 // ---- Merkliste & Zusagen: bleiben NUR auf diesem Gerät (localStorage) – nichts geht an einen Server ----
 function setLaden(key) { try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); } catch (e) { return new Set(); } }
 function setSpeichern(key, set) { try { localStorage.setItem(key, JSON.stringify([...set])); } catch (e) {} }
@@ -4840,7 +4895,12 @@ function filterZeigen() {
   const m = el("button", "chip" + (filter.merk ? " on" : ""), `★ ${nMerk}`);
   m.title = "Nur gemerkte Events";
   m.onclick = () => { filter.merk = !filter.merk; filterZeigen(); listeZeigen(); };
-  r1.append(m, sort);
+  r1.append(m);
+  { const nF = evW.filter(istFestival).length;   // nur wenn an diesem Wochenende ein Festival ist – sonst kein leerer Knopf
+    if (!nF) filter.festival = false;
+    else { const fc = el("button", "chip" + (filter.festival ? " on" : ""), `🎪 ${nF}`); fc.title = EN ? "Festivals only" : "Nur Festivals";
+      fc.onclick = () => { filter.festival = !filter.festival; filterZeigen(); listeZeigen(); }; r1.append(fc); } }
+  r1.append(sort);
   const nJetzt = daten.events.filter(e => laeuftJetzt(e)).length;
   if (!nJetzt) filter.jetzt = false;
   else {
@@ -4907,7 +4967,8 @@ function listeZeigen() {
     (filter.genre === "Alle" || familien(e).includes(filter.genre)) &&
     (!filter.djs || djsVon(e).length > 0) &&
     (filter.stadt === "Alle" || e.stadt === filter.stadt) &&
-    (!filter.merk || merkliste.has(evKey(e))));
+    (!filter.merk || merkliste.has(evKey(e))) &&
+    (!filter.festival || istFestival(e)));
   evs.sort((a, b) => filter.jetzt ? endDatum(b) - endDatum(a) : filter.sort === "zeit" && standort.aktiv ? reiseMin(a) - reiseMin(b) : startDatum(a) - startDatum(b));
   if ((geschmack.length || clubs.length) && !filter.jetzt) evs.sort((a, b) => (filter.sort === "zeit" && standort.aktiv ? 0 : a.datum.localeCompare(b.datum)) || (clubFolgt(b) * 2 + fuerDich(b)) - (clubFolgt(a) * 2 + fuerDich(a)));   // «Für dich» nach oben – aber nur innerhalb des Tages, Sonntag bleibt nach Samstag
   const gb = daten.events.length ? geschmackBox() : null; if (gb) liste.append(gb);
@@ -4996,7 +5057,7 @@ function vorverkaufStart(ev) { return new Date(ev.vorverkauf.slice(0, 10) + "T" 
 function vorverkaufKnopf(ev) {
   const txt = vorverkaufText(ev); if (!txt) return null;
   const st = vorverkaufStart(ev), en = new Date(st.getTime() + 30 * 60e3);
-  const titel = `🎟 ${EN ? "Ticket sale" : "Vorverkauf"}: ${ev.name}`;
+  const titel = `${istFestival(ev) ? "🎪" : "🎟"} ${EN ? "Ticket sale" : "Vorverkauf"}: ${ev.name}`;
   const info = [`${ev.name} · ${kurzDatum(ev)}${ev.start ? " " + ev.start : ""}${ev.club ? " · " + ev.club : ""}`, ev.link ? (EN ? "Tickets: " : "Tickets: ") + ev.link : "", "Techno Events: " + eventLink(ev)].filter(Boolean).join("\n");
   const a = link("chip klein ts ts-gelb vv-knopf", "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(titel) + "&dates=" + gcalStamp(st) + "/" + gcalStamp(en) + "&ctz=Europe/Zurich&details=" + encodeURIComponent(info), txt + " · 📅");
   a.title = EN ? "Add ticket sale to calendar" : "Vorverkauf in den Kalender";
@@ -5004,25 +5065,49 @@ function vorverkaufKnopf(ev) {
     e.preventDefault();
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Techno Events//DE", "BEGIN:VEVENT", "UID:vv-" + evKey(ev).replace(/[^a-z0-9@.-]/gi, "") + "@techno.howeverto.me", "DTSTAMP:" + icsStempel(new Date()),
       "DTSTART:" + icsStempel(st), "DTEND:" + icsStempel(en), "SUMMARY:" + icsText(titel), "DESCRIPTION:" + icsText(info.replace(/\\n/g, "\n")), ev.link ? "URL:" + ev.link : "",
-      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(titel), "TRIGGER:-PT15M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n");
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(titel), "TRIGGER:-PT15M", "END:VALARM",
+      ...(istFestival(ev) ? ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(titel), "TRIGGER:-P1D", "END:VALARM"] : []),   // Festivals: schon am Vortag erinnern
+      "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n");
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     const l = document.createElement("a"); l.href = url; l.download = "vorverkauf.ics"; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
   };
   return a;
 }
+function festivalChip(ev) {
+  const t = festivalTage(ev);
+  const c = el("span", "chip klein festival-chip", (istParade(ev) ? "🎉 Parade" : "🎪 Festival") + (t > 1 ? ` · ${t} ${EN ? "days" : "Tage"}` : ""));
+  c.title = EN ? "Festival – tickets often sell out early" : "Festival – Tickets sind oft früh weg";
+  return c;
+}
+let nurFestivals = false;
 function ausblickZeigen() {
   const liste = document.getElementById("ausblick-liste");
   liste.innerHTML = "";
   if (!daten.ausblick || !daten.ausblick.length) { liste.append(el("div", "leer", "Der Ausblick kommt mit der nächsten Ausgabe.")); return; }
+  // Festivals planst du Monate voraus – darum hier ein eigener Filter
+  const nFest = daten.ausblick.filter(istFestival).length;
+  if (!nFest) nurFestivals = false;
+  else {
+    const r = el("div", "reihe festival-reihe");
+    for (const [an, txt] of [[false, `${EN ? "All" : "Alle"} ${daten.ausblick.length}`], [true, `🎪 ${EN ? "Festivals" : "Festivals"} ${nFest}`]]) {
+      const c = el("button", "chip" + (nurFestivals === an ? " on" : ""), txt); c.type = "button";
+      c.onclick = () => { nurFestivals = an; ausblickZeigen(); };
+      r.append(c);
+    }
+    liste.append(r);
+  }
   let monat = "";
-  for (const a of [...daten.ausblick].sort((x, y) => startDatum(x) - startDatum(y))) {
+  for (const a of [...daten.ausblick].filter(x => !nurFestivals || istFestival(x)).sort((x, y) => startDatum(x) - startDatum(y))) {
     { const m = startDatum(a).toLocaleDateString(EN ? "en-GB" : "de-CH", { month: "long", year: "numeric" }); if (m !== monat) { monat = m; liste.append(el("div", "aus-monat", m)); } }
     // Eine Karte pro Event: Poster mit Datum + Stern, darunter alles Wichtige und die Knöpfe – ohne erst merken zu müssen
     const d = startDatum(a);
     const z = el("div", "aus" + (merkliste.has(evKey(a)) ? " gemerkt" : ""));
     const kopf = el("div", "aus-kopf");
     { const pz = poster(a, false, 360); pz.classList.add("poster-aus"); kopf.append(pz); }
-    const dd = el("div", "aus-datum"); dd.append(el("b", "", `${d.getDate()}.${d.getMonth() + 1}.`), el("small", "", TAGE[d.getDay()] + (a.start ? " · " + a.start : "")));
+    const bis = festivalBis(a), b = bis ? new Date(bis + "T12:00") : null;
+    const dd = el("div", "aus-datum" + (istFestival(a) ? " festival" : ""));
+    if (b) dd.append(el("b", "", `${d.getDate()}.${d.getMonth() === b.getMonth() ? "" : d.getMonth() + 1 + "."}–${b.getDate()}.${b.getMonth() + 1}.`), el("small", "", `${TAGE[d.getDay()]}–${TAGE[b.getDay()]}`));   // «5.–7.3. Fr–So»
+    else dd.append(el("b", "", `${d.getDate()}.${d.getMonth() + 1}.`), el("small", "", TAGE[d.getDay()] + (a.start ? " · " + a.start : "")));
     kopf.append(dd);
     const st = sternKnopf(a); st.classList.add("aus-stern"); kopf.append(st);
     z.append(kopf);
@@ -5031,6 +5116,7 @@ function ausblickZeigen() {
     n.append(el("div", "aus-ort", [a.club, a.stadt, autoMin(a) ? "🚗 " + fmtMin(autoMin(a)) : ""].filter(Boolean).join(" · ")));
     if (a.lineup && a.lineup.length) n.append(el("div", "aus-lineup", a.lineup.join(" · ")));
     const tags = el("div", "tags");
+    if (istFestival(a)) tags.append(festivalChip(a));
     familien(a).slice(0, 2).forEach(g => tags.append(el("span", "chip klein", g)));
     if (a.preis) tags.append(el("span", "chip klein", a.preis));
     const TS = { ausverkauft: "🚫 Ausverkauft", wenige: "🔥 Wenige Tickets", abendkasse: "🎟 Nur Abendkasse", gratis: "🆓 Eintritt frei" };
@@ -5346,6 +5432,7 @@ async function start() {
   const d = await laden(basis().datei);
   daten = { events: [], top3: [], ausblick: [] };
   if (d && typeof d === "object") daten = Object.assign(daten, d);
+  [...(Array.isArray(daten.events) ? daten.events : []), ...(Array.isArray(daten.ausblick) ? daten.ausblick : [])].forEach(festivalAufraeumen);
   // schon vorbei? dann ausblenden (Favoriten behalten ihre eigene Kopie)
   const alleEv = Array.isArray(daten.events) ? daten.events : [];
   daten.events = alleEv.filter(e => endDatum(e) > new Date()); daten.vorbei = alleEv.length - daten.events.length;
@@ -5426,6 +5513,7 @@ function pushErinnerungen() {
     const st = vorverkaufStart(ev).getTime(); if (!(st > jetzt)) continue;
     const zeit = Math.max(st - 30 * 60e3, jetzt + 60e3);   // 30 Min. vorher: der Takt läuft alle 15 Min. → kommt 15–30 Min. vor dem Start
     const uhr = ev.vorverkauf.slice(11, 16) || "";
+    if (istFestival(ev) && st - 24 * 3600e3 > jetzt) liste.push({ titel: EN ? "🎪 Festival presale starts tomorrow" : "🎪 Morgen startet der Festival-Vorverkauf", text: `${ev.name} · ${kurzDatum(ev)}${uhr ? " · " + (EN ? "at " : "um ") + uhr : ""}`, url: eventLink(ev), zeit: new Date(st - 24 * 3600e3).toISOString() });   // Festivals sind oft in Minuten weg
     liste.push({ titel: uhr ? (EN ? `🎟 Presale starts at ${uhr}` : `🎟 Um ${uhr} startet der Vorverkauf`) : (EN ? "🎟 Presale starts soon" : "🎟 Gleich startet der Vorverkauf"), text: `${ev.name} · ${kurzDatum(ev)}${ev.club ? " · " + ev.club : ""}`, url: eventLink(ev), zeit: new Date(zeit).toISOString() });
   }
   return liste.sort((a, b) => a.zeit.localeCompare(b.zeit)).slice(0, 60);

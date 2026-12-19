@@ -1,5 +1,13 @@
 # Changelog – Techno Events
 
+## v1.91.0 – 19.12.2026
+- Festivals sind jetzt eine eigene Kategorie: gelber Chip «🎪 Festival · 3 Tage» auf der Karte, bei Street Parade, Lake Parade & Co. «🎉 Parade». Erkannt wird «festival: true» in den Daten, sonst der Name (Festival, Parade, Planet Love, Time Warp …).
+- Mehrtägige Festivals zeigen die Tage statt einer Uhrzeit: «SA 19. – MO 21. DEZ.» auf der Karte, «5.–7.3. Fr–So» im Ausblick. Neues Datenfeld «datum_bis»; «(5.–7.3.)» im Namen wird beim Laden automatisch übernommen. Festivals bleiben bis zum letzten Tag sichtbar und laufen in «Läuft jetzt» mit.
+- Filter: Im Ausblick «Alle / 🎪 Festivals», im Wochenende ein «🎪»-Knopf (nur wenn ein Festival dabei ist).
+- Frühere Erinnerung: Für Festivals kommt die Vorverkaufs-Push schon am Vortag (zusätzlich zu 30 Min. vorher), der iPhone-Kalendereintrag erinnert ebenfalls einen Tag vorher.
+- Teilen-Bilder mit Festival-Look: bunte Wimpelkette, Ticket «🎪 FESTIVAL · 3 TAGE», «FESTIVAL-PASS» und Sprechblase «FESTIVAL-CREW? 🎪».
+- Eventfrog-Sammler markiert Festivals (Name oder mehr als eine Nacht) mit «festival: true».
+
 ## v1.90.0 – 19.12.2026
 - Neu ganz unten in der Fusszeile: «📣 App empfehlen» (leuchtet grün). Erzeugt ein Bäääm-Teilen-Bild als Club-Szene – Maskottchen am DJ-Pult, Laser, Crowd, Sprechblase «Hol sie dir! 🔥» und eine Neon-«App-Eintrittskarte» (Alle Partys an einem Ort · Gratis · ohne Konto, Stempel «✓ Empfohlen»). Text mit Link geht mit und liegt zusätzlich in der Zwischenablage.
 - Ganz unten: «Created with 🖤 by Joerschi».

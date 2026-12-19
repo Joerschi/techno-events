@@ -56,6 +56,10 @@ EF_ID_RE = re.compile(r"(\d{16,20})")
 
 # ---------------------------------------------------------------- Netzwerk
 
+# Festivals und Grossanlässe (Street Parade, Lake Parade, Planet Love …) – in der App eigene Kategorie
+FESTIVAL_RE = re.compile(r"festival|parade|planet\s*love|time\s*warp|nature\s*one|awakenings", re.I)
+
+
 def holen(url: str, versuche: int = 3) -> str:
     """Seite holen, bei Fehlern mit wachsender Pause neu versuchen."""
     for n in range(versuche):
@@ -163,6 +167,9 @@ def event_aus_detail(seite: str, url: str, rubrik: str) -> dict | None:
         "abgesagt": status in ("EventCancelled", "EventPostponed"),
         "veranstalter": _kurz(veranst.get("name", ""), 120),
         "rubrik": rubrik,
+        # Festival-Hinweis für die Wochen-Aufgabe: Name sagt es, oder es dauert mehr als eine Nacht
+        "festival": bool(FESTIVAL_RE.search(ev.get("name", "") or ""))
+                    or bool(ende and (ende.date() - start.date()).days >= 2),
         "beschreibung": _kurz(ev.get("description", "")),
         "bild": bilder[0] if bilder else "",
         "link": url,

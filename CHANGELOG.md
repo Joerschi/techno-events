@@ -1,8 +1,17 @@
 # Changelog – Techno Events
 
+## v1.86.1 – 19.12.2026
+- Flüssiger: Mini-Equalizer auf den Event-Karten animiert jetzt per Grafikkarte (transform statt Höhe). Beim Scrollen auf schwachen Handys deutlich weniger Ruckler (Test mit 4× gedrosselter CPU: lange Blockaden 31 → 2).
+- Responsive: Neon-Poster auf schmalen Handys (320–360 px) nicht mehr links/rechts abgeschnitten; lange Titel werden mit der echten Schriftbreite eingepasst.
+- Responsive: Reiter (Favoriten … Standort) passen auch auf 320 px ganz hinein; «Standort» in gleicher Grösse wie die anderen (vorher 8 px).
+- Responsive: «● noch 30 Min.» schiebt den ☆-Knopf nicht mehr aus der Karte, sondern rutscht in eine eigene Zeile.
+- Startfenster «Wo feierst du?»: Regionen-Knöpfe sauber ausgerichtet (Klassen-Kollision mit .tipp), Rhein-Main über die ganze Breite.
+- Grössere Tipp-Flächen für 🎛, 🔊 und ♡ (Club folgen).
+
 ## v1.86.0 – 19.12.2026
 - Teilen-Bilder neu als Club-Szene: Laser und Licht in den Farben des Events, das Maskottchen legt am DJ-Pult auf, Sprechblase («Wer kommt mit? 🔥»), Crowd mit Händen und Handy-Lichtern, und das Event als Neon-Ticket mit Abriss, Strichcode und Stempel.
 - Gilt für Story/Countdown, «Ich bin dabei», «Ich bin hier» (LIVE), «Wir waren dabei», das Crew-Bild im Chat (Querformat), «Mein Moment» und «Mein Party-Jahr».
+
 ## v1.85.0 – 19.12.2026
 - Neue Testregion 🇩🇪 Rhein-Main (Frankfurt, Offenbach, Mannheim, Heidelberg) mit eigener Datei events-rm.json und Safer-Clubbing-Nummern.
 - Abzeichen «Grenzgänger» gilt für alle Regionen ausserhalb der Schweiz.

@@ -300,7 +300,8 @@
   .tor-knoepfe button { font: 800 .95rem "Space Mono", monospace; padding: 14px 12px; border-radius: 12px; border: 2px solid var(--line); background: #0d0a12; color: #fff; cursor: pointer; }
   .tor-knoepfe .tor-gps { background: #39ff14; color: #000; border-color: #39ff14; box-shadow: 0 0 18px rgba(57,255,20,.55); }
   .tor-regionen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .tor-regionen button.tipp { border-color: var(--laser); box-shadow: 0 0 12px rgba(255,16,240,.5); }
+  .tor-regionen button:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* ungerade Anzahl: letzte Region über die ganze Breite statt Lücke */
+  .tor-regionen button.tor-tipp { border-color: var(--laser); box-shadow: 0 0 12px rgba(255,16,240,.5); }
   .tor-regionen .flagge { width: 18px; height: 12px; vertical-align: -1px; margin-right: 6px; }
   .tor-ort { background: none !important; border: 0 !important; color: var(--cyan) !important; font-size: .82rem !important; padding: 6px !important; text-decoration: underline; }
   .tor-fehler { color: #ffb36b; font-size: .85rem; min-height: 1.2em; }
@@ -937,9 +938,9 @@
   /* 3) Mini-Equalizer pro Event */
   .zeile-oben { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-right: 26px; }
   .eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; flex: 0 0 auto; }
-  .eq i { width: 4px; background: var(--eq, var(--acid)); box-shadow: 0 0 6px var(--eq, var(--acid)); animation: eqb var(--tempo, .45s) ease-in-out infinite alternate; }
+  .eq i { width: 4px; height: 18px; transform-origin: 50% 100%; background: var(--eq, var(--acid)); box-shadow: 0 0 6px var(--eq, var(--acid)); animation: eqb var(--tempo, .45s) ease-in-out infinite alternate; }
   .eq i:nth-child(2) { animation-delay: calc(var(--tempo, .45s) * -.4); } .eq i:nth-child(3) { animation-delay: calc(var(--tempo, .45s) * -.8); } .eq i:nth-child(4) { animation-delay: calc(var(--tempo, .45s) * -.2); }
-  @keyframes eqb { from { height: 3px; } to { height: 18px; } }
+  @keyframes eqb { from { transform: scaleY(.17); } to { transform: scaleY(1); } }   /* scaleY statt height: läuft auf der Grafikkarte, ohne die Seite neu zu berechnen */
   /* 4) Club-Stempel im Archiv */
   details.archiv .zeile { align-items: center; }
   .stempel { flex: 0 0 auto; transform: rotate(-9deg); border: 2px solid var(--laser); color: var(--laser); text-shadow: 0 0 6px var(--laser); box-shadow: 0 0 10px rgba(255,16,240,.5), inset 0 0 8px rgba(255,16,240,.35); font: 900 .8rem Unbounded, sans-serif; letter-spacing: .06em; padding: 5px 9px; border-radius: 6px; opacity: .92; text-transform: uppercase; }
@@ -1160,6 +1161,23 @@
   .we-hinweis b { color: var(--acid); }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } html { scroll-behavior: auto; } }
+  /* ===== v1.86.1 Feinschliff: Responsive & Tipp-Flächen ===== */
+  /* Standort-Reiter: gleiche Schriftgrösse wie die anderen Reiter (vorher 8 px, kaum lesbar) */
+  .nav a.nav-ort b { font-size: inherit !important; letter-spacing: inherit; font-weight: inherit; }
+  /* Sehr schmale Handys (z. B. iPhone SE, kleine Android): Reiter-Texte passen ganz hinein */
+  @media (max-width: 360px) {
+    .nav { gap: 3px; }
+    .nav a { padding-left: 0; padding-right: 0; letter-spacing: 0 !important; font-size: clamp(8px, 2.5vw, 11px) !important; }
+  }
+  /* Kleine Knöpfe oben: mindestens 36 px gross, damit man sie mit dem Daumen sicher trifft */
+  .modus-btn, .sound-btn { min-width: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; }
+  /* ♡ Club folgen: unsichtbar grössere Tipp-Fläche, Aussehen bleibt gleich */
+  .club-folgen { position: relative; }
+  .club-folgen::before { content: ""; position: absolute; inset: -10px -6px; }
+  /* Zeitzeile: «● noch 30 Min.» rutscht bei Platzmangel in eine eigene Zeile, statt ☆ aus der Karte zu schieben */
+  .zeile-oben .zeit { min-width: 0; }
+  .zeit.zwei-zeilen .z-uhr { white-space: normal; }
+  .zeit.zwei-zeilen .z-uhr .noch { white-space: nowrap; display: inline-block; }
 </style>
 </head>
 <body>
@@ -1332,7 +1350,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.86.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
+</svg></span>TECHNO EVENTS · v1.86.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2371,10 +2389,22 @@ function poster(ev, gross, festeBreite) {
   // Breite des Posters passend zur Karte: so bleibt auf breiten Bildschirmen (Tablet, PC) der Titel sichtbar
   const H = gross ? 160 : 128, hPx = gross ? 150 : 118;
   let karte = (document.getElementById("event-liste") || {}).clientWidth || 360;
-  const W = festeBreite || Math.max(360, Math.floor(H * karte / hPx / 10) * 10);
+  const W = festeBreite || Math.max(260, Math.floor(H * karte / hPx / 10) * 10);   // nicht breiter als die Karte, sonst schneidet das Handy links/rechts ab
   const pk = (ev.id || ev.name) + "|" + ev.datum + "|" + (gross ? 1 : 0) + "|" + W + "|" + (ev.lineup || []).join(",") + "|" + (ev.start || "") + "|" + SPRACHE;
   if (posterSpeicher.has(pk)) return posterSpeicher.get(pk).cloneNode(true);
   const fertig = posterBauen(ev, gross, W, H); posterSpeicher.set(pk, fertig.cloneNode(true)); return fertig;
+}
+// Echte Breite eines Poster-Titels (Unbounded 900) – geschätzt, solange die Schrift noch lädt
+let titelMesser = null;
+function titelBreite(text, fs) {
+  try {
+    if (document.fonts && document.fonts.check(`900 ${fs}px Unbounded`)) {
+      titelMesser = titelMesser || document.createElement("canvas").getContext("2d");
+      titelMesser.font = `900 ${fs}px Unbounded`;
+      return titelMesser.measureText(text).width + 4;   // + Rand für Kontur und Leuchten
+    }
+  } catch (e) {}
+  return text.length * fs * .9;
 }
 function posterBauen(ev, gross, W, H) {
   const h = hashText((ev.id || ev.name || "") + (ev.datum || "")), r = zufall(h);
@@ -2494,7 +2524,7 @@ function posterBauen(ev, gross, W, H) {
   zeilen.forEach((z, i) => {
     const t = svgEl("text", { x: 14, y: ty - (zeilen.length - 1 - i) * Math.round(fs * 1.05), fill: "#fff", "font-family": "Unbounded, sans-serif", "font-weight": 900, "font-size": fs, stroke: f1, "stroke-width": 1, style: `paint-order:stroke;filter:drop-shadow(0 0 6px ${f1})` });
     t.textContent = z;
-    if (z.length * fs * .8 > W - 28) { t.setAttribute("textLength", W - 28); t.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+    if (titelBreite(z, fs) > W - 28) { t.setAttribute("textLength", W - 28); t.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
     titel.append(t);
   });
   svg.append(titel); if (!gross) svg.append(tag);   // Datum steht auf der Karte – im Poster nicht doppelt
@@ -3721,7 +3751,7 @@ function torZeigen(meldung) {
     const gps = el("button", "tor-gps", "📍 Meinen Standort verwenden"); gps.type = "button";
     const reg = el("div", "tor-regionen"); const tipp = torVorschlag();
     for (const k of Object.keys(REGIONEN)) {
-      const r = el("button", k === tipp ? "tipp" : ""); r.type = "button";
+      const r = el("button", k === tipp ? "tor-tipp" : ""); r.type = "button";
       r.innerHTML = document.querySelector(`#region button:nth-child(${Object.keys(REGIONEN).indexOf(k) + 1}) svg`)?.outerHTML || "";
       r.append(document.createTextNode(REGIONEN[k].name));
       r.onclick = () => torRegion(k);

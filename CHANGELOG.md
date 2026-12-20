@@ -1,5 +1,7 @@
 # Changelog – Techno Events
 
+## v1.91.3 – 20.12.2026
+- Party-Modus leichter verlassen: Oben rechts steht jetzt immer ein orangener Knopf «✕ Beenden», der auch beim Scrollen sichtbar bleibt. Der Knopf ganz unten bleibt zusätzlich, am Computer geht auch die Esc-Taste.
 ## v1.91.2 – 19.12.2026
 - Crew-Box aufgeräumt: Sitzt du schon in einem Auto, stehen keine doppelten Fahrt-Knöpfe mehr darunter («Bonzai70 fährt … mit dir» + «Aussteigen» genügt). Fährst du selbst, hat dein Auto den Knopf «Nicht fahren».
 - «Ich fahre», «Mitfahrt» und «Treffpunkt» stehen als kleine Knöpfe (Symbol oben, Wort darunter) in einer Reihe.

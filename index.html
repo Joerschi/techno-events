@@ -391,6 +391,8 @@
   .nacht .block small { display: block; color: #8d837a; margin-top: 4px; font-size: .85rem; }
   .nacht a, .nacht button { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; padding: 14px; text-align: center; border: 1px solid #3a2e27; background: #0b0807; color: #e8ded5; font: 800 1rem Inter, sans-serif; text-decoration: none; cursor: pointer; }
   .nacht .zu-gross { border-color: #2a211c; color: #8d837a; }
+  .nacht h2 { padding-right: 110px; }   /* Platz für den Beenden-Knopf oben rechts */
+  .nacht .nacht-x { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 22px; z-index: 56; width: auto; margin: 0; padding: 10px 14px; border: 1px solid var(--orange); background: rgba(0,0,0,.88); color: var(--orange); font: 800 .9rem Inter, sans-serif; }   /* immer sichtbar, auch beim Scrollen */
   .nacht-knopf { display: block; width: 100%; margin-top: 10px; padding: 12px; border: 1px solid var(--cyan); background: #000; color: var(--cyan); font: 800 .95rem Inter, sans-serif; cursor: pointer; }
   .ohne-ort { width: 100%; padding: 10px 12px; border: 1px dashed var(--cyan); background: #0c0705; color: var(--cyan); font: 700 .85rem Inter, sans-serif; text-align: left; cursor: pointer; }
   .reihe.ohne .chip:not(:last-child) { opacity: .45; }
@@ -1382,7 +1384,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.91.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.91.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1546,7 +1548,7 @@ const DICT = {
   "📸 Als Bild teilen": "📸 Share as image", "📸 Dein Bild": "📸 Your image", "⬇ Bild speichern": "⬇ Save image", "Speichern und dann als WhatsApp-Status oder Instagram-Story posten.": "Save it, then post it as a WhatsApp status or Instagram story.",
   "Hör dir vorher an, wer spielt – und tipp auf 🤍, um einem DJ zu folgen:": "Listen to who's playing – and tap 🤍 to follow a DJ:", "Kurze Notiz (z. B. bestes Set ever!)": "Short note (e.g. best set ever!)",
   "🌙 Letzter Zug heim": "🌙 Last train home", "🌅 Erster Zug am Morgen": "🌅 First train in the morning", "🚇 ÖV": "🚇 Public transport", "🏁 Ende": "🏁 End", "👥 Crew": "👥 Crew", "🏠 Navi nach Hause": "🏠 Navi home",
-  "🚆 Verbindung im SBB-Fahrplan": "🚆 Connection in the SBB timetable", "🚆 ÖV-Verbindung nach Hause": "🚆 Public transport home", "🏠 Heimweg planen – Startort festlegen": "🏠 Plan the way home – set your start point", "🚕 Taxi in der Nähe": "🚕 Taxi nearby", "🚘 Uber öffnen": "🚘 Open Uber", "✕ Party-Modus beenden": "✕ Exit party mode",
+  "🚆 Verbindung im SBB-Fahrplan": "🚆 Connection in the SBB timetable", "🚆 ÖV-Verbindung nach Hause": "🚆 Public transport home", "🏠 Heimweg planen – Startort festlegen": "🏠 Plan the way home – set your start point", "🚕 Taxi in der Nähe": "🚕 Taxi nearby", "🚘 Uber öffnen": "🚘 Open Uber", "✕ Party-Modus beenden": "✕ Exit party mode", "✕ Beenden": "✕ Exit", "Party-Modus beenden": "Exit party mode",
   "★ Favorit – nur auf deinem Handy gespeichert": "★ Favourite – saved only on your phone", "Aus den Favoriten entfernt": "Removed from favourites", "★ Deine Tickets sind jetzt deine Favoriten": "★ Your tickets are now your favourites",
   "✓ Aktualisiert": "✓ Updated", "Keine Verbindung – zeige gespeicherte Daten": "No connection – showing saved data", "✓ Link kopiert – ab in den Crew-Chat!": "✓ Link copied – off to the crew chat!",
   "✓ Text kopiert – falls WhatsApp nicht aufgeht: öffnen & einfügen": "✓ Text copied – if WhatsApp doesn't open: open it & paste", "WhatsApp öffnet sich …": "Opening WhatsApp …",
@@ -2716,11 +2718,17 @@ function nachtModus(t) {
   if (laeuft) { const v = weiterVorschlaege(t); if (v.nacht.length || v.tag.length) n.append(weiterBox(t, true)); }
   n.append(link("", "https://www.google.com/maps/search/Taxi/", "🚕 Taxi in der Nähe"));
   n.append(link("", "https://m.uber.com/ul/?action=setPickup&pickup=my_location", "🚘 Uber öffnen"));
-  const zu = el("button", "zu-gross", "✕ Party-Modus beenden"); zu.type = "button";
-  zu.onclick = () => n.remove();
+  // Beenden: oben rechts (fix, immer sichtbar), ganz unten und mit der Esc-Taste
+  let sperre = null;
+  const beenden = () => { n.remove(); document.removeEventListener("keydown", taste); if (sperre) sperre.release().catch(() => {}); };
+  const taste = e => { if (e.key === "Escape") beenden(); };
+  const x = el("button", "nacht-x", "✕ Beenden"); x.type = "button"; x.setAttribute("aria-label", "Party-Modus beenden"); x.onclick = beenden;
+  n.prepend(x);
+  const zu = el("button", "zu-gross", "✕ Party-Modus beenden"); zu.type = "button"; zu.onclick = beenden;
   n.append(zu);
+  document.addEventListener("keydown", taste);
   document.body.append(n);
-  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { zu.addEventListener("click", () => w.release().catch(() => {})); }).catch(() => {}); } catch (e) {}
+  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { if (n.isConnected) sperre = w; else w.release().catch(() => {}); }).catch(() => {}); } catch (e) {}
 }
 
 // ---- Bilder erzeugen & teilen (Story, Party-Jahr) ----

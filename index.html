@@ -1384,7 +1384,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.91.4<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.91.5<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1552,7 +1552,7 @@ const DICT = {
   "★ Favorit – nur auf deinem Handy gespeichert": "★ Favourite – saved only on your phone", "Aus den Favoriten entfernt": "Removed from favourites", "★ Deine Tickets sind jetzt deine Favoriten": "★ Your tickets are now your favourites",
   "✓ Aktualisiert": "✓ Updated", "Keine Verbindung – zeige gespeicherte Daten": "No connection – showing saved data", "✓ Link kopiert – ab in den Crew-Chat!": "✓ Link copied – off to the crew chat!",
   "✓ Text kopiert – falls WhatsApp nicht aufgeht: öffnen & einfügen": "✓ Text copied – if WhatsApp doesn't open: open it & paste", "WhatsApp öffnet sich …": "Opening WhatsApp …",
-  "Radio gerade nicht erreichbar": "Radio not reachable right now", "Radio konnte nicht starten": "Radio couldn't start", "Sender antwortet nicht – mit ⏭ zum nächsten": "Station not responding – tap ⏭ for the next one", "verbindet …": "connecting …", "📣 Sound ist aus – oben 🔊 einschalten": "📣 Sound is off – turn on 🔊 at the top",
+  "Radio gerade nicht erreichbar": "Radio not reachable right now", "Radio konnte nicht starten": "Radio couldn't start", "⚠ Keine Daten vom Sender": "⚠ No data from station", "⚠ Daten da, Ton startet nicht": "⚠ Data ok, audio won't start", "⚠ Browser blockiert den Start": "⚠ Browser blocks playback", "Sender antwortet nicht – mit ⏭ zum nächsten": "Station not responding – tap ⏭ for the next one", "verbindet …": "connecting …", "📣 Sound ist aus – oben 🔊 einschalten": "📣 Sound is off – turn on 🔊 at the top",
   "⚠️ Effekte reduziert – kein Strobo, keine Blitze": "⚠️ Effects reduced – no strobe, no flashes", "✨ Effekte wieder an": "✨ Effects back on", "Dieses Event ist nicht mehr in der aktuellen Ausgabe": "This event is no longer in the current edition",
   "☔ Regenjacke einpacken": "☔ Pack a rain jacket", "😎 Sonnenbrille & Sonnencreme nicht vergessen": "😎 Don't forget sunglasses & sunscreen", "🏔 Bestes Open-Air-Wetter!": "🏔 Perfect open-air weather!",
   "🧥 Open-Air bei Kälte – warm anziehen, Mütze & Handschuhe": "🧥 Cold open-air – dress warm, hat & gloves", "⚡ Gewitter möglich – Infos des Veranstalters checken": "⚡ Thunderstorms possible – check the organiser's info",
@@ -2270,7 +2270,7 @@ const SENDER = [
   { name: "Sunshine Live Hardstyle", genre: "Hardstyle & Rawstyle", url: "https://stream.sunshine-live.de/hardstyle/mp3-192/stream.sunshine-live.de/", quelle: "SUNSHINE LIVE", web: "https://www.sunshine-live.de/" },
   { name: "Sunshine Live Hardcore", genre: "Hardcore & Uptempo", url: "https://stream.sunshine-live.de/Hardcore/mp3-192/stream.sunshine-live.de/", quelle: "SUNSHINE LIVE", web: "https://www.sunshine-live.de/" }
 ];
-const radio = { audio: null, nr: 0, server: 0, laeuft: false, verbindet: false, timer: null, gut: {} };
+const radio = { audio: null, nr: 0, server: 0, laeuft: false, verbindet: false, timer: null, gut: {}, fehler: "" };
 try { radio.nr = Math.min(SENDER.length - 1, Math.max(0, +localStorage.getItem("te-radio") || 0)); } catch (e) {}
 function radioUrl() { const s = SENDER[radio.nr]; if (Array.isArray(s.url)) return s.url[Math.min(radio.server, s.url.length - 1)]; if (s.url) return s.url; return `https://ice${[2, 4, 6, 1][radio.server]}.somafm.com/${SENDER[radio.nr].id}-128-mp3`; }
 // Android-Widget: zuletzt gewählten Sender melden (▶ im Widget spielt ihn)
@@ -2281,7 +2281,7 @@ function radioAnzeigen() {
   const s = SENDER[radio.nr], an = radio.laeuft;
   document.getElementById("radio-name").textContent = s.name;
   const q = document.querySelector(".radio-quelle"); q.href = s.web || "https://somafm.com/"; q.textContent = tr("via " + (s.quelle || "SomaFM · werbefrei & hörerfinanziert"));
-  document.getElementById("radio-genre").textContent = radio.verbindet ? tr("verbindet …") : an ? "● LIVE · " + s.genre : s.genre;
+  document.getElementById("radio-genre").textContent = radio.verbindet ? tr("verbindet …") : radio.fehler ? radio.fehler : an ? "● LIVE · " + s.genre : s.genre;
   document.getElementById("radio-play").textContent = an || radio.verbindet ? "⏸" : "▶";
   const schild = document.querySelector(".m-schild"); if (schild) schild.textContent = an ? "● ON AIR" : "▶ RADIO";
   document.getElementById("radio-kanal").textContent = `CH ${radio.nr + 1}/${SENDER.length} · ${typeof bpm === "number" ? bpm : 128} BPM`;
@@ -2299,11 +2299,11 @@ function radioVorwaermen() {
     setTimeout(() => { l.remove(); radioWarm.delete(o); }, 10000);   // Browser schliessen ungenutzte Verbindungen nach ca. 10 s
   } catch (e) {}
 }
-function radioServerZahl() { const u = SENDER[radio.nr].url; return Array.isArray(u) ? u.length : u ? 1 : 4; }
+function radioServerZahl() { const u = SENDER[radio.nr].url; return Array.isArray(u) ? u.length : u ? 2 : 4; }   // nur eine Adresse: nach dem Zeitlimit einmal neu verbinden
 // Verbindungsversuch mit Zeitlimit: Ein Server, der nie antwortet, löst keinen Fehler aus – ohne Limit hinge «verbindet …» ewig
 function radioVerbinden() {
   clearTimeout(radio.timer);
-  radio.verbindet = true;
+  radio.verbindet = true; radio.fehler = "";
   radio.audio.src = radioUrl(); radioAnzeigen();
   const letzter = radio.server >= radioServerZahl() - 1;
   const pruefen = () => {
@@ -2312,14 +2312,17 @@ function radioVerbinden() {
   };
   radio.timer = setTimeout(pruefen, letzter ? 12000 : 6000);
   radio.audio.play().catch(e => {   // AbortError = selbst gestoppt/umgeschaltet, Ladefehler behandelt onerror
-    if (e && e.name === "NotAllowedError") { radioAufgeben("Radio konnte nicht starten"); }
+    if (e && e.name === "NotAllowedError") { radioAufgeben("Radio konnte nicht starten", true); }
   });
 }
 function radioNaechsterServer() {
   if (radio.server < radioServerZahl() - 1) { radio.server++; radioVerbinden(); }
   else radioAufgeben("Sender antwortet nicht – mit ⏭ zum nächsten");
 }
-function radioAufgeben(text) {
+function radioAufgeben(text, blockiert) {
+  // Grund bleibt im Display stehen; Code: R = Daten geladen (0–4), N = Netzwerk-Zustand (0–3), E = Fehlernummer des Browsers
+  const a = radio.audio, code = `R${a.readyState}N${a.networkState}` + (a.error ? "E" + a.error.code : "");
+  radio.fehler = tr(blockiert ? "⚠ Browser blockiert den Start" : a.readyState >= 1 ? "⚠ Daten da, Ton startet nicht" : "⚠ Keine Daten vom Sender") + " · " + code;
   clearTimeout(radio.timer); radio.server = 0; radio.verbindet = false; radio.laeuft = false;
   radio.audio.pause(); radio.audio.removeAttribute("src"); radio.audio.load();
   zeigeToast(text); radioAnzeigen();
@@ -2398,7 +2401,7 @@ document.getElementById("radio-play").onclick = () => {
   else radioStarten();
 };
 document.getElementById("radio-weiter").onclick = () => {
-  radio.nr = (radio.nr + 1) % SENDER.length; radio.server = 0;
+  radio.nr = (radio.nr + 1) % SENDER.length; radio.server = 0; radio.fehler = "";
   const pl = document.getElementById("radio-platte"); pl.classList.remove("scratch"); pl.offsetHeight; pl.classList.add("scratch"); setTimeout(() => pl.classList.remove("scratch"), 600);
   try { localStorage.setItem("te-radio", radio.nr); } catch (e) {}
   if (radio.audio && !radio.audio.paused) radioStarten(); else { radioAnzeigen(); radioVorwaermen(); }

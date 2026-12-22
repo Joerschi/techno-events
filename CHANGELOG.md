@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.91.5 – 22.12.2026
+- Startet das Radio nicht, bleibt der Grund jetzt im Display stehen («Keine Daten vom Sender» oder «Daten da, Ton startet nicht») samt kurzem Code für die Fehlersuche. Vorher verschwand die Meldung nach wenigen Sekunden.
+- Sender mit nur einer Adresse werden nach 6 Sekunden einmal neu verbunden, bevor die App aufgibt.
 ## v1.91.4 – 22.12.2026
 - Radio hängt nicht mehr endlos bei «verbindet …»: Antwortet ein Server nicht, wechselt die App nach 6 Sekunden automatisch auf den Ersatz-Server (z. B. bei Nature One). Gibt es keinen mehr, kommt eine klare Meldung.
 - Schnellerer Start: Beim Öffnen des Radios wird die Verbindung zum Sender schon vorbereitet; der Server, der zuletzt funktioniert hat, kommt zuerst dran.

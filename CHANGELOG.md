@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.91.4 – 22.12.2026
+- Radio hängt nicht mehr endlos bei «verbindet …»: Antwortet ein Server nicht, wechselt die App nach 6 Sekunden automatisch auf den Ersatz-Server (z. B. bei Nature One). Gibt es keinen mehr, kommt eine klare Meldung.
+- Schnellerer Start: Beim Öffnen des Radios wird die Verbindung zum Sender schon vorbereitet; der Server, der zuletzt funktioniert hat, kommt zuerst dran.
+- Beim Verbinden zeigt der Knopf «⏸» (Abbrechen möglich); schnelles Umschalten meldet nicht mehr fälschlich «Radio konnte nicht starten».
 ## v1.91.3 – 20.12.2026
 - Party-Modus leichter verlassen: Oben rechts steht jetzt immer ein orangener Knopf «✕ Beenden», der auch beim Scrollen sichtbar bleibt. Der Knopf ganz unten bleibt zusätzlich, am Computer geht auch die Esc-Taste.
 ## v1.91.2 – 19.12.2026

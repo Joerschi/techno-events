@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.91.6 – 22.12.2026
+- Radio in Microsoft Edge: Ein Fehler in Edge 159.0.4402.72 lässt Live-MP3 erst nach 40–60 Sekunden starten. Die App lädt den Stream in Edge jetzt selbst und umgeht das. Ausnahme «4 To The Floor» (NTS): Der Sender erlaubt diesen Weg nicht, dort zeigt das Display «Edge braucht ca. 1 Min.» und die App wartet entsprechend länger.
+- Andere Browser und die Android-App laufen unverändert.
 ## v1.91.5 – 22.12.2026
 - Startet das Radio nicht, bleibt der Grund jetzt im Display stehen («Keine Daten vom Sender» oder «Daten da, Ton startet nicht») samt kurzem Code für die Fehlersuche. Vorher verschwand die Meldung nach wenigen Sekunden.
 - Sender mit nur einer Adresse werden nach 6 Sekunden einmal neu verbunden, bevor die App aufgibt.

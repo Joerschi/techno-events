@@ -1,9 +1,12 @@
 {
- "stand": "2026-12-23 12:29",
+ "stand": "2026-12-24 12:38",
  "quelle": "Programme der Locations aus neue-locations.json",
  "anzahl": 6,
  "nicht_in_ausgabe": 1,
- "fehler": [],
+ "fehler": [
+  "Pracht",
+  "StudioB7"
+ ],
  "events": [
   {
    "name": "Printhouse Edition 0005",

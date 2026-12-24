@@ -1,3 +1,5 @@
 [
- {"name": "Printhouse", "stadt": "München", "region": "muc", "adresse": "Dessauerstrasse 10, 80992 München", "web": "https://tickets-printhouse.vivenushop.com/", "quelle": "https://www.in-muenchen.de/locations/printhouse-munich.html", "entdeckt": "2026-12-19"}
+ {"name": "Printhouse", "stadt": "München", "region": "muc", "adresse": "Dessauerstrasse 10, 80992 München", "web": "https://tickets-printhouse.vivenushop.com/", "quelle": "https://www.in-muenchen.de/locations/printhouse-munich.html", "entdeckt": "2026-12-19"},
+ {"name": "Pracht", "stadt": "Frankfurt am Main", "region": "rm", "adresse": "Niddastr. 54, 60327 Frankfurt am Main", "web": "https://ra.co/events/2600514", "quelle": "https://www.technoairlines.com/events/frankfurt", "entdeckt": "2026-12-24"},
+ {"name": "StudioB7", "stadt": "München", "region": "muc", "adresse": "Zielstattstraße 37, 81370 München", "web": "https://ra.co/events/2579539", "quelle": "https://www.technoairlines.com/events/munich", "entdeckt": "2026-12-24"}
 ]

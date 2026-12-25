@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24 12:38",
+ "stand": "2026-12-25 12:33",
  "quelle": "Programme der Locations aus neue-locations.json",
  "anzahl": 6,
  "nicht_in_ausgabe": 1,
@@ -109,17 +109,17 @@
    "veranstalter": "SAMT & SONDERS, Gastronomie GmbH",
    "rubrik": "Location-Programm",
    "festival": false,
-   "beschreibung": "Line Up A-Z - 13.02.2027ANNA WALLBINHBOYAJAKO JAKOKINZUA QUELZA.VRIL & WATA IGRAGASHI : PHANTOM CIRCUITS LIVE",
+   "beschreibung": "Line Up A-Z - 13.02.2027ANNA WALLBINHBOYAJAKOJAKOKINZUA QUELZA.VRIL & WATA IGARASHI : PHANTOM CIRCUITS LIVE",
    "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/58247d7e-2f99-45a6-87f2-f732395a03ce.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0007-az0buw",
    "lineup": [
     "Anna Wall",
     "Binh",
     "Boya",
-    "Jako Jako",
+    "Jakojako",
     "Kinzua",
     "Quelza",
-    ".Vril & Wata Igragashi : Phantom Circuits Live"
+    ".Vril & Wata Igarashi : Phantom Circuits Live"
    ],
    "location_liste": "Printhouse",
    "region": "muc",
@@ -148,14 +148,14 @@
    "veranstalter": "SAMT & SONDERS, Gastronomie GmbH",
    "rubrik": "Location-Programm",
    "festival": false,
-   "beschreibung": "Line Up A-Z - 20.03.27BLAWANEFDEMIN EUPHRATGIGI FMMore to be announced",
+   "beschreibung": "Line Up A-Z - 20.03.27BLAWANEFDEMIN EUPHRATGiGi FMMore to be announced",
    "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/c6b8c8e5-d227-4d40-ae5f-4b0a3f959287.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0008-jpymt1",
    "lineup": [
     "Blawan",
     "Efdemin",
     "Euphrat",
-    "Gigi FM"
+    "GiGi FM"
    ],
    "location_liste": "Printhouse",
    "region": "muc",

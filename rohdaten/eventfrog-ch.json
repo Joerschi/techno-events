@@ -1,160 +1,10 @@
 {
- "stand": "2026-12-24 12:28",
+ "stand": "2026-12-25 12:30",
  "quelle": "eventfrog.ch – Rubriken: House & Techno, Electronic & EDM, Trance & Ambient, Goa",
- "anzahl": 259,
- "nicht_in_ausgabe": 171,
- "neu_seit_gestern": 42,
+ "anzahl": 266,
+ "nicht_in_ausgabe": 178,
+ "neu_seit_gestern": 14,
  "events": [
-  {
-   "ef_id": "7531328837390463944",
-   "name": "besinnungslose weihnacht",
-   "datum": "2026-12-24",
-   "start": "22:00",
-   "ende": "07:00",
-   "ende_datum": "2026-12-25",
-   "location": "Kauz",
-   "adresse": "Ausstellungsstrasse 21",
-   "plz": "8005",
-   "ort": "Zürich",
-   "land": "CH",
-   "lat": 47.38150419999999,
-   "lon": 8.5369241,
-   "preis_min": null,
-   "preis_max": null,
-   "waehrung": "",
-   "gratis": false,
-   "vorverkauf_ab": "",
-   "ausverkauft": false,
-   "abgesagt": false,
-   "veranstalter": "Kauz Klub",
-   "rubrik": "House & Techno",
-   "festival": false,
-   "beschreibung": "Oh Tannenbaum, oh Tannenbaum, wie dreht sich deine Spitze. Du schwankst nicht nur zur Sommerzeit, nein, auch im Winter, wenn es scheint. Und so weiter und so fort. ↓ 𝗸𝗹𝘂𝗯 • Bang Goes • Playlove • styro2000 v. Chr. ​​​​​ • Whiteleg & Snur ​ __",
-   "bild": "https://res.eventfrog.net/event-00000-UBYLEFHB.webp",
-   "link": "https://eventfrog.ch/de/p/partys/house-techno/besinnungslose-weihnacht-zuerich-7531328837390463944.html",
-   "in_ausgabe": true,
-   "neu_seit_gestern": false
-  },
-  {
-   "ef_id": "7523055841576010865",
-   "name": "Nocturna Christmas Special",
-   "datum": "2026-12-24",
-   "start": "23:00",
-   "ende": "10:00",
-   "ende_datum": "2026-12-25",
-   "location": "Friedas Büxe",
-   "adresse": "Friedaustrasse 23",
-   "plz": "8003",
-   "ort": "Zürich",
-   "land": "CH",
-   "lat": 47.3774369,
-   "lon": 8.510842,
-   "preis_min": 10.0,
-   "preis_max": 20.0,
-   "waehrung": "CHF",
-   "gratis": false,
-   "vorverkauf_ab": "2026-11-03T07:04:42+01:00",
-   "ausverkauft": false,
-   "abgesagt": false,
-   "veranstalter": "Frieda GmbH",
-   "rubrik": "House & Techno",
-   "festival": false,
-   "beschreibung": "NOCTURNA Christmas Special 🌙 An Heiligabend kehren wir zurück in die Frieda’s Büxe! Am 24. Dezember feiern wir Weihnachten gemeinsam mit euch und jeder Menge House Music. Unser Headliner MARIAN BR kommt aus Brasilien und bringt ordentlich Wärme in die Zürcher Winternacht. Dazu erwartet euch eine feine Auswahl an Locals, die mit uns bis in den Weihnachtsmorgen tanzen. Erst mit der Familie feiern,…",
-   "bild": "https://res.eventfrog.net/img-7755-JQDET5Z1.webp",
-   "link": "https://eventfrog.ch/de/p/partys/house-techno/nocturna-christmas-special-zuerich-7523055841576010865.html",
-   "in_ausgabe": true,
-   "neu_seit_gestern": false
-  },
-  {
-   "ef_id": "7524028832518567473",
-   "name": "XMAS PARTY mit Groove Zirkus & 3FACH",
-   "datum": "2026-12-24",
-   "start": "23:00",
-   "ende": "05:00",
-   "ende_datum": "2026-12-25",
-   "location": "Bourbaki Panorama Luzern",
-   "adresse": "Löwenplatz 11",
-   "plz": "6004",
-   "ort": "Luzern",
-   "land": "CH",
-   "lat": 47.056952,
-   "lon": 8.311329599999999,
-   "preis_min": 20.0,
-   "preis_max": 20.0,
-   "waehrung": "CHF",
-   "gratis": false,
-   "vorverkauf_ab": "2026-11-05T10:31:30+01:00",
-   "ausverkauft": false,
-   "abgesagt": false,
-   "veranstalter": "Radio dreifach",
-   "rubrik": "Electronic & EDM",
-   "festival": false,
-   "beschreibung": "Es ist Weihnachten, du hast die Geschenke schon aufgemacht, das Festmahl ist verzehrt und die Verwandten nicken zunehmend ein. Für dich ist klar, das Beste kommt erst noch: die legendäre 3FACH Weihnachtsparty im Bourbaki. Uns ist klar, du willst kein Last Christmas, sondern All You Want for Christmas Is to Party hard. Auf zwei Floors rütteln dich verschiedene DJs wieder wach, das ist unser Gesche…",
-   "bild": "https://res.eventfrog.net/diverse-plakate-30-eventfrog-1-BDPJUJ81.webp",
-   "link": "https://eventfrog.ch/de/p/partys/electronic-edm/xmas-party-mit-groove-zirkus-3fach-luzern-7524028832518567473.html",
-   "in_ausgabe": true,
-   "neu_seit_gestern": false
-  },
-  {
-   "ef_id": "7529889091598458786",
-   "name": "hidden family",
-   "datum": "2026-12-24",
-   "start": "23:00",
-   "ende": "04:00",
-   "ende_datum": "2026-12-25",
-   "location": "hidden",
-   "adresse": "Fabrikstrasse 1",
-   "plz": "4500",
-   "ort": "Solothurn",
-   "land": "CH",
-   "lat": 47.2117871,
-   "lon": 7.525155199999999,
-   "preis_min": 25.0,
-   "preis_max": 25.0,
-   "waehrung": "CHF",
-   "gratis": false,
-   "vorverkauf_ab": "2026-11-21T17:01:31+01:00",
-   "ausverkauft": false,
-   "abgesagt": false,
-   "veranstalter": "hidden works",
-   "rubrik": "House & Techno",
-   "festival": false,
-   "beschreibung": "do 24.12.26 | 23:00 hidden family aron | hidden | dinghy | zürich marques sigi | takt | zürich seranthony | hidden | etc | solothurn https://soundcloud.com/aronmusikofficial https://soundcloud.com/marques-sigi https://soundcloud.com/djseranthony ° nur für bereits registrierte member | id-pflicht | 20+",
-   "bild": "https://res.eventfrog.net/hidden-family-1224-pic-q-SWW37CQQ.webp",
-   "link": "https://eventfrog.ch/de/p/partys/house-techno/hidden-family-solothurn-7529889091598458786.html",
-   "in_ausgabe": true,
-   "neu_seit_gestern": false
-  },
-  {
-   "ef_id": "7538255465110578048",
-   "name": "WEIHNACHTEN IM KIOSK",
-   "datum": "2026-12-24",
-   "start": "23:59",
-   "ende": "06:00",
-   "ende_datum": "2026-12-25",
-   "location": "Kiosk Luzern",
-   "adresse": "Baselstrasse 42",
-   "plz": "6003",
-   "ort": "Luzern",
-   "land": "CH",
-   "lat": 47.0533539,
-   "lon": 8.2942094,
-   "preis_min": 10.0,
-   "preis_max": 10.0,
-   "waehrung": "CHF",
-   "gratis": false,
-   "vorverkauf_ab": "2026-12-14T15:57:16+01:00",
-   "ausverkauft": false,
-   "abgesagt": false,
-   "veranstalter": "Carpe Noctem AG",
-   "rubrik": "House & Techno",
-   "festival": false,
-   "beschreibung": "Die After-Weihnachtssause im Kiosk. Mit jedem Beat, der durch die Lautsprecher schallt, schmelzen nicht nur die Kalorien, sondern auch der Magen. Wer braucht schon Yoga, wenn man die Hüften zu satten Beats schwingen kann? Die Pfunde purzeln, der Körper wird frei, und plötzlich fühlt sich der Weihnachtsspeck wie der perfekte Tanzpartner an! Rave, Baby - Bis in die frühen Morgenstunden! Line-up: So…",
-   "bild": "https://res.eventfrog.net/kiosk-xmas-26-1568x958-6PUC76GV.webp",
-   "link": "https://eventfrog.ch/de/p/partys/house-techno/weihnachten-im-kiosk-luzern-7538255465110578048.html",
-   "in_ausgabe": true,
-   "neu_seit_gestern": false
-  },
   {
    "ef_id": "7387464236618763256",
    "name": "Mascotte Grächen Events",
@@ -396,6 +246,36 @@
    "neu_seit_gestern": false
   },
   {
+   "ef_id": "7531480383432452237",
+   "name": "Surprise Surprise",
+   "datum": "2026-12-26",
+   "start": "21:00",
+   "ende": "02:00",
+   "ende_datum": "2026-12-27",
+   "location": "Bahnhöfli Pub",
+   "adresse": "Bahnhofstrasse 27",
+   "plz": "5623",
+   "ort": "Boswil",
+   "land": "CH",
+   "lat": 47.3050618,
+   "lon": 8.3159712,
+   "preis_min": null,
+   "preis_max": null,
+   "waehrung": "",
+   "gratis": false,
+   "vorverkauf_ab": "",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "Kulturgenuss",
+   "rubrik": "Electronic & EDM",
+   "festival": false,
+   "beschreibung": "D Gans esch verspiist ond d Guetzli send weg, du liehsch uf em Sofa ond chonsch ned vom Fleck? Statt en «Stilli Nacht» geds be eus Bass ond Beats, met Bouncigem Tech wo jede vom Sofa ziiht. d'Socke vom Grosi, die ziehsch grad ah und wippsch met eus met, so guet mer halt cha. 🧦 CAROLA (Collective Dream) Progressive House: verträumti Melodie ond triibendi Grooves, wo langsam, aber secher rechtig Ta…",
+   "bild": "https://res.eventfrog.net/pub-flyer-rave-e2-formate-286H2INE.webp",
+   "link": "https://eventfrog.ch/de/p/partys/electronic-edm/surprise-surprise-boswil-7531480383432452237.html",
+   "in_ausgabe": false,
+   "neu_seit_gestern": true
+  },
+  {
    "ef_id": "7530686306290013690",
    "name": "ESTERMANN 2026",
    "datum": "2026-12-26",
@@ -484,6 +364,36 @@
    "link": "https://eventfrog.ch/de/p/partys/trance-ambient/rave-of-mystery-x-mas-retro-edition-zuerich-7526551531983739231.html",
    "in_ausgabe": true,
    "neu_seit_gestern": false
+  },
+  {
+   "ef_id": "7534313631837650009",
+   "name": "UNHOLY! MERRY F***ING CHRISTMAS",
+   "datum": "2026-12-26",
+   "start": "22:00",
+   "ende": "06:00",
+   "ende_datum": "2026-12-27",
+   "location": "Fabrik Du Plaisir",
+   "adresse": "Schiffbaustrasse 3",
+   "plz": "8005",
+   "ort": "Zürich",
+   "land": "CH",
+   "lat": 47.3885043,
+   "lon": 8.5189273,
+   "preis_min": null,
+   "preis_max": null,
+   "waehrung": "",
+   "gratis": false,
+   "vorverkauf_ab": "",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "Carina Thoma",
+   "rubrik": "Electronic & EDM",
+   "festival": false,
+   "beschreibung": "Save the next Rave: Am 26.12 im KINKY ZÜRICH Tempel Fabrik Du Plaisir. Nightlife, gespickt mit unvergesslichen Erinnerungen, leidenschaftlichen Begegnungen inmitten von knallenden Beats. Ab 22.00 Uhr bist Du herzlich willkommen und wirst durch die Gastgeber bis 23.00 Uhr am Eingang mit einem Glas Sekt empfangen. Show/ Performance Jana Oneira, TBA, TBA Specials 🖤 Dekorierter Dancefloor 🖤 Playzone…",
+   "bild": "https://res.eventfrog.net/whatsapp-image-2026-12-03-at-15-29-5-76A3J7V9.webp",
+   "link": "https://eventfrog.ch/de/p/partys/electronic-edm/unholy-merry-f-ing-christmas-zuerich-7534313631837650009.html",
+   "in_ausgabe": true,
+   "neu_seit_gestern": true
   },
   {
    "ef_id": "7531318297293269000",
@@ -666,6 +576,36 @@
    "neu_seit_gestern": false
   },
   {
+   "ef_id": "7533470221673204031",
+   "name": "TRANCE ALL NIGHT LONG",
+   "datum": "2026-12-26",
+   "start": "23:00",
+   "ende": "05:00",
+   "ende_datum": "2026-12-27",
+   "location": "CLUB04",
+   "adresse": "Brauerstrasse 37",
+   "plz": "8004",
+   "ort": "Zürich",
+   "land": "CH",
+   "lat": 47.3776967,
+   "lon": 8.5267722,
+   "preis_min": 20.0,
+   "preis_max": 20.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-12-01T11:12:46+01:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "CLUB04",
+   "rubrik": "Trance & Ambient",
+   "festival": false,
+   "beschreibung": "Eine Nacht für Trance im CLUB04. Ayvi, Pedram, Eladin und Tryna übernehmen die Decks und bringen euch mit treibenden Beats und euphorischen Melodien bis in den Morgen. Samstag, 26. Dezember 2026 · 23:00–05:00 Uhr CLUB04 · Brauerstrasse 37 · 8004 Zürich 18+ · Amtlicher Ausweis erforderlich Tickets: https://tickets.club04.ch/events/trance-all-night-long",
+   "bild": "https://res.eventfrog.net/club04-trance-eventfrog-1568x958-8X0NRQ6V.webp",
+   "link": "https://eventfrog.ch/de/p/partys/trance-ambient/trance-all-night-long-zuerich-7533470221673204031.html",
+   "in_ausgabe": true,
+   "neu_seit_gestern": true
+  },
+  {
    "ef_id": "7526713284327675539",
    "name": "X-MAS Cardio Session w/ Negitiv",
    "datum": "2026-12-26",
@@ -784,6 +724,36 @@
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/new-year-s-eve-studio-zuerich-7528445867533072621.html",
    "in_ausgabe": false,
    "neu_seit_gestern": false
+  },
+  {
+   "ef_id": "7487250229298755623",
+   "name": "Silvester Remember Oldschool White Wolf infinity Edition",
+   "datum": "2026-12-31",
+   "start": "19:00",
+   "ende": "12:00",
+   "ende_datum": "2027-01-01",
+   "location": "Zinkbad",
+   "adresse": "Geerenweg 2",
+   "plz": "8048",
+   "ort": "Zürich",
+   "land": "CH",
+   "lat": 47.3934059,
+   "lon": 8.489971200000001,
+   "preis_min": 20.0,
+   "preis_max": 50.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-07-26T23:00:14+02:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "MOVE infinity GmbH Events",
+   "rubrik": "House & Techno",
+   "festival": false,
+   "beschreibung": "MAINFLOOR Vinyl Bangers Remember Classic Trance / Sidefloor Techno Acid Feeling! LIVE NOSTRUM (Extended Playtime) MELANIE DI TRIA (Outside World) MAX DURANTE (Tresor Berlin) NONSDROME ANYKEN MADWAVE ANGY DEE PATRICK MATHEZ VANJA MIKE BELL PSYCOS WENYX SPACEMAN DJ ACE B2B DJ SMAY MARCEL HOFER MANI FOLDEN PATTY ZU MAGIC MELLOW TENRAI and many more ... Mit dieser Ausgabe werden wir den Silvester vom…",
+   "bild": "https://res.eventfrog.net/e44288a4-766f-4100-acc9-37c3aa036f18-BB1SRFC9.webp",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/silvester-remember-oldschool-white-wolf-infinity-edition-zuerich-7487250229298755623.html",
+   "in_ausgabe": true,
+   "neu_seit_gestern": true
   },
   {
    "ef_id": "7516136335742075171",
@@ -980,7 +950,7 @@
    "lat": 47.5306778,
    "lon": 7.607142199999999,
    "preis_min": 19.0,
-   "preis_max": 25.0,
+   "preis_max": 35.0,
    "waehrung": "CHF",
    "gratis": false,
    "vorverkauf_ab": "2026-11-20T23:37:37+01:00",
@@ -1056,6 +1026,36 @@
    "neu_seit_gestern": false
   },
   {
+   "ef_id": "7524142953297611808",
+   "name": "New Year At Elysia",
+   "datum": "2026-12-31",
+   "start": "22:00",
+   "ende": "12:00",
+   "ende_datum": "2027-01-01",
+   "location": "Elysia",
+   "adresse": "Frankfurt Strasse 36 36",
+   "plz": "4142",
+   "ort": "Münchenstein",
+   "land": "CH",
+   "lat": 47.5316981,
+   "lon": 7.6074627,
+   "preis_min": 35.0,
+   "preis_max": 45.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-11-05T17:25:00+01:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "bcs club ag",
+   "rubrik": "House & Techno",
+   "festival": false,
+   "beschreibung": "New Year at Elysia Infos folgen :) [CLUB] Maeksll Faln Carmen Electro Kwartz GCOD KSO12 [STUDIO] Naydiaa Rubinski MRD Tanja Alison [ROOFTOP] Calica Mickael Espinosa Milo Ding Dong Dan Der Einlass ist jeweils wie üblich One Way. Foto- und Videoaufnahmen sind zum Schutz der Privatsphäre nicht erlaubt. Der Einlass kann aus Sicherheitsgründen jederzeit, auch mit gültigem Ticket, verwehrt werden, die…",
+   "bild": "https://res.eventfrog.net/elysia-silvester-quer-nacht-135WQG0X.webp",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/new-year-at-elysia-muenchenstein-7524142953297611808.html",
+   "in_ausgabe": true,
+   "neu_seit_gestern": true
+  },
+  {
    "ef_id": "7515778761024871291",
    "name": "New Year's RE:BACK",
    "datum": "2026-12-31",
@@ -1084,6 +1084,36 @@
    "link": "https://eventfrog.ch/de/p/partys/house-techno/new-year-s-re-back-zuerich-7515778761024871291.html",
    "in_ausgabe": true,
    "neu_seit_gestern": false
+  },
+  {
+   "ef_id": "7520842536555960765",
+   "name": "New Years Eve 2027",
+   "datum": "2026-12-31",
+   "start": "22:00",
+   "ende": "04:00",
+   "ende_datum": "2027-01-01",
+   "location": "Kaufleuten Club",
+   "adresse": "Pelikanstrasse 18",
+   "plz": "8001",
+   "ort": "Zürich",
+   "land": "CH",
+   "lat": 47.3710083,
+   "lon": 8.535924999999999,
+   "preis_min": 45.0,
+   "preis_max": 45.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-10-27T14:44:05+01:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "Kaufleuten Club",
+   "rubrik": "House & Techno",
+   "festival": false,
+   "beschreibung": "Neues Jahr, neues Glück? Kann schon sein, aber zuerst lassen wir noch einmal ordentlich die Sau raus. Ein weiteres Jahr neigt dem Ende zu, ein weiteres Jahr mit unzähligen unvergesslichen Partys und lang durchtanzten Nächten. So möchten wir das 2026 nochmals zünftig verabschieden und ein paar Jahrzehnte wieder aufleben lassen und das neue Jahr 2027 gebührend einläuten. Mit Hits & Partytunes aus d…",
+   "bild": "https://res.eventfrog.net/nye-U2X3D0UY-2XQ535IG.webp",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/new-years-eve-2027-zuerich-7520842536555960765.html",
+   "in_ausgabe": true,
+   "neu_seit_gestern": true
   },
   {
    "ef_id": "7536064110154239056",
@@ -1503,7 +1533,7 @@
    "bild": "https://res.eventfrog.net/90e8cd9c-a3cf-4b25-85c4-163c52cf1a55-WB0NPZU8.webp",
    "link": "https://eventfrog.ch/de/p/partys/goa/oblivion-presents-ecstasia-nye-2k27-monteceneri-7541231081254577802.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7533229353708043171",
@@ -1534,6 +1564,36 @@
    "link": "https://eventfrog.ch/de/p/partys/house-techno/null-eins-zuerich-7533229353708043171.html",
    "in_ausgabe": true,
    "neu_seit_gestern": false
+  },
+  {
+   "ef_id": "7507873671135900509",
+   "name": "Neujohrsparty Ruswil 2027",
+   "datum": "2027-01-01",
+   "start": "20:00",
+   "ende": "03:30",
+   "ende_datum": "2027-01-02",
+   "location": "MZH Ruswil",
+   "adresse": "Wolhuserstrasse 27",
+   "plz": "6017",
+   "ort": "Ruswil",
+   "land": "CH",
+   "lat": 47.0821772,
+   "lon": 8.120589300000006,
+   "preis_min": 12.0,
+   "preis_max": 12.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-11-03T18:36:42+01:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "Unihockey Ruswil",
+   "rubrik": "House & Techno",
+   "festival": false,
+   "beschreibung": "Silvester war nur das Warm-up!🍻 🎉🥳Neujohrsparty Unihockey Ruswil 🥳🎉 📆01. Januar 2027 📍MZH Ruswil 🎧 JACK DYLAN bringt die MZH zum Beben, mit Support von DECKFLOW. 🪗 In der Kafi-Stobe sorgt das Ländlertrio ROTTAL ECHO für beste Unterhaltung. 🍹 Special Drink für nur CHF 5.– bis 22:00 Uhr! 🎟️ Ü40 gratis | 🔞 Ab 16 Jahren | ➡️ One Way Starte das neue Jahr so, wie es sich gehört: Laut, bunt und unverges…",
+   "bild": "https://res.eventfrog.net/neujohrsparty-querformat-16x9-v3-3CI7I553.webp",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/neujohrsparty-ruswil-2027-ruswil-7507873671135900509.html",
+   "in_ausgabe": false,
+   "neu_seit_gestern": true
   },
   {
    "ef_id": "7525910109010056127",
@@ -1623,7 +1683,7 @@
    "bild": "https://res.eventfrog.net/efprint43-bmp-CTDIU71X.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/healthy-rave-zuerich-7541165232812467407.html",
    "in_ausgabe": true,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7536780552940061393",
@@ -1713,7 +1773,7 @@
    "bild": "https://res.eventfrog.net/02-01-2027-frog-EQ9XD04Y.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/kinker-loves-techno-muenchenstein-7541222608571744003.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7528834277066175619",
@@ -1773,7 +1833,7 @@
    "bild": "https://res.eventfrog.net/januar-suedpol-banner-OD4UQYIS.webp",
    "link": "https://eventfrog.ch/de/p/partys/goa/friday-psyday-januar-kriens-7541393589638590067.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7540738524342971262",
@@ -1833,7 +1893,7 @@
    "bild": "https://res.eventfrog.net/1000040195-QH56C4QH.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/philoparty-zuerich-7537787733416093612.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7529092034172339512",
@@ -1858,6 +1918,7 @@
    "abgesagt": false,
    "veranstalter": "CLUB04",
    "rubrik": "House & Techno",
+   "festival": false,
    "beschreibung": "COARSE – HARD TECHNO / INDUSTRIAL Zürich, seid ihr bereit für eine Nacht voller kompromissloser Härte? Am Freitag, 8. Januar 2027 verwandelt COARSE den CLUB04 in einen düsteren Underground-Rave mit brachialen Kicks, treibenden Bässen und purer Eskalation. Keine Kompromisse. Keine Grenzen. Nur HARD TECHNO & INDUSTRIAL – von Anfang bis Ende. DARK SOUNDS. HEAVY KICKS. PURE ENERGY. Sichere dir jetzt…",
    "bild": "https://res.eventfrog.net/screenshot-20261115-011835-samsung-n-T64KYGKS.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/coarse-hardtechno-industrial-zuerich-7529092034172339512.html",
@@ -1887,6 +1948,7 @@
    "abgesagt": false,
    "veranstalter": "Nordstern",
    "rubrik": "House & Techno",
+   "festival": false,
    "beschreibung": "Davyboi, a DJ and producer with Polish roots, was born on the dancefloor and plays like it, fusing trance, eurodance and hard house at 148 to 155 BPM into sets that refuse to stay in one lane or let the energy dip. Fast transitions and bold selections meet heart-stirring melodies, blending nostalgia with a forward-thinking edge that lifts the crowd higher with every drop. For him, music means emo…",
    "bild": "https://res.eventfrog.net/270108-davyboi-socials-eventfrog-64P1BL44.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/davyboi-basel-7533848951381851090.html",
@@ -1916,6 +1978,7 @@
    "abgesagt": false,
    "veranstalter": "House Basel",
    "rubrik": "House & Techno",
+   "festival": false,
    "beschreibung": "HOUSE BASEL welcomes you back to the most exclusive house music event in Basel for an unforgetable night in the sky... LOIQUE B2B CIEL KONST B2B JIMMY MYRON 18+ Physical ID ( No ID, No Entry ) Smart Casual 22:00 - Late",
    "bild": "https://res.eventfrog.net/screenshot-2026-11-29-at-20-58-49-NE3S39H0.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/house-basel-basel-7532904020052050887.html",
@@ -1945,6 +2008,7 @@
    "abgesagt": false,
    "veranstalter": "Kaufleuten Club",
    "rubrik": "Electronic & EDM",
+   "festival": false,
    "beschreibung": "Flashback in die 2000er – einer Zeit, in der R’n’B die Clubs dominierte, House- und Electro-Beats explodierten und Hip-Hop endgültig die Massen eroberte. Hyper 2000 bringt euch den unverkennbaren Sound einer Ära, die zwischen futuristischen MySpace-Träumen und XXL-Gürtelschnallen alles war – ausser langweilig. Unsere DJs feuern ein Hitfeuerwerk ab: Von Timbaland bis The Black Eyed Peas, von David…",
    "bild": "https://res.eventfrog.net/hyper-2000-1-L6R8XZQ6.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/hyper-2000-zuerich-7538582225081641091.html",
@@ -1974,8 +2038,9 @@
    "abgesagt": false,
    "veranstalter": "Mosaik Events GmbH",
    "rubrik": "House & Techno",
+   "festival": false,
    "beschreibung": "TRUST THE RAVE x KATER KARLO New year. New energy. Same love for electronic music. Am Freitag, 8. Januar, übernimmt Trust the Rave den Dancefloor im Kater Karlo Superfast. Der Berner Verein steht für elektronische Musikkultur, eine offene Community und die gemeinsame Leidenschaft für Techno und Trance. Mit treibenden Beats, hypnotischen Sounds und pulsierenden Basslines starten wir gemeinsam ins…",
-   "bild": "https://res.eventfrog.net/kater-karlo-partyhalter-I99CTO5P.webp",
+   "bild": "https://res.eventfrog.net/trust-the-rave-16x9-AFNPV2W6.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/trust-the-rave-im-kater-karlo-bern-7536464597533900342.html",
    "in_ausgabe": true,
    "neu_seit_gestern": false
@@ -2186,7 +2251,7 @@
   },
   {
    "ef_id": "7533120220681998470",
-   "name": "HYPNOREX & FABULUS",
+   "name": "HYPNOREX & FABULUS x CLUB NENA – FUCK OFF DRY JANUARY",
    "datum": "2027-01-09",
    "start": "22:00",
    "ende": "05:00",
@@ -2207,11 +2272,12 @@
    "abgesagt": false,
    "veranstalter": "Tape AG / Sous Soul",
    "rubrik": "House & Techno",
+   "festival": false,
    "beschreibung": "Berlin trifft Zürich – Deep Grooves, House & Techno HYPNOREX ist seit 1991 als DJ unterwegs und seit 25 Jahren tief in der Berliner Clubkultur verwurzelt. Er spielt regelmässig in Clubs wie ://about blank, Sisyphos und Kater und ist Resident der Nation of Gondwana als Teil der Sportbrigade Sparwasser. Seine musikalische Reise führte ihn durch ganz Deutschland, die Schweiz, Schweden, Polen etc. –…",
    "bild": "https://res.eventfrog.net/zweigeteilte-portrats-mit-schallplat-ZM40IDRV.webp",
-   "link": "https://eventfrog.ch/de/p/partys/house-techno/hypnorex-fabulus-bern-7533120220681998470.html",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/hypnorex-fabulus-x-club-nena-fuck-off-dry-january-bern-7533120220681998470.html",
    "in_ausgabe": true,
-   "neu_seit_gestern": false
+   "neu_seit_gestern": true
   },
   {
    "ef_id": "7528883957066148329",
@@ -2358,7 +2424,7 @@
    "bild": "https://res.eventfrog.net/opening-2027-1920x1080-new-TT66YNCY.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/opening-2027-w-vendex-luciid-rikhter-zuerich-7541495795016573914.html",
    "in_ausgabe": true,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7536155792069642707",
@@ -2533,7 +2599,7 @@
    "bild": "https://res.eventfrog.net/thumbnail-5I47APVE.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/buzz-boutique-b2b-laume-bern-7541134424995317364.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7541093240218376796",
@@ -2680,7 +2746,7 @@
    "bild": "https://res.eventfrog.net/kater-karlo-partyhalter-C6UDFGOP.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/mosaik-night-dave-aeby-poetry-of-waves-bern-7541493350404222636.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7531635969759403459",
@@ -3058,7 +3124,7 @@
    "bild": "https://res.eventfrog.net/260116-hyperdrive-socials-eventfrog-N3LUJOOD.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/dj-hyperdrive-yasmin-regisford-ktk-basel-7541418460305215815.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7521222338550987548",
@@ -3350,7 +3416,7 @@
    "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541447141148888126.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7513674177162776003",
@@ -3616,6 +3682,36 @@
    "neu_seit_gestern": false
   },
   {
+   "ef_id": "7541165803682437536",
+   "name": "MINUIT",
+   "datum": "2027-01-23",
+   "start": "23:00",
+   "ende": "04:00",
+   "ende_datum": "2027-01-24",
+   "location": "Club Bellevue",
+   "adresse": "Freieckgasse 9",
+   "plz": "8001",
+   "ort": "Zürich",
+   "land": "CH",
+   "lat": 47.3675037,
+   "lon": 8.5460034,
+   "preis_min": 10.0,
+   "preis_max": 29.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-12-22T16:48:42+01:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "CLUB BELLEVUE",
+   "rubrik": "Electronic & EDM",
+   "festival": false,
+   "beschreibung": "MINUIT – AFRO HOUSE INTO TECH HOUSE Samstag, 23. Januar 2027 | 23:00–04:00 Uhr Wenn die Nacht beginnt, übernimmt der Rhythmus. MINUIT nimmt dich mit von warmen Afro-House-Grooves und hypnotischen Percussions zu druckvollen Tech-House-Beats. Der Sound entwickelt sich mit der Nacht – die Bässe werden kräftiger, die Energie steigt und der Dancefloor bleibt in Bewegung. Eine dekorierte Location schaf…",
+   "bild": "https://res.eventfrog.net/efprint32-bmp-BD5SF8SN.webp",
+   "link": "https://eventfrog.ch/de/p/partys/electronic-edm/minuit-zuerich-7541165803682437536.html",
+   "in_ausgabe": false,
+   "neu_seit_gestern": true
+  },
+  {
    "ef_id": "7524595242659520210",
    "name": "PTechno 2nd anniversary: Schranz Storm",
    "datum": "2027-01-23",
@@ -3672,7 +3768,7 @@
    "bild": "https://res.eventfrog.net/eventfrog-784x479-0HS73KN0.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/renaissance-neuenburg-7541514479638449335.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7526922786041778931",
@@ -3852,7 +3948,7 @@
   },
   {
    "ef_id": "7532094840634396268",
-   "name": "Elysia Chlär & Friends",
+   "name": "Elysia Freitag 29. Januar",
    "datum": "2027-01-29",
    "start": "23:00",
    "ende": "10:00",
@@ -3865,7 +3961,7 @@
    "lat": 47.5316981,
    "lon": 7.6074627,
    "preis_min": 25.0,
-   "preis_max": 35.0,
+   "preis_max": 25.0,
    "waehrung": "CHF",
    "gratis": false,
    "vorverkauf_ab": "2026-11-27T16:06:12+01:00",
@@ -3873,11 +3969,12 @@
    "abgesagt": false,
    "veranstalter": "bcs club ag",
    "rubrik": "House & Techno",
+   "festival": false,
    "beschreibung": "Wir sind überglücklich, dass es mit Chlär nun doch noch geklappt hat. Im Februar 26 hat ein Eisregen die Flugplätze in und um Berlin ausser Betrieb gesetzt... wir mussten uns damals mit Freddy K und Colin Benders begnügen.... Wir präsentieren Elysia also durchaus standesgemäss der clubnacht bs. Clubbummlern mit entsprechenden Tickets wird demzufolge ebenfalls Eintritt gewährt. Sofern es noch Plat…",
-   "bild": "https://res.eventfrog.net/eventfrog-29-01-27-frost-2x-W37MHVX6.webp",
-   "link": "https://eventfrog.ch/de/p/partys/house-techno/elysia-chlaer-friends-muenchenstein-7532094840634396268.html",
+   "bild": "https://res.eventfrog.net/29-01-27-eventfrog-ohne-titel-AENPDQXZ.webp",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/elysia-freitag-29-januar-muenchenstein-7532094840634396268.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": false
+   "neu_seit_gestern": true
   },
   {
    "ef_id": "7541163475252304663",
@@ -3907,7 +4004,7 @@
    "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541163475252304663.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7514070772639375004",
@@ -4259,7 +4356,7 @@
    "bild": "https://res.eventfrog.net/30-01-27-eventfrog-video-mit-3-floor-9SDDER3D.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/elysia-3-floors-samstag-30-januar-muenchenstein-7541594261847829938.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7523668672767902636",
@@ -4667,7 +4764,7 @@
    "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541163735785697491.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7527890722801879912",
@@ -4726,7 +4823,7 @@
    "bild": "https://res.eventfrog.net/screenshot-2026-12-23-at-15-55-37-X8154AY3.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/nachti-x-kauz-zuerich-7541532308425173097.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7530613693085658700",
@@ -5046,7 +5143,7 @@
    "bild": "https://res.eventfrog.net/volare2027-GTK8FAV0.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/volare-la-notte-italiana-a-bienne-biel-7541276975123399660.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7520587254785392545",
@@ -5105,7 +5202,7 @@
    "bild": "https://res.eventfrog.net/270206-fritzkalkbrenner-socials-even-FFDDFT1Q.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/fritz-kalkbrenner-basel-7541467230929741548.html",
    "in_ausgabe": true,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7541165961564434830",
@@ -5135,7 +5232,7 @@
    "bild": "https://res.eventfrog.net/efprint24-bmp-JTDHFONY.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/gamper-dadoni-zuerich-7541165961564434830.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7536456507111542507",
@@ -5194,7 +5291,7 @@
    "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541163821525661986.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7536712713218571002",
@@ -5253,7 +5350,7 @@
    "bild": "https://res.eventfrog.net/efprint21-bmp-V0VJMHM2.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/spoiler-zuerich-7541448144728367457.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7523787749247206759",
@@ -5399,7 +5496,7 @@
    "bild": "https://res.eventfrog.net/ef20print-XVL54WST.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/tschau-laebe-zuerich-7541166073707543907.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7536471652692918438",
@@ -5516,7 +5613,7 @@
    "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541447239928945080.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7533587203399632995",
@@ -5604,7 +5701,7 @@
    "bild": "https://res.eventfrog.net/efprint17-bmp-2741NHL3.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/house-ab-40-zuerich-7541166984127329644.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7535982531713183285",
@@ -5663,7 +5760,7 @@
    "bild": "https://res.eventfrog.net/eventfrog-banner-GA3Y544P.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/techno-in-base-luzern-7540815916105244090.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7537840782050341928",
@@ -5810,7 +5907,7 @@
    "bild": "https://res.eventfrog.net/proposal-poster-ig-kiosk-W1OKW935.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/xtatic-dance-rave-luzern-7541154504835642823.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7529491482132133551",
@@ -5869,7 +5966,7 @@
    "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541447317049620302.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7537171357198477973",
@@ -6161,7 +6258,7 @@
    "bild": "https://res.eventfrog.net/ff9059ec19b1c0a29197094896fa66e4-ff5-GW7X81PY.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/utope-all-night-long-zuerich-7541166207791057500.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7541545400810910717",
@@ -6190,6 +6287,36 @@
    "beschreibung": "🪩 Unter Freunden. Mitten in Freundinnen. Sa, 27.2.27 | 23:00 - 03h30 - Kellerkind - Luca de Grandis - Aleno - Basko (Bday-Bash) Marco und Luca bringen diesmal zwei ganz besondere Gäste mit: Back2Back Aleno und Geburtstagskind Basko. Eine Kombination, die für ordentlich Dampf im Kessel sorgen dürfte. Dass Kellerkind und de Grandis mit ihrem Label seit Jahren für volle Tanzflächen sorgen, überrasch…",
    "bild": "https://res.eventfrog.net/kater-karlo-partyhalter-T1Q7LS38.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/unter-freunden-ofc-lagoon-afterparty-bern-7541545400810910717.html",
+   "in_ausgabe": false,
+   "neu_seit_gestern": false
+  },
+  {
+   "ef_id": "7542175111924732018",
+   "name": "Afterwork Trance März",
+   "datum": "2027-03-05",
+   "start": "19:00",
+   "ende": "02:00",
+   "ende_datum": "2027-03-06",
+   "location": "TAN-Z TanzBar Zofingen",
+   "adresse": "Untere Brühlstrasse 9",
+   "plz": "4800",
+   "ort": "Zofingen",
+   "land": "CH",
+   "lat": 47.290261,
+   "lon": 7.9357868,
+   "preis_min": 10.0,
+   "preis_max": 10.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-12-25T12:05:07+01:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "Patrick Mathez",
+   "rubrik": "Trance & Ambient",
+   "festival": false,
+   "beschreibung": "«Ich chum nur uf eis.» Und plötzlich ist es zwei Uhr morgens. 💙 Die Afterwork Trance ist zurück! Am Freitag, 5. März 2027, feiern wir gemeinsam die erste Ausgabe des neuen Jahres in der Tanzbar Zofingen. Lass die Arbeitswoche hinter dir, schnapp dir deine Freunde und tauche ein in die Welt des Trance. Von emotionalen Melodien über energiegeladenen Uplifting Trance bis hin zu unvergesslichen Tranc…",
+   "bild": "https://res.eventfrog.net/afterwork-trance-eventfrog-05-03-202-K2BT7HET.webp",
+   "link": "https://eventfrog.ch/de/p/partys/trance-ambient/afterwork-trance-maerz-zofingen-7542175111924732018.html",
    "in_ausgabe": false,
    "neu_seit_gestern": true
   },
@@ -6250,7 +6377,7 @@
    "bild": "https://res.eventfrog.net/60e56f67b15075f61fdca8f7bfe5dfd1-5ae-Q5IYYTP5.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/kellerroom-endless-party-zuerich-7541166337856427786.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7536407006439025867",
@@ -6280,6 +6407,36 @@
    "link": "https://eventfrog.ch/de/p/partys/house-techno/schranz-nacht-w-nachtigaller-in-furcht-zuerich-7536407006439025867.html",
    "in_ausgabe": true,
    "neu_seit_gestern": false
+  },
+  {
+   "ef_id": "7541447369574897507",
+   "name": "AFTERPARTY – House im Kreis 1",
+   "datum": "2027-03-06",
+   "start": "02:00",
+   "ende": "05:00",
+   "ende_datum": "2027-03-06",
+   "location": "Club Bellevue",
+   "adresse": "Freieckgasse 9",
+   "plz": "8001",
+   "ort": "Zürich",
+   "land": "CH",
+   "lat": 47.3675037,
+   "lon": 8.5460034,
+   "preis_min": 15.0,
+   "preis_max": 15.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-12-23T11:19:30+01:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "CLUB BELLEVUE",
+   "rubrik": "House & Techno",
+   "festival": false,
+   "beschreibung": "THE AFTERPARTY – House bis 05:00 direkt am Bellevue Freitagnacht, 02:00 Uhr. Im Club Bellevue drehen wir den House auf. Wer kennt’s? Auf der Party läuft der letzte Track, aber du und deine Leute habt noch lange keine Lust, nach Hause zu gehen. Genau für diesen Moment gibt’s THE AFTERPARTY. Mitten im Kreis 1 geht die Nacht weiter – direkt am Bellevue, auf dem Dancefloor und mit House bis fünf Uhr…",
+   "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541447369574897507.html",
+   "in_ausgabe": false,
+   "neu_seit_gestern": true
   },
   {
    "ef_id": "7494712592520226101",
@@ -6338,7 +6495,7 @@
    "bild": "https://res.eventfrog.net/6f38f06d7ae0ba8e2f5cdf10e7f815bd-4cd-PF6HX718.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/dance-du-soleil-zuerich-7541165488799242409.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7533644777218150978",
@@ -6368,6 +6525,36 @@
    "link": "https://eventfrog.ch/de/p/partys/house-techno/big-boss-the-birthday-experience-32nd-birthday-bellinzona-7533644777218150978.html",
    "in_ausgabe": false,
    "neu_seit_gestern": false
+  },
+  {
+   "ef_id": "7541912505322347578",
+   "name": "WHITE WOLF infinity",
+   "datum": "2027-03-06",
+   "start": "20:00",
+   "ende": "09:00",
+   "ende_datum": "2027-03-07",
+   "location": "Zinkbad",
+   "adresse": "Geerenweg 2",
+   "plz": "8048",
+   "ort": "Zürich",
+   "land": "CH",
+   "lat": 47.3934059,
+   "lon": 8.489971200000001,
+   "preis_min": 20.0,
+   "preis_max": 20.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-12-24T18:13:51+01:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "MOVE infinity GmbH Events",
+   "rubrik": "House & Techno",
+   "festival": false,
+   "beschreibung": "Schnapp dir dein Blind Ticket nur für kurze Zeit ! Ein fulminantes Line Up wartet auf dich ;-) See You Soon ...",
+   "bild": "https://res.eventfrog.net/production_res_public/party-house-techno-HTMIOXRF-KRDRAL51.webp?_=1783397243000",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/white-wolf-infinity-zuerich-7541912505322347578.html",
+   "in_ausgabe": false,
+   "neu_seit_gestern": true
   },
   {
    "ef_id": "7526673347142265704",
@@ -6484,7 +6671,7 @@
    "bild": "https://res.eventfrog.net/efprint10-bmp-ZDJ7HKYT.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/unexpcd-zuerich-7541166468517389989.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7541404843706971238",
@@ -6514,7 +6701,7 @@
    "bild": "https://res.eventfrog.net/kala-studio-kopie-HD0FEJGB.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/kalabrese-bern-7541404843706971238.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7541447423031309260",
@@ -6544,7 +6731,7 @@
    "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541447423031309260.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7496169168766556794",
@@ -6632,7 +6819,7 @@
    "bild": "https://res.eventfrog.net/efprint8-bmp-MJ7CHUQT.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/daytrance-zuerich-7541166838207483841.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7536474176942517223",
@@ -6662,6 +6849,36 @@
    "link": "https://eventfrog.ch/de/p/partys/house-techno/dancing-strangers-labelparty-bern-7536474176942517223.html",
    "in_ausgabe": false,
    "neu_seit_gestern": false
+  },
+  {
+   "ef_id": "7541166582224973868",
+   "name": "GROOVE STATION",
+   "datum": "2027-03-13",
+   "start": "23:00",
+   "ende": "04:00",
+   "ende_datum": "2027-03-14",
+   "location": "Club Bellevue",
+   "adresse": "Freieckgasse 9",
+   "plz": "8001",
+   "ort": "Zürich",
+   "land": "CH",
+   "lat": 47.3675037,
+   "lon": 8.5460034,
+   "preis_min": 10.0,
+   "preis_max": 29.0,
+   "waehrung": "CHF",
+   "gratis": false,
+   "vorverkauf_ab": "2026-12-23T11:21:13+01:00",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "CLUB BELLEVUE",
+   "rubrik": "Electronic & EDM",
+   "festival": false,
+   "beschreibung": "GROOVE STATION Beyond the noise. A place where rhythm becomes connection and every set adds another chapter to the night. A carefully curated night for those who come for the music, the people and the atmosphere. No expectations. No boundaries. Just carefully selected music, beautiful people and moments that stay with you long after the last track fades away. Good music finds good people. Limited…",
+   "bild": "https://res.eventfrog.net/efprint7-bmp-RSYROPIR.webp",
+   "link": "https://eventfrog.ch/de/p/partys/electronic-edm/groove-station-zuerich-7541166582224973868.html",
+   "in_ausgabe": false,
+   "neu_seit_gestern": true
   },
   {
    "ef_id": "7522685575423329381",
@@ -6778,7 +6995,7 @@
    "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541447514886508853.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7533918045292495520",
@@ -6924,7 +7141,7 @@
    "bild": "https://res.eventfrog.net/efprint3-bmp-2KG45MS4.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/private-fiction-zuerich-7541164811062609548.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7531411502936418686",
@@ -6983,7 +7200,7 @@
    "bild": "https://res.eventfrog.net/16-9-Z8EPU45D.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/karfreitag-warehouse-rave-zuerich-7541498478662308127.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7519434192549059549",
@@ -7042,7 +7259,7 @@
    "bild": "https://res.eventfrog.net/066293112ea8995680484ca86dd7ac29-7c0-WZX4UB5W.webp",
    "link": "https://eventfrog.ch/de/p/partys/electronic-edm/shikki-mikki-comeback-zuerich-7541166713632457008.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7541447570477824551",
@@ -7072,7 +7289,7 @@
    "bild": "https://res.eventfrog.net/the-after-party-facebook-titelbild-VDD0QHJA.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/afterparty-house-im-kreis-1-zuerich-7541447570477824551.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7529526042706328800",
@@ -7247,7 +7464,7 @@
    "bild": "https://res.eventfrog.net/proposal-poster-ig-kiosk-2-HN4OYPDN.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/xtatic-dance-rave-zuerich-7541154205689480691.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7511079799923695951",
@@ -7393,7 +7610,7 @@
    "bild": "https://res.eventfrog.net/volare2027-GTK8FAV0.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/volare-la-notte-italiana-a-bienne-biel-7541278228503117238.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7526598987157093856",
@@ -7539,7 +7756,7 @@
    "bild": "https://res.eventfrog.net/proposal-poster-ig-kiosk-W1OKW935.webp",
    "link": "https://eventfrog.ch/de/p/partys/house-techno/xtatic-dance-rave-luzern-7541154601535326409.html",
    "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7535346635183808289",

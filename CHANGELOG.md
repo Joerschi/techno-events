@@ -1,5 +1,10 @@
 # Changelog – Techno Events
 
+## v1.91.7 – 26.12.2026
+- Wochen-Check (320–1280 px, DE/EN): «🎧 Reinhören» überlappte bei Karten ohne Line-up die Adresse, jetzt mit Abstand.
+- «🙋 Ich bin dabei» mit gut lesbarer Schrift (vorher 9 px auf schmalen Handys).
+- Schmale Handys (bis 360 px): Datum auf der Karte wird nicht mehr vom Equalizer überdeckt bzw. abgeschnitten (Equalizer dort ausgeblendet, auch «Donnerstag, 31. Dezember» passt), «↕ Fahrt» im Filter und «🎟 Tickets» im Ausblick passen in ihre Knöpfe.
+
 ## v1.91.6 – 22.12.2026
 - Radio in Microsoft Edge: Ein Fehler in Edge 159.0.4402.72 lässt Live-MP3 erst nach 40–60 Sekunden starten. Die App lädt den Stream in Edge jetzt selbst und umgeht das. Ausnahme «4 To The Floor» (NTS): Der Sender erlaubt diesen Weg nicht, dort zeigt das Display «Edge braucht ca. 1 Min.» und die App wartet entsprechend länger.
 - Andere Browser und die Android-App laufen unverändert.

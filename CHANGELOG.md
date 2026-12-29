@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.94.0 – 29.12.2026
+- PC und Tablet quer: Eine Spalte wie am Handy, in der Mitte. So ist die Reihenfolge überall gleich (Countdown, Favoriten, Top 3, Wochenende, Ausblick). Ersetzt die zwei Spalten aus v1.93.0.
+
 ## v1.93.0 – 29.12.2026
 - PC und Tablet quer: Die Partys stehen jetzt in zeitlicher Reihenfolge. Bisher lag der «Ausblick» (z. B. Januar) links neben dem Wochenende (z. B. 31. Dezember), das Spätere also vor dem Früheren. Neu: links eine schmale Spalte mit Countdown, Favoriten und Top 3, rechts das Wochenende und darunter der Ausblick.
 - Ab 1180 px Breite stehen zwei Karten nebeneinander, gelesen von links nach rechts und dann Zeile für Zeile. Am Handy ändert sich nichts.

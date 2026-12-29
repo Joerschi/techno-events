@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.9 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.10 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -195,7 +195,7 @@
   /* zweite Reihe = Städte im gewählten Land: kleiner, aktiv nur orange umrandet */
   .region .region-staedte button { padding: 6px 2px; font-size: clamp(11px, 3.1vw, 13px) !important; border-style: dashed; }
   .region .region-staedte button.on { background: rgba(255,106,0,.14); color: var(--orange); border-style: solid; border-color: var(--orange); box-shadow: 0 0 8px rgba(255,106,0,.45); }
-  .chip.klein { padding: 5px 9px; font-size: .8rem; cursor: default; }
+  .chip.klein { padding: 5px 9px; font-size: .8rem; cursor: default; max-width: 100%; white-space: normal; }   /* lange Preise brechen um statt abgeschnitten zu werden */
 
   /* ---------- Event-Karten ---------- */
   .karte { position: relative; background: var(--panel); border: 1px solid var(--line); padding: 16px 16px 14px 20px; margin-bottom: 14px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); animation: rein .4s ease-out both; }
@@ -1032,7 +1032,7 @@
   .stempel small { display: block; font: 700 .7rem "Space Mono", monospace; letter-spacing: .1em; }
   /* 5) Tonight-Modus */
   .tonight { position: relative; margin: 16px 0 6px; padding: 20px 18px 18px; border: 2px solid var(--orange); background: linear-gradient(160deg, rgba(255,106,0,.22), rgba(255,16,240,.12) 60%, rgba(0,0,0,.6)); box-shadow: 0 0 10px var(--orange), 0 0 34px rgba(255,106,0,.45), inset 0 0 30px rgba(255,106,0,.18); overflow: hidden; }
-  .filter .reihe.tag-reihe { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .filter .reihe.tag-reihe { display: grid !important; grid-template-columns: repeat(var(--spalten, 5), minmax(0, 1fr)) minmax(58px, 1fr); gap: 6px; } @media (max-width: 340px) { .filter .reihe.tag-reihe { gap: 3px; } }
   .filter .reihe.tag-reihe .chip { margin: 0 !important; width: 100%; text-align: center; padding-left: 2px; padding-right: 2px; }
   .filter > .reihe:nth-child(1) .chip.sort, .filter .reihe.tag-reihe .chip.sort { grid-column: auto; }
   /* ---- Lebende App: Tageszeit, Wochenend-Rhythmus, Jahreszeit ---- */
@@ -1565,7 +1565,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.0.9<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.0.10<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1662,7 +1662,7 @@ const DICT = {
   "Quellen: Resident Advisor, Eventfrog, technoairlines, Guidle, zuri.net, luzern.com, Club-Websites. Instagram/Facebook nicht einsehbar.": "Sources: Resident Advisor, Eventfrog, technoairlines, Guidle, zuri.net, luzern.com, club websites. Instagram/Facebook not accessible.",
   "📅 öffnet Google Kalender · 📍 öffnet Google Maps · 💬 fragt die Crew per WhatsApp · 🙋 sagt der Crew per WhatsApp zu.": "📅 opens your calendar · 📍 opens Google Maps · 💬 asks your crew on WhatsApp · 🙋 tells your crew you're in.",
   "Abspielen": "Play", "Lautstärke": "Volume", "Ausblenden": "Hide", "Nächster Sender": "Next station", "Schliessen": "Close", "Sound an/aus": "Sound on/off", "Startort wechseln": "Change start location",
-  "Alle": "All", "Fr": "Fri", "Sa": "Sat", "So": "Sun", "Schweiz": "Switzerland", "München": "Munich", "Rhein-Main": "Rhine-Main", "Deutschland": "Germany", "Merken": "Save", "Nur gemerkte Events": "Saved events only",
+  "Alle": "All", "Mo": "Mon", "Di": "Tue", "Mi": "Wed", "Do": "Thu", "Fr": "Fri", "➕ Event fehlt?": "➕ Party missing?", "💾 Sichern / Zurückholen": "💾 Save / Restore", "Sa": "Sat", "So": "Sun", "Schweiz": "Switzerland", "München": "Munich", "Rhein-Main": "Rhine-Main", "Deutschland": "Germany", "Merken": "Save", "Nur gemerkte Events": "Saved events only",
   "Genre & Stadt": "Genre & city", "Sound": "Sound", "Stadt": "City", "Meine DJs": "My DJs", "alle": "all", "Kalender": "Calendar", "Navi": "Navi", "Crew": "Crew", "Tickets": "Tickets", "Ticket": "Ticket",
   "🎧 Reinhören": "🎧 Listen", "🙋 Ich bin dabei": "🙋 I'm in", "Zusage zurückziehen": "Withdraw", "🚗 Ich fahre": "🚗 I'm driving", "🙋 Suche Mitfahrt": "🙋 Need a ride", "🙋 Suche Mitfahrt ✓": "🙋 Need a ride ✓",
   "Keine Events mit diesen Filtern – grösseren Umkreis wählen?": "No events with these filters – try a bigger radius?",
@@ -3638,7 +3638,7 @@ function halloZeigen() {
   if (!cl) { cl = el("button", "crew-live-kopf"); cl.id = "crew-live-kopf"; cl.type = "button"; ct.after(cl); }
   const lv = crew.code ? crewLive().filter(l => l.ich !== ichHash) : [];
   cl.hidden = !lv.length; cl.textContent = lv.length ? "🔴 LIVE: " + lv.map(l => `${l.name} @ ${l.ev.club || l.ev.name}`).join(" · ") : "";
-  cl.onclick = () => { const k = lv[0] && document.querySelector(`.karte[data-key="${CSS.escape(lv[0].key)}"], .ticket[data-key="${CSS.escape(lv[0].key)}"]`); if (k) k.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  cl.onclick = () => { if (lv[0]) karteZeigen(lv[0].key); };
 }
 
 // ---- Anreise-Block für Event-Karten ----
@@ -3840,7 +3840,7 @@ async function karteZeigen() {
           const z = el("div", "ki-zeile");
           const t = el("div", "ki-text"); t.append(el("b", "", x.name), el("small", "", `${laeuftJetzt(x) ? "● " + (EN ? "on now" : "läuft") + " · " : ""}${kurzDatum(x)} ${x.start || ""} · ${[x.club, x.stadt].filter(Boolean).join(", ")}`));
           const zk = el("button", "", "↓"); zk.type = "button"; zk.title = EN ? "Show card" : "Zur Karte";
-          zk.onclick = () => { schliessen(); filter.we = weKey(x); filter.tag = "Alle"; filterZeigen(); listeZeigen(); setTimeout(() => { const k = document.querySelector(`.karte[data-key="${CSS.escape(evKey(x))}"]`); if (k) k.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80); };
+          zk.onclick = () => { schliessen(); setTimeout(() => karteZeigen(evKey(x)), 80); };
           z.append(t, zk, link("", x.navi || `https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}`, "➡️")); info.append(z);
         }
         info.classList.add("offen");
@@ -3896,7 +3896,7 @@ function weiterZeile(x, p) {
   m.append(el("small", "", `${[e.club, e.stadt].filter(Boolean).join(", ")} · ${wann} · ${x.d < 1 ? "<1" : Math.round(x.d)} km`));
   z.append(m);
   const hin = link("w-hin", e.navi || `https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}`, x.d < 1.5 ? "🚶" : "➡️"); z.append(hin);
-  m.onclick = () => { const k = document.querySelector(`.karte[data-key="${CSS.escape(evKey(e))}"]`); if (k) k.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  m.onclick = () => karteZeigen(evKey(e));
   return z;
 }
 function weiterBox(p, kompakt) {
@@ -4125,15 +4125,30 @@ function allesNeuZeichnenJetzt() {
   document.body.classList.toggle("ohne-ampel", !startBeiBasis()); partyBannerZeigen(); ticketsZeigen(); topZeigen(); filterZeigen(); listeZeigen(); ausblickZeigen(); }
 let stillerStart = false;
 // Menü: Weite Wege nicht durch alle Partys rasen. Direkt in die Nähe springen und nur das letzte Stück gleiten, dann leuchtet der Titel kurz auf.
-function springeZu(id) {
-  const ziel = document.getElementById(id);
+function springeZu(id, block = "start") {   // id oder Element
+  const ziel = typeof id === "string" ? document.getElementById(id) : id;
   if (!ziel) return;
   const rand = parseFloat(getComputedStyle(ziel).scrollMarginTop) || 0, weg = ziel.getBoundingClientRect().top - rand, h = window.innerHeight;
   if (Math.abs(weg) > h * 1.5) window.scrollTo({ top: window.scrollY + weg - Math.sign(weg) * h * .35, behavior: "instant" });
   const sanft = !document.body.classList.contains("ruhig") && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  ziel.scrollIntoView({ behavior: sanft ? "smooth" : "instant", block: "start" });
+  ziel.scrollIntoView({ behavior: sanft ? "smooth" : "instant", block });
   const titel = ziel.classList.contains("label") ? ziel : null;
   if (titel) { titel.classList.remove("angekommen"); void titel.offsetWidth; titel.classList.add("angekommen"); setTimeout(() => titel.classList.remove("angekommen"), 2200); }
+}
+// Zur Karte einer Party springen, auch wenn sie an einem anderen Weekend liegt oder ein Filter sie gerade ausblendet.
+// (Seit alle Weekends wählbar sind, steht immer nur eines in der Liste. Geteilte Links, Top 3 usw. müssen darum zuerst umschalten.)
+function karteZeigen(key, klasse = "fokus", ms = 3200) {
+  const finden = () => document.querySelector(`#ticket-liste .ticket[data-key="${CSS.escape(key)}"]`) || document.querySelector(`#event-liste [data-key="${CSS.escape(key)}"]`);
+  let k = finden();
+  if (!k) {
+    const ev = wePool().find(e => evKey(e) === key); if (!ev) return false;
+    Object.assign(filter, { jetzt: false, we: weKey(ev), tag: "Alle", km: !standort.aktiv || luftlinie(ev) <= filter.km ? filter.km : 999, genre: "Alle", stadt: "Alle", merk: false, djs: false, festival: false });
+    spaeterOffen = false; suchText = ""; const s = document.getElementById("suche"); if (s) s.value = ""; document.getElementById("suche-weg").hidden = true;
+    filterZeigen(); listeZeigen(); k = finden(); if (!k) return false;
+  }
+  springeZu(k, "center");
+  k.classList.add(klasse); setTimeout(() => k.classList.remove(klasse), ms);
+  return true;
 }
 document.querySelectorAll('.nav a[href^="#"]:not(#standort-btn)').forEach(a => a.addEventListener("click", e => {
   e.preventDefault();
@@ -4591,7 +4606,7 @@ function dropPruefen() {
   vibrieren(30);
   if (rest === 1) setTimeout(() => {
     if (!dropBox) return;
-    dropBox.className = "mitternacht boom"; dropBox.innerHTML = ""; dropBox.append(el("b", "", silvester ? "🎆 2027!" : "DROP!"));
+    dropBox.className = "mitternacht boom"; dropBox.innerHTML = ""; dropBox.append(el("b", "", silvester ? `🎆 ${d.getFullYear() + 1}!` : "DROP!"));
     vibrieren([80, 40, 80, 40, 200]); kick(1.5);
     if (document.body.classList.contains("beat")) { szeneSetzen("blinder"); clearTimeout(szeneTimer); szeneTimer = setTimeout(szeneWeiter, 2 * TAKT); }
     setTimeout(() => { if (dropBox) { dropBox.remove(); dropBox = null; } }, 1300);
@@ -4653,7 +4668,8 @@ function partyBannerZeigen() {
   if (!b) { b = el("div", "party-banner"); b.id = "party-banner"; if (anker) anker.after(b); else return; }
   b.textContent = "";
   const d = new Date(), wt = d.getDay(), h = d.getHours();
-  const nacht = ((wt === 5 || wt === 6) && h >= 18) || ((wt === 6 || wt === 0) && h < 4);
+  const silvester = (d.getMonth() === 11 && d.getDate() === 31 && h >= 18) || (d.getMonth() === 0 && d.getDate() === 1 && h < 4);   // Partynacht, egal welcher Wochentag
+  const nacht = silvester || ((wt === 5 || wt === 6) && h >= 18) || ((wt === 6 || wt === 0) && h < 4);
   const tipp = nacht ? heuteNachtEvent() : null, ev = tipp && tipp.ev;
   if (ev) {
     b.append(el("div", "pb-titel", tipp.grund ? (EN ? "🌙 TIP FOR TONIGHT" : "🌙 TIPP FÜR HEUTE NACHT") : "🌙 HEUTE NACHT"));
@@ -4666,7 +4682,7 @@ function partyBannerZeigen() {
     const da = el("button", "", zusagen.has(evKey(ev)) ? "✓ DABEI" : "🙋 ICH BIN DABEI"); da.type = "button";
     da.onclick = () => { if (!zusagen.has(evKey(ev))) zusageStarten(ev); };
     const hin = el("button", "zweit", "🎟 ZUR PARTY"); hin.type = "button";
-    hin.onclick = () => { const kk = document.querySelector(`[data-key="${CSS.escape(evKey(ev))}"]`); if (kk) { kk.scrollIntoView({ behavior: "smooth", block: "center" }); kk.classList.add("fokus"); setTimeout(() => kk.classList.remove("fokus"), 3200); } };
+    hin.onclick = () => karteZeigen(evKey(ev));
     k.append(da, hin); b.append(k); b.hidden = false; return;
   }
   // Countdown bis Freitag 20 Uhr (Mo–Fr), am Weekend tagsüber ein Party-Spruch
@@ -4719,6 +4735,9 @@ function konfetti() {
 // ======================= CROWD, CO₂, MEIN MOMENT =======================
 // Die Crowd wird Bild für Bild auf eine Zeichenfläche gemalt (statt zwei starrer Reihen): Jede Person hat eigene Moves, Grösse,
 // Frisur und Taktgefühl. Der Lichtrand liest die echte Helligkeit der Lichtshow ab – ist es dunkel, verschwindet er fast.
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {   // ältere Handys (vor iOS 16 / Chrome 99)
+  r = Math.min(+r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath();
+};
 (function crowdBauen() {
   const HOEHE = 176, c = el("div", "crowd"), cv = document.createElement("canvas"), g = cv.getContext("2d");
   cv.setAttribute("aria-hidden", "true"); c.append(cv); document.body.append(c);
@@ -4756,9 +4775,10 @@ function konfetti() {
 
   let leute = [], B = 0, dpr = 1, schlag = 0, zuletzt = 0, laeuft = false, licht = 0, dunkelSeit = 0, dropSeit = -99, alteSzene = null;
   const lichtEl = () => document.querySelector(".licht-raum"), showEl = () => document.querySelector(".lichtshow");
+  const schaerfe = () => Math.min(devicePixelRatio || 1, document.body.classList.contains("leicht") ? 1 : 2);
+  function flaeche() { dpr = schaerfe(); cv.width = Math.round(B * dpr); cv.height = Math.round(HOEHE * dpr); }
   function aufstellen() {
-    B = innerWidth; dpr = Math.min(devicePixelRatio || 1, document.body.classList.contains("leicht") ? 1 : 2);
-    cv.width = Math.round(B * dpr); cv.height = HOEHE * dpr; leute = [];
+    B = innerWidth; flaeche(); leute = [];
     for (const vorn of [false, true]) {
       const abstand = vorn ? 62 : 46;
       for (let x = -10 + Math.random() * 20; x < B + 30; x += abstand * (.8 + Math.random() * .45)) {
@@ -4838,7 +4858,7 @@ function konfetti() {
   function bild(t) {
     if (!sichtbar() || ruhig) { laeuft = false; if (sichtbar()) standbild(); return; }
     requestAnimationFrame(bild);
-    if (document.body.classList.contains("leicht") && t - zuletzt < 30) return;   // Spar-Modus: halbe Bildrate
+    if (t - zuletzt < (document.body.classList.contains("leicht") ? 30 : 10)) return;   // Spar-Modus: halbe Bildrate; 120-Hz-Handys: 60 Bilder reichen, spart Akku
     const dt = Math.min(.1, Math.max(0, (t - zuletzt) / 1000)); zuletzt = t; schlag += dt * bpm / 60;
     if (szene !== alteSzene) {
       const drop = alteSzene === "stille";
@@ -4857,6 +4877,7 @@ function konfetti() {
   function los() {
     if (!sichtbar()) return;
     if (B !== innerWidth || !leute.length) aufstellen();
+    else if (dpr !== schaerfe()) flaeche();   // Spar-Modus springt mitten in der Show an: ab dann gröber zeichnen
     if (ruhig) standbild(); else if (!laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(bild); }
   }
   new MutationObserver(los).observe(document.body, { attributes: true, attributeFilter: ["class"] });
@@ -4953,7 +4974,7 @@ function tickerZeigen() {
   const wt = jetzt.getDay(); if (wt >= 1 && wt <= 4) { const t = 5 - wt; teile.push(`⏳ ${tr("NOCH")} ${t} ${tr(t === 1 ? "TAG" : "TAGE")} ${tr("BIS ZUM WEEKEND")}`); }
   if (radio.laeuft) teile.push("📻 ON AIR: " + SENDER[radio.nr].name.toUpperCase());
   if (crew.code && crewInfo.track) teile.push("🎶 " + tr("CREW-TRACK VON") + " " + (crewInfo.track.name || "").toUpperCase());
-  const genres = ["TECHNO", "HARD TECHNO", "MELODIC TECHNO", "PEAK TIME", "MINIMAL", "ACID", "TECH HOUSE", "AFRO HOUSE", "PROGRESSIVE", "INDUSTRIAL", "SCHRANZ", "TRANCE"];
+  const genres = ["TECHNO", "HARD TECHNO", "MELODIC TECHNO", "PEAK TIME", "MINIMAL", "ACID", "TECH HOUSE", "AFRO HOUSE", "PROGRESSIVE", "INDUSTRIAL", "SCHRANZ", "TRANCE", "HOUSE", "DRUM & BASS"];
   for (let i = teile.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [teile[i], teile[j]] = [teile[j], teile[i]]; }   // zufällige Reihenfolge
   const mix = []; teile.forEach((t, i) => { mix.push(t); mix.push(genres[(i * 3) % genres.length], genres[(i * 3 + 1) % genres.length]); });
   if (!mix.length) mix.push(...genres);
@@ -5378,7 +5399,11 @@ function filterZeigen() {
   // Zeile 0: Wochenende wählen (nur wenn die Ausgabe mehrere Wochenenden enthält)
   if (weAktiv()) f.append(weWahl());
   // Zeile 1: Tag + Sortierung
-  const r1 = chipReihe(["Alle", "Fr", "Sa", "So"], "tag"); r1.classList.add("tag-reihe");
+  // «Do» (z. B. Silvester) und andere Wochentage nur, wenn dort wirklich etwas läuft
+  const tagVon = e => e.tag || TAGE[startDatum(e).getDay()], tageDa = new Set(evW.map(tagVon));
+  const tage = ["Alle", ...["Do", "Fr", "Sa", "So", "Mo", "Di", "Mi"].filter(t => tageDa.has(t) || ["Fr", "Sa", "So"].includes(t))];
+  if (!tage.includes(filter.tag)) filter.tag = "Alle";
+  const r1 = chipReihe(tage, "tag"); r1.classList.add("tag-reihe");
   const sort = el("button", "chip sort", filter.sort === "zeit" ? "↕ Fahrt" : "↕ Start");
   sort.onclick = () => { filter.sort = filter.sort === "zeit" ? "start" : "zeit"; filterZeigen(); listeZeigen(); };
   const nMerk = evW.filter(e => merkliste.has(evKey(e))).length;
@@ -5390,7 +5415,7 @@ function filterZeigen() {
     if (!nF) filter.festival = false;
     else { const fc = el("button", "chip" + (filter.festival ? " on" : ""), `🎪 ${nF}`); fc.title = EN ? "Festivals only" : "Nur Festivals";
       fc.onclick = () => { filter.festival = !filter.festival; filterZeigen(); listeZeigen(); }; r1.append(fc); } }
-  r1.append(sort);
+  r1.append(sort); r1.style.setProperty("--spalten", r1.children.length - 1);   // alle Knöpfe in einer Zeile, «↕ Fahrt» bekommt etwas mehr Platz
   const nJetzt = daten.events.filter(e => laeuftJetzt(e)).length;
   if (!nJetzt) filter.jetzt = false;
   else {
@@ -5437,7 +5462,7 @@ function sucheTreffer(e, q) {
 function sucheZeigen(liste) {
   const q = suchText.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(), jetzt = new Date();
   const evs = daten.events.filter(e => endDatum(e) > jetzt && sucheTreffer(e, q)).sort((a, b) => startDatum(a) - startDatum(b));
-  const aus = (daten.ausblick || []).filter(e => sucheTreffer(e, q));
+  const aus = (daten.ausblick || []).filter(e => endDatum(e) > jetzt && sucheTreffer(e, q));
   document.getElementById("we-anzahl").textContent = `${evs.length + aus.length} ${EN ? "results" : "Treffer"}`;
   liste.append(el("div", "suche-kopf", `🔎 ${evs.length + aus.length} ${EN ? "results for" : "Treffer für"} «${suchText.trim()}»`));
   if (!evs.length && !aus.length) { liste.append(el("div", "leer", EN ? "Nothing found – try a shorter word." : "Nichts gefunden – probier ein kürzeres Wort.")); const fk = el("button", "btn", EN ? "➕ Party missing? Send us the link" : "➕ Party fehlt? Link schicken"); fk.type = "button"; fk.onclick = () => fehltDialog(); liste.append(fk); return; }
@@ -5526,10 +5551,7 @@ function topZeigen() {
     z.append(el("span", "top-medaille", ["🥈", "🥉"][i]), el("span", "top-name", e.name || ""),
       el("span", "top-info", `${TAGE[new Date(e.datum + "T12:00").getDay()]} ${e.start || ""} · ${e.club || e.stadt || ""}`.trim()));
     z.onclick = () => {
-      const k = [...document.querySelectorAll("#event-liste [data-key]")].find(x => x.dataset.key === evKey(e));
-      if (!k) { const w = document.getElementById("weekend"); w && w.scrollIntoView({ behavior: "smooth" }); return; }
-      k.scrollIntoView({ behavior: "smooth", block: "center" });
-      k.classList.add("geteilt"); setTimeout(() => k.classList.remove("geteilt"), 2500);
+      if (!karteZeigen(evKey(e), "geteilt", 2500)) springeZu("weekend");
     };
     liste.append(z);
   });
@@ -5592,7 +5614,7 @@ function ausblickZeigen() {
     liste.append(r);
   }
   let monat = "";
-  for (const a of [...daten.ausblick].filter(x => !nurFestivals || istFestival(x)).sort((x, y) => startDatum(x) - startDatum(y))) {
+  for (const a of daten.ausblick.filter(x => endDatum(x) > new Date() && (!nurFestivals || istFestival(x))).sort((x, y) => startDatum(x) - startDatum(y))) {
     { const m = startDatum(a).toLocaleDateString(EN ? "en-GB" : "de-CH", { month: "long", year: "numeric" }); if (m !== monat) { monat = m; liste.append(el("div", "aus-monat", m)); } }
     // Eine Karte pro Event: Poster mit Datum + Stern, darunter alles Wichtige und die Knöpfe – ohne erst merken zu müssen
     const d = startDatum(a);
@@ -6133,25 +6155,22 @@ const geteilterLink = new URLSearchParams(location.search).has("e");
 function zumGeteiltenEvent() {
   let key = new URLSearchParams(location.search).get("e");
   if (!key) return;
-  if (!key.includes("@")) { const ev = [...daten.events, ...favoriten].find(e => passtKey(e, key)); if (ev) key = evKey(ev); }
+  if (!key.includes("@")) { const ev = [...wePool(), ...favoriten].find(e => passtKey(e, key)); if (ev) key = evKey(ev); }
   history.replaceState(null, "", location.pathname);
   setTimeout(async () => {
-    const karte = [...document.querySelectorAll("[data-key]")].find(k => k.dataset.key === key && k.closest("#event-liste, #ticket-liste, #top-liste"));
-    if (!karte) {
+    if (!karteZeigen(key, "geteilt", 4000)) {
       // vielleicht in der anderen Region (z. B. München-Event, geteilt an jemanden in der Schweiz)
       for (const k of Object.keys(REGIONEN)) {
         if (k === region) continue;
         const d = await laden(REGIONEN[k].datei);
-        if (d && (d.events || []).some(e => passtKey(e, key))) {
+        if (d && [...(d.events || []), ...(d.ausblick || [])].some(e => passtKey(festivalAufraeumen(e), key) && endDatum(e) > new Date())) {
           regionManuell = true; await regionWechseln(k);
           history.replaceState(null, "", location.pathname + "?e=" + encodeURIComponent(key));
           return zumGeteiltenEvent();
         }
       }
-      zeigeToast("Dieses Event ist nicht mehr in der aktuellen Ausgabe"); return;
+      zeigeToast("Dieses Event ist nicht mehr in der aktuellen Ausgabe");
     }
-    karte.scrollIntoView({ behavior: "smooth", block: "center" });
-    karte.classList.add("geteilt"); setTimeout(() => karte.classList.remove("geteilt"), 4000);
   }, 600);
 }
 setInterval(() => { if (!document.hidden) { partyLaden(); if (daten.events.some(e => laeuftJetzt(e)) || filter.jetzt) { filterZeigen(); listeZeigen(); } } }, 180000);

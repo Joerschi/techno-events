@@ -1,5 +1,12 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.10 – 29.12.2026
+- Geteilte Links: Ein Link zu einer Party an einem späteren Weekend oder unter «Später» meldete «nicht mehr in der aktuellen Ausgabe». Jetzt schaltet die App auf das richtige Weekend um und springt zur Karte. Gilt auch für Top 3, «Zur Party», Crew-Live und die Party-Karte, und wenn ein Filter die Party gerade ausblendet.
+- Filter: Neuer Tag «Do» (und Mo–Mi), sobald an diesem Weekend dann Partys laufen, z. B. 34 Partys an Silvester.
+- Silvester: Der Tipp für heute Nacht erscheint an Silvester auch an einem Wochentag. Die Jahreszahl im Mitternachts-Countdown wird berechnet.
+- Crowd: höchstens rund 60 Bilder pro Sekunde (spart Akku auf 120-Hz-Handys). Springt der Spar-Modus mitten in der Show an, zeichnet sie sofort gröber. Läuft auch auf älteren Handys ohne `roundRect`.
+- Lange Preise brechen um statt abgeschnitten zu werden. Vergangene Partys verschwinden aus «Später». Zwei Knöpfe in der Fusszeile sind jetzt auch englisch. Laufband mit House und Drum & Bass.
+
 ## v2.0.9 – 29.12.2026
 - Der Spruch heisst jetzt «Loud. Bass. Party. Let’s Go!» («Late» wurde «Bass»), im Kopf und auf den Teilen-Bildern.
 

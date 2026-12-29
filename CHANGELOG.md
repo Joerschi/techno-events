@@ -1,5 +1,8 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.7 – 29.12.2026
+- Teilen-Bilder: Der Spruch «Loud. Late. Party. Let’s Go!» steht jetzt unten auf den Bildern (Story, Crew-Chat, Party-Jahr).
+
 ## v2.0.6 – 29.12.2026
 - Der Spruch heisst jetzt «Loud. Late. Party. Let’s Go!», am Handy und am PC.
 - PC (ab 1024 px): Kopf in drei Zeilen. Oben der Name, in der Mitte der Spruch mit feinen Linien links und rechts, unten «Electronic Dance Music Events».

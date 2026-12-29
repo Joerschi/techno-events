@@ -1,5 +1,10 @@
 # Changelog – Techno Events
 
+## v1.93.0 – 29.12.2026
+- PC und Tablet quer: Die Partys stehen jetzt in zeitlicher Reihenfolge. Bisher lag der «Ausblick» (z. B. Januar) links neben dem Wochenende (z. B. 31. Dezember), das Spätere also vor dem Früheren. Neu: links eine schmale Spalte mit Countdown, Favoriten und Top 3, rechts das Wochenende und darunter der Ausblick.
+- Ab 1180 px Breite stehen zwei Karten nebeneinander, gelesen von links nach rechts und dann Zeile für Zeile. Am Handy ändert sich nichts.
+- Fix: Beim Verkleinern des Fensters rutschte der Weekend-Countdown über den Titel.
+
 ## v1.91.7 – 26.12.2026
 - Wochen-Check (320–1280 px, DE/EN): «🎧 Reinhören» überlappte bei Karten ohne Line-up die Adresse, jetzt mit Abstand.
 - «🙋 Ich bin dabei» mit gut lesbarer Schrift (vorher 9 px auf schmalen Handys).

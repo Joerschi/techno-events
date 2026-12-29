@@ -1,7 +1,7 @@
-// Service Worker: macht Techno Events installierbar und offline nutzbar.
+// Service Worker: macht See You on the Floor installierbar und offline nutzbar.
 // Daten (JSON) immer zuerst frisch aus dem Netz, sonst aus dem Speicher.
 // Seite (HTML) ebenfalls frisch aus dem Netz; Icons aus dem Speicher.
-const CACHE = "techno-events-v1.99.1";
+const CACHE = "floor-v2.0.0";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fonts/unbounded-latin-900-normal.woff2", "fonts/space-mono-latin-700-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-700-normal.woff2"];
 
 self.addEventListener("install", (e) => {
@@ -59,7 +59,7 @@ self.addEventListener("push", (e) => {
         liste = ((await r.json()).meldungen) || [];
       }
     } catch (err) {}
-    if (!liste.length) liste = [{ titel: "🎟 Techno Events", text: "Ein Vorverkauf startet gleich – tippe zum Öffnen.", url: "./", tag: "te-allg" }];
+    if (!liste.length) liste = [{ titel: "🎟 See You on the Floor", text: "Ein Vorverkauf startet gleich – tippe zum Öffnen.", url: "./", tag: "te-allg" }];
     await Promise.all(liste.map((m) => self.registration.showNotification(m.titel, {
       body: m.text || "", icon: "icon-192.png", badge: "icon-192.png", tag: m.tag || undefined, data: { url: m.url || "./" }
     })));

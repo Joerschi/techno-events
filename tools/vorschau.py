@@ -115,7 +115,7 @@ def main():
             d.line((x - 16, h + 14, x - 36, h - 34), fill=schwarz, width=12); d.ellipse((x - 44, h - 46, x - 28, h - 30), fill=schwarz)
     # Texte: oben klein, unten Wochenende & Anzahl
     f_kopf = schrift(FONT_MONO, 30)
-    neon(bild, (S // 2, 50), "TECHNO EVENTS", f_kopf, ACID, blur=8, staerke=1)
+    neon(bild, (S // 2, 50), "SEE YOU ON THE FLOOR", f_kopf, ACID, blur=8, staerke=1)
     leiste = Image.new("RGBA", (S, S), (0, 0, 0, 0)); ImageDraw.Draw(leiste).rectangle((0, S - 92, S, S), fill=(0, 0, 0, 200))
     bild.alpha_composite(leiste)
     text = "PARTY PEOPLE"

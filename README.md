@@ -1,6 +1,8 @@
-# 🎧 Techno Events
+# 🎧 See You on the Floor
 
-Alle Techno-Events der Schweiz fürs Wochenende – mit Fahrzeit ab Beckenried (Auto & ÖV), Tickets mit Countdown, Tonight-Modus und Crew-Knöpfen für WhatsApp.
+*Loud. Late. Party. – Electronic Dance Music Events* (bis v1.99.1: Techno Events)
+
+Alle elektronischen Partys der Schweiz fürs Wochenende – mit Fahrzeit ab Beckenried (Auto & ÖV), Tickets mit Countdown, Tonight-Modus und Crew-Knöpfen für WhatsApp.
 
 **App öffnen:** https://techno.howeverto.me/
 

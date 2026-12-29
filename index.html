@@ -336,6 +336,7 @@
   .radio-eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; margin-top: 4px; }
   .radio-eq i { flex: 1; max-width: 8px; height: 2px; background: #39ff14; box-shadow: 0 0 4px #39ff14; }
   .radio.an .radio-eq i { height: 14px; transform-origin: bottom; animation: logoeq .46875s ease-in-out infinite alternate; }
+  .radio.an .radio-eq i { transform: scaleY(.5); } .radio.an .radio-eq i:nth-child(3n+2) { transform: scaleY(1); } .radio.an .radio-eq i:nth-child(4n+3) { transform: scaleY(.7); } .radio.an .radio-eq i:nth-child(5n+1) { transform: scaleY(.3); }   /* Ruhehöhen ohne Animation */
   .radio.an .radio-eq i:nth-child(2n) { animation-delay: -.2s; } .radio.an .radio-eq i:nth-child(3n) { animation-delay: -.35s; background: #f4ff00; box-shadow: 0 0 4px #f4ff00; } .radio.an .radio-eq i:nth-child(5n) { animation-delay: -.1s; background: #ff6a00; box-shadow: 0 0 4px #ff6a00; }
   .radio-zu { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; background: none; border: 1px solid #2c2c36; border-radius: 50%; color: #8a8a96; cursor: pointer; font-size: .8rem; }
   .dj-unten { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
@@ -975,6 +976,8 @@
   .eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; flex: 0 0 auto; }
   .eq i { width: 4px; height: 18px; transform-origin: 50% 100%; background: var(--eq, var(--acid)); box-shadow: 0 0 6px var(--eq, var(--acid)); animation: eqb var(--tempo, .45s) ease-in-out infinite alternate; }
   .eq i:nth-child(2) { animation-delay: calc(var(--tempo, .45s) * -.4); } .eq i:nth-child(3) { animation-delay: calc(var(--tempo, .45s) * -.8); } .eq i:nth-child(4) { animation-delay: calc(var(--tempo, .45s) * -.2); }
+  /* Ruhehöhen: gelten, wenn die Animation aus ist («Effekte reduziert»), sonst stünden dort vier gleich hohe Striche */
+  .eq i:nth-child(1) { transform: scaleY(.45); } .eq i:nth-child(2) { transform: scaleY(1); } .eq i:nth-child(3) { transform: scaleY(.65); } .eq i:nth-child(4) { transform: scaleY(.3); }
   @keyframes eqb { from { transform: scaleY(.17); } to { transform: scaleY(1); } }   /* scaleY statt height: läuft auf der Grafikkarte, ohne die Seite neu zu berechnen */
   /* 4) Club-Stempel im Archiv */
   details.archiv .zeile { align-items: center; }
@@ -1403,7 +1406,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.96.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.96.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">

@@ -5,7 +5,7 @@ Die wöchentliche Claude-Aufgabe nutzt sie als Grundlage für `events.json`.
 
 | Datei | Quelle | Aktualisiert |
 | --- | --- | --- |
-| `eventfrog-ch.json` | eventfrog.ch, Rubriken House & Techno, Electronic & EDM, Trance & Ambient, Goa | täglich ~05:17 durch `.github/workflows/sammeln.yml` |
+| `eventfrog-ch.json` | eventfrog.ch, Rubriken House & Techno, Electronic & EDM, Trance & Ambient, Goa, Dubstep & Drum and Bass | täglich ~05:17 durch `.github/workflows/sammeln.yml` |
 | `locations.json` | Programme der Locations aus `neue-locations.json` (Feld `web`, z. B. Vivenu-Ticketshop von Printhouse München), mit `lineup` | täglich, gleicher Cronjob |
 
 Felder pro Event: `name`, `datum`, `start`, `ende`, `location`, `adresse`, `plz`, `ort`, `lat`, `lon`,

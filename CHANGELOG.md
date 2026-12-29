@@ -1,5 +1,10 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.8 – 29.12.2026
+- Menü: «Ausblick» (englisch «Outlook», klang nach dem Mailprogramm) heisst jetzt «Später» / «Later», mit Kalender-Symbol. Passt zu «Später ▾» bei den Wochenenden.
+- Der Abschnitt heisst «Spätere Partys» / «Later parties» und zeigt daneben den Zeitraum, z. B. «15.1. bis 29.5.».
+- Menü: Weite Sprünge rasen nicht mehr durch alle Partys. Die App springt direkt in die Nähe, gleitet nur das letzte Stück, und der Titel leuchtet kurz auf. Er wird am PC nicht mehr halb vom Menü verdeckt.
+
 ## v2.0.7 – 29.12.2026
 - Teilen-Bilder: Der Spruch «Loud. Late. Party. Let’s Go!» steht jetzt unten auf den Bildern (Story, Crew-Chat, Party-Jahr).
 

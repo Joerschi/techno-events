@@ -1,6 +1,6 @@
 {
-  "code": 21,
-  "name": "4.0.0",
-  "neu_de": ["Neuer Name: See You on the Floor", "Widget in Orange, gelb wenn eine Party läuft"],
-  "neu_en": ["new name: See You on the Floor", "widget in orange, yellow while a party is on"]
+  "code": 22,
+  "name": "4.0.1",
+  "neu_de": ["Keine Erinnerungen mehr für entfernte Favoriten", "Festivals im Widget bis zum letzten Tag"],
+  "neu_en": ["no more reminders for removed favourites", "festivals stay in the widget until the last day"]
 }

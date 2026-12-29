@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.99.0 – 29.12.2026
+- Der Drop: In der vollen Lichtshow (ab ca. 75 Sekunden Musik) geht am Ende jeder Runde das Licht aus, die Crowd geht einen Takt lang in die Knie und hält still. Dann ein einzelner Blitz mit Konfetti, und alle springen zusammen los.
+- Rücksicht auf lichtempfindliche Menschen: Beim Drop blitzt es nur einmal, der Strobo-Takt davor entfällt bei Tempo über 170 BPM. Mit «Effekte reduziert» gibt es weder Dunkel-Moment noch Blitz.
+
 ## v1.98.0 – 29.12.2026
 - Crowd im Club-Modus: Der Lichtrand folgt jetzt der echten Helligkeit der Lichtshow. Beim Blitz leuchtet er auf, im Dunkeln verschwindet er fast. Bleibt es länger dunkel, gehen ein paar Handy-Lichter an.
 - Alle tanzen anders: neun Moves (wippen, Seitenschritt, springen, Faust, Welle, klatschen, zeigen …), eigene Grösse, Frisur und eigenes Taktgefühl. Beim Drop springen fast alle, in ruhigen Szenen wird sanft gewippt.

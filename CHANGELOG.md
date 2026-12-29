@@ -1,5 +1,8 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.4 – 29.12.2026
+- Handy und Tablet: Die Schallplatten im Kopf stehen links und rechts genau an der Kante der Blöcke, unter den Zeilen ist mehr Luft.
+
 ## v2.0.3 – 29.12.2026
 - PC (ab 1024 px): Kopf auseinandergezogen. Die Schallplatten stehen an der Aussenkante der Blöcke, Name und Zeilen haben mehr Luft. Handy und Tablet unverändert.
 

@@ -1,7 +1,7 @@
 # Changelog – Techno Events
 
 ## v1.99.0 – 29.12.2026
-- Der Drop: In der vollen Lichtshow (ab ca. 75 Sekunden Musik) geht am Ende jeder Runde das Licht aus, die Crowd geht einen Takt lang in die Knie und hält still. Dann ein einzelner Blitz mit Konfetti, und alle springen zusammen los.
+- Der Drop: In der vollen Lichtshow (das erste Mal nach rund 2 Minuten Musik) geht am Ende jeder Runde das Licht aus, die Crowd geht einen Takt lang in die Knie und hält still. Dann ein einzelner Blitz mit Konfetti, und alle springen zusammen los.
 - Rücksicht auf lichtempfindliche Menschen: Beim Drop blitzt es nur einmal, der Strobo-Takt davor entfällt bei Tempo über 170 BPM. Mit «Effekte reduziert» gibt es weder Dunkel-Moment noch Blitz.
 
 ## v1.98.0 – 29.12.2026

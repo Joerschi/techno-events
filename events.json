@@ -4081,6 +4081,49 @@
    "ampel": "gruen",
    "tipp": "",
    "tipp_en": ""
+  },
+  {
+   "id": "club04-drum-bass-0109",
+   "name": "CLUB04 presents Drum & Bass",
+   "datum": "2027-01-09",
+   "start": "23:00",
+   "ende": "05:00",
+   "ende_folgetag": true,
+   "club": "Club04",
+   "adresse": "Brauerstrasse 37, 8004 Zürich",
+   "stadt": "Zürich",
+   "lat": 47.37771,
+   "lon": 8.52673,
+   "lineup": [
+    "TOMATO",
+    "RINA",
+    "COLT",
+    "N3PTUNE",
+    "METHIS B2B RAPTURIS",
+    "ENYX"
+   ],
+   "genre": [
+    "Drum & Bass"
+   ],
+   "preis": "CHF 20",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "18+",
+   "veranstalter": "CLUB04",
+   "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/club04-presents-drum-bass-zuerich-7533472869126306688.html",
+   "auto_km": 74,
+   "auto_min": 66,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Club04%2C%20Brauerstrasse%2037%2C%208004%20Z%C3%BCrich&travelmode=driving",
+   "tipp": "",
+   "tipp_en": "",
+   "tag": "Sa",
+   "ampel": "gruen",
+   "losfahren": "",
+   "oev_min": null,
+   "oev_hin": null,
+   "oev_letzte": null,
+   "oev_erste": null,
+   "oev_hinweis": ""
   }
  ],
  "ausblick": [
@@ -4136,6 +4179,36 @@
    "navi": "https://www.google.com/maps/dir/?api=1&destination=Sous%20Soul%2C%20Spitalgasse%204%2C%203011%20Bern&travelmode=driving",
    "tipp": "30 Stunden nonstop Rave auf zwei Floors mit 21 DJs.",
    "tipp_en": "30 hours of nonstop rave on two floors with 21 DJs."
+  },
+  {
+   "id": "subset-wilkinson-dclub-0115",
+   "name": "Subset w/ Wilkinson",
+   "datum": "2027-01-15",
+   "start": "23:00",
+   "ende": "06:00",
+   "ende_folgetag": true,
+   "club": "D! Club",
+   "adresse": "Place Centrale 4, 1003 Lausanne",
+   "stadt": "Lausanne",
+   "lat": 46.5214,
+   "lon": 6.6312,
+   "lineup": [
+    "Wilkinson"
+   ],
+   "genre": [
+    "Drum & Bass"
+   ],
+   "preis": "",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "",
+   "veranstalter": "Subset",
+   "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/subset-w-wilkinson-d-club-lausanne-lausanne-7502790667086596194.html",
+   "auto_km": 210,
+   "auto_min": 140,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=D%21%20Club%2C%20Place%20Centrale%204%2C%201003%20Lausanne&travelmode=driving",
+   "tipp": "Wilkinson zum ersten Mal seit über zehn Jahren wieder in Lausanne.",
+   "tipp_en": "Wilkinson’s first show here in over ten years: Lausanne."
   },
   {
    "id": "caprices-world-tour-0116",
@@ -4223,6 +4296,36 @@
    "tipp_en": "Drum & bass legend Andy C at Schüür in Lucerne – this will be massive."
   },
   {
+   "id": "subset-wilkinson-max-0116",
+   "name": "Subset w/ Wilkinson",
+   "datum": "2027-01-16",
+   "start": "23:00",
+   "ende": "05:00",
+   "ende_folgetag": true,
+   "club": "MÄX",
+   "adresse": "Hardstrasse 219, 8005 Zürich",
+   "stadt": "Zürich",
+   "lat": 47.3867082,
+   "lon": 8.5171685,
+   "lineup": [
+    "Wilkinson"
+   ],
+   "genre": [
+    "Drum & Bass"
+   ],
+   "preis": "",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "",
+   "veranstalter": "Subset",
+   "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/subset-w-wilkinson-maex-zurich-zuerich-7501646954830519324.html",
+   "auto_km": 74,
+   "auto_min": 66,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=M%C3%84X%2C%20Hardstrasse%20219%2C%208005%20Z%C3%BCrich&travelmode=driving",
+   "tipp": "Wilkinson zum ersten Mal seit über zehn Jahren wieder in Zürich.",
+   "tipp_en": "Wilkinson’s first show here in over ten years: Zurich."
+  },
+  {
    "id": "rund-11-years-with-mira-ch-0122",
    "name": "RUND 11 years with Mira & Chris Schwarzwälder",
    "datum": "2027-01-22",
@@ -4249,6 +4352,34 @@
    "navi": "https://www.google.com/maps/dir/?api=1&destination=Hive%20Club%2C%20Geroldstrasse%205%2C%208005%20Z%C3%BCrich&travelmode=driving",
    "tipp": "Elf Jahre RUND mit den Kater-Blau-Legenden Mira und Chris Schwarzwälder.",
    "tipp_en": "RUND turns eleven with Berlin's Mira and Chris Schwarzwälder."
+  },
+  {
+   "id": "illegitimate-ruby-rave-umbo-0122",
+   "name": "Illegitimate Ruby Rave",
+   "datum": "2027-01-22",
+   "start": "23:00",
+   "ende": "05:00",
+   "ende_folgetag": true,
+   "club": "Umbo",
+   "adresse": "Wasserwerkstrasse 89a, 8037 Zürich",
+   "stadt": "Zürich",
+   "lat": 47.386806,
+   "lon": 8.533901,
+   "lineup": [],
+   "genre": [
+    "Drum & Bass"
+   ],
+   "preis": "",
+   "tickets": "",
+   "vorverkauf": "",
+   "alter": "",
+   "veranstalter": "Andrea Kenda",
+   "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/illegitimate-ruby-rave-zuerich-7533135225200609700.html",
+   "auto_km": 74,
+   "auto_min": 66,
+   "navi": "https://www.google.com/maps/dir/?api=1&destination=Umbo%2C%20Wasserwerkstrasse%2089a%2C%208037%20Z%C3%BCrich&travelmode=driving",
+   "tipp": "FLINTA*-DJs aus der Schweizer DnB-Szene an den Decks.",
+   "tipp_en": "FLINTA* DJs from the Swiss DnB scene on the decks."
   },
   {
    "id": "rigibeats-2027-0123",

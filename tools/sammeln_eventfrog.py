@@ -40,7 +40,17 @@ RUBRIKEN = {
     "electronic-edm-partys": "Electronic & EDM",
     "trance-ambient-partys": "Trance & Ambient",
     "goa-partys": "Goa",
-    "dubstep-d-n-b-partys": "Dubstep & Drum and Bass",
+    "dubstep-dnb-partys": "Dubstep & Drum and Bass",
+}
+# Ordner der Rubrik in den Event-Links (/de/p/partys/<ordner>/…). Kennt Eventfrog eine
+# Rubrik-Adresse nicht, kommt keine Fehlerseite, sondern die Liste ALLER Events
+# (Kino, Yoga …). Darum zählen nur Links aus dem richtigen Ordner.
+ORDNER = {
+    "house-techno-partys": "house-techno",
+    "electronic-edm-partys": "electronic-edm",
+    "trance-ambient-partys": "trance-ambient",
+    "goa-partys": "goa",
+    "dubstep-dnb-partys": "dubstep-d-n-b",
 }
 PRO_SEITE = 48
 MAX_SEITEN = 15          # Sicherung, falls die Liste nie leer wird
@@ -232,7 +242,10 @@ def sammeln(alt: dict[str, dict], heute: datetime, rubriken: dict[str, str],
             url = (f"{BASIS}/de/event-list/ch/{slug}.html"
                    f"?shop_recpage={seite_nr}&perPage={PRO_SEITE}")
             try:
-                links = links_aus_liste(holen(url))
+                alle = links_aus_liste(holen(url))
+                links = [l for l in alle if f"/{ORDNER[slug]}/" in l]
+                if alle and not links and seite_nr == 1:
+                    raise ValueError("Liste enthält keine Events dieser Rubrik – Adresse geändert?")
             except Exception as e:  # eine kaputte Rubrik stoppt die anderen nicht
                 print(f"  ! Rubrik {rubrik}: {e}", file=sys.stderr)
                 stats["fehler"] += 1

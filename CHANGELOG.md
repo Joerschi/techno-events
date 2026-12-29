@@ -1,5 +1,10 @@
 # Changelog – Techno Events
 
+## v1.97.0 – 29.12.2026
+- DJ-Pult als kleine Bühne: Traverse mit sechs Scheinwerfern, Discokugel vor warmer Lichtwand, Boxen mit Lichtring von Orange bis Violett und eine LED-Leiste am Pult.
+- Am PC (ab 1024 px) hängen aussen links und rechts Festival-Boxen an der Traverse, darunter steht je ein Bass. Alles endet an derselben Kante wie Countdown und Menü.
+- Mit Musik schwenken die Scheinwerfer, Lichtringe und Kugel pulsieren. Ohne Musik oder mit «Effekte reduziert» bleibt die Bühne ruhig.
+
 ## v1.96.2 – 29.12.2026
 - Kopfbereich am PC (ab 1024 px): Logo, Countdown, DJ-Pult und Menü sind jetzt alle gleich breit. Der Titel ist grösser, neben dem Pult steht auf jeder Seite eine zweite Box. Handy unverändert.
 - Unter dem DJ-Pult steht jetzt immer das laufende oder nächste Wochenende. Bisher blieb dort bis zur neuen Ausgabe am Donnerstag das vergangene stehen.

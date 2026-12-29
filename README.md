@@ -1,6 +1,6 @@
 # 🎧 See You on the Floor
 
-*Loud. Late. Party. Let’s Go! – Electronic Dance Music Events* (bis v1.99.1: Techno Events)
+*Loud. Bass. Party. Let’s Go! – Electronic Dance Music Events* (bis v1.99.1: Techno Events)
 
 Alle elektronischen Partys der Schweiz fürs Wochenende – mit Fahrzeit ab Beckenried (Auto & ÖV), Tickets mit Countdown, Tonight-Modus und Crew-Knöpfen für WhatsApp.
 

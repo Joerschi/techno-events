@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-29 11:14",
+ "stand": "2026-12-29 13:31",
  "quelle": "eventfrog.ch – Rubriken: House & Techno, Electronic & EDM, Trance & Ambient, Goa, Dubstep & Drum and Bass",
- "anzahl": 268,
- "nicht_in_ausgabe": 195,
- "neu_seit_gestern": 6,
+ "anzahl": 269,
+ "nicht_in_ausgabe": 191,
+ "neu_seit_gestern": 1,
  "events": [
   {
    "ef_id": "7508920924776729404",
@@ -680,7 +680,7 @@
    "lat": 47.2117871,
    "lon": 7.525155199999999,
    "preis_min": 25.0,
-   "preis_max": 35.0,
+   "preis_max": 25.0,
    "waehrung": "CHF",
    "gratis": false,
    "vorverkauf_ab": "2026-11-21T17:05:06+01:00",
@@ -1806,6 +1806,36 @@
    "neu_seit_gestern": false
   },
   {
+   "ef_id": "7543631654490741733",
+   "name": "aftercare",
+   "datum": "2027-01-09",
+   "start": "22:00",
+   "ende": "07:00",
+   "ende_datum": "2027-01-10",
+   "location": "Kauz",
+   "adresse": "Ausstellungsstrasse 21",
+   "plz": "8005",
+   "ort": "Zürich",
+   "land": "CH",
+   "lat": 47.38150419999999,
+   "lon": 8.5369241,
+   "preis_min": null,
+   "preis_max": null,
+   "waehrung": "",
+   "gratis": false,
+   "vorverkauf_ab": "",
+   "ausverkauft": false,
+   "abgesagt": false,
+   "veranstalter": "Kauz Klub",
+   "rubrik": "House & Techno",
+   "festival": false,
+   "beschreibung": "𝗔𝗳𝘁𝗲𝗿𝗰𝗮𝗿𝗲 Neues Jahr, altes Nervensystem. Was brauchen wir? Ein bisschen Entspannung, einen kleinen Neuanfang fürs Gemüt, pitsli Love, gute Musik und Quality Time mit unseren Liebsten. Für eine ausgiebige Spa-Session haben wir unsere lokalen Musikseelsorger:innen zusammengetrommelt. Kneubühler serviert uns live sein frisch gepresstes Album, während Sodapop & Ponygirl, Lexx, Tugba & Palmsi und Blu…",
+   "bild": "https://res.eventfrog.net/event-00000-WGD46DUS.webp",
+   "link": "https://eventfrog.ch/de/p/partys/house-techno/aftercare-zuerich-7543631654490741733.html",
+   "in_ausgabe": false,
+   "neu_seit_gestern": true
+  },
+  {
    "ef_id": "7533472869126306688",
    "name": "CLUB04 presents Drum & Bass",
    "datum": "2027-01-09",
@@ -1832,8 +1862,8 @@
    "beschreibung": "CLUB04 presents Drum & Bass am Samstag, 09. Januar 2027. TOMATO, RINA, COLT, N3PTUNE, METHIS B2B RAPTURIS und ENYX übernehmen die Decks – für eine Nacht mit rollenden Basslines und treibenden Breaks. CLUB04 · Brauerstrasse 37 · 8004 Zürich 23:00–05:00 Uhr · Einlass ab 18 Jahren",
    "bild": "https://res.eventfrog.net/club04-2027-01-09-eventfrog-1568x958-UTE97G27.webp",
    "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/club04-presents-drum-bass-zuerich-7533472869126306688.html",
-   "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "in_ausgabe": true,
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7534207208982113152",
@@ -2363,8 +2393,8 @@
    "beschreibung": "Wilkinson returns to Switzerland! A true heavyweight of the modern Drum & Bass scene returns to Lausanne for his first show in over 10 years! With five groundbreaking albums Wilkinson has shaped the modern DnB landscape like few other, his newest album 'Infinity' released in early 2026 proves his still on top of his game. With legendary tracks like 'Afterglow', 'Here For You' or 'All For You' he…",
    "bild": "https://res.eventfrog.net/subset-wilkinson-lausanne-1920x1080--OXTMCWG9.webp",
    "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/subset-w-wilkinson-d-club-lausanne-lausanne-7502790667086596194.html",
-   "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "in_ausgabe": true,
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7531004004643416073",
@@ -2538,8 +2568,8 @@
    "beschreibung": "Beyond160 startet mit einem echten Schwergewicht ins Jahr 2027: Mit Andy C holen wir eine der prägendsten Figuren des Drum & Bass nach Luzern ins Konzerthaus Schüür. Seit über drei Jahrzehnten prägt der Brite die Szene sowohl hinter den Decks als auch darüber hinaus. Was ihn dabei bis heute auszeichnet, ist seine ungebrochene Leidenschaft für neue Musik. Ständig auf der Suche nach neuen Tunes, un…",
    "bild": "https://res.eventfrog.net/csm-2701126-beyond160-16x9-37c2bfda6-7C0YL7HK.webp",
    "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/beyond160-andy-c-luzern-7530202328676185660.html",
-   "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "in_ausgabe": true,
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7539967731388426582",
@@ -2801,8 +2831,8 @@
    "beschreibung": "Wilkinson returns to Switzerland! A true heavyweight of the modern Drum & Bass scene returns to Zurich for his first show in over 10 years! With five groundbreaking albums Wilkinson has shaped the modern DnB landscape like few other, his newest album 'Infinity' released in early 2026 proves his still on top of his game. With legendary tracks like 'Afterglow', 'Here For You' or 'All For You' he op…",
    "bild": "https://res.eventfrog.net/subset-wilkinson-zurich-1920x1080-li-8CN2GBQM.webp",
    "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/subset-w-wilkinson-maex-zurich-zuerich-7501646954830519324.html",
-   "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "in_ausgabe": true,
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7529943930319698157",
@@ -3006,8 +3036,8 @@
    "beschreibung": "Illegitimate presents: Ruby Rave Illegitimate is finally back baby! This time, we are handing over the decks to some of our favorite badass FLINTA* DJs from the Swiss DnB scene. We are making an eﬀort to strengthen the visibility and representation of FLINTA* artists in the hopes of encouraging the next generation to step up to the decks and create lasting change within the scene. Locals only. Fi…",
    "bild": "https://res.eventfrog.net/ill-94-4V9XOXFD.webp",
    "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/illegitimate-ruby-rave-zuerich-7533135225200609700.html",
-   "in_ausgabe": false,
-   "neu_seit_gestern": true
+   "in_ausgabe": true,
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7541447141148888126",
@@ -6740,7 +6770,7 @@
    "bild": "https://res.eventfrog.net/assets-per-show-zurich5-297D0NH1.webp",
    "link": "https://eventfrog.ch/de/p/partys/dubstep-d-n-b/subset-presets-noisia-zuerich-7533726234246664394.html",
    "in_ausgabe": true,
-   "neu_seit_gestern": true
+   "neu_seit_gestern": false
   },
   {
    "ef_id": "7522685575423329381",

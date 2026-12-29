@@ -1,5 +1,8 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.9 – 29.12.2026
+- Der Spruch heisst jetzt «Loud. Bass. Party. Let’s Go!» («Late» wurde «Bass»), im Kopf und auf den Teilen-Bildern.
+
 ## v2.0.8 – 29.12.2026
 - Menü: «Ausblick» (englisch «Outlook», klang nach dem Mailprogramm) heisst jetzt «Später» / «Later», mit Kalender-Symbol. Passt zu «Später ▾» bei den Wochenenden.
 - Der Abschnitt heisst «Spätere Partys» / «Later parties» und zeigt daneben den Zeitraum, z. B. «15.1. bis 29.5.».

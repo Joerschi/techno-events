@@ -1,5 +1,8 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.1 – 29.12.2026
+- Kopf: «ON THE FLOOR» ist kleiner, «SEE YOU» bleibt gross.
+
 ## v2.0.0 – 29.12.2026
 - Neuer Name: «See You on the Floor» mit «Loud. Late. Party.» und «Electronic Dance Music Events». Im Kopf, in allen Texten, Teilen-Bildern, Kalender-Einträgen und im Link-Vorschaubild. Unter dem App-Symbol steht «The Floor». Die Adresse techno.howeverto.me bleibt, Favoriten und Crew ebenso.
 - Kopf neu gestaltet: Der Name nutzt am Handy die ganze Breite, die Schallplatten stehen ab Tablet daneben.

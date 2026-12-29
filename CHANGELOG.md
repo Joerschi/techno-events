@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.96.1 – 29.12.2026
+- «Effekte reduziert»: Der kleine Equalizer auf den Karten zeigte ohne Animation vier gleich hohe Striche. Jetzt steht er still mit verschieden hohen Balken, ebenso der Equalizer im Radio-Display. Mit Effekten ändert sich nichts.
+
 ## v1.96.0 – 29.12.2026
 - Laptop und PC (ab 1024 px): Die eine Spalte ist jetzt rund 50 % breiter (940 statt 640 px). Titelbilder in Favoriten und Ausblick sind dort flacher, das DJ-Pult behält seine Grösse, damit die Partys nicht nach unten rutschen. Handy und Tablet hochkant unverändert.
 

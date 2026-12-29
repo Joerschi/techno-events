@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.6 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.7 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -1562,7 +1562,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.0.6<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.0.7<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1630,7 +1630,7 @@
 //   events.json  = das Wochenende + Ausblick (erstellt jeden Donnerstag)
 // ======================================================================
 // Name der App: hier ändern gilt für alle Texte, Teilen-Bilder und Dateinamen im Skript
-const APP_NAME = "See You on the Floor", APP_ZEILEN = ["SEE YOU", "ON THE FLOOR"], APP_DATEI = "see-you-on-the-floor";
+const APP_NAME = "See You on the Floor", APP_ZEILEN = ["SEE YOU", "ON THE FLOOR"], APP_DATEI = "see-you-on-the-floor", APP_SPRUCH = "LOUD. LATE. PARTY. LET’S GO!";
 const GUIDE_URL = "https://techno.howeverto.me/";
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const MONATE = ["JAN", "FEB", "MÄR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ"];
@@ -2992,9 +2992,15 @@ function zeilen(g, text, maxB) {
 function neonText(g, text, x, y, farbe, blur = 28) {
   g.save(); g.shadowColor = farbe; g.shadowBlur = blur; g.fillStyle = farbe; text = tr(text); g.fillText(text, x, y); g.shadowBlur = 0; g.fillText(text, x, y); g.restore();
 }
+// Spruch der App in Neongrün, mit dunklem Rand, damit er auch über der Crowd lesbar ist
+function spruchZeichnen(g, x, y, px) {
+  g.save(); g.font = `900 ${px}px Unbounded, sans-serif`; g.lineJoin = "round"; g.lineWidth = px * .35; g.strokeStyle = "rgba(0,0,0,.85)"; g.strokeText(APP_SPRUCH, x, y);
+  g.shadowColor = FARBE.acid; g.shadowBlur = px * .5; g.fillStyle = FARBE.acid; g.fillText(APP_SPRUCH, x, y); g.restore();
+}
 function kopfUndFuss(g) {
   g.textAlign = "center";
   g.font = "700 40px 'Space Mono', monospace"; neonText(g, "// " + APP_NAME.toUpperCase(), 540, 150, FARBE.orange, 18);
+  spruchZeichnen(g, 540, 1734, 38);
   g.font = "800 44px Inter, sans-serif"; g.fillStyle = "#fff"; g.fillText("techno.howeverto.me", 540, 1800);
   g.font = "700 30px 'Space Mono', monospace"; g.fillStyle = "#998f86"; g.fillText("MADE BY PARTY PEOPLE – FOR PARTY PEOPLE", 540, 1850);
 }
@@ -3289,6 +3295,7 @@ async function partyStory(ev, o) {
   crowdZeichnen(g, 1080, 1920, 1, F);
   const v = g.createLinearGradient(0, 1760, 0, 1920); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.6)"); g.fillStyle = v; g.fillRect(0, 1760, 1080, 160);
   g.textAlign = "center"; g.font = "800 46px Inter, sans-serif"; g.fillStyle = "#fff"; g.fillText("techno.howeverto.me", 540, 1840);
+  spruchZeichnen(g, 540, 1776, 40);
   g.font = "700 26px 'Space Mono', monospace"; g.fillStyle = "#a89f97"; g.fillText("MADE BY PARTY PEOPLE – FOR PARTY PEOPLE", 540, 1884);
   return c;
 }
@@ -3324,6 +3331,7 @@ async function partyQuer(ev, o = {}) {
   ticketZeichnen(g, t, 860, Math.min(300, H - 40 - th / 2), tb, -.03, F);
   sprechblase(g, o.blase || (fest ? "FESTIVAL-CREW? 🎪" : "WER KOMMT MIT? 🔥"), 24, fest ? 70 : 22, 300, 200, fest ? 190 : 150, F);
   g.textAlign = "left"; g.font = "700 22px 'Space Mono', monospace"; g.fillStyle = "#fff"; g.fillText("TECHNO.HOWEVERTO.ME", 28, H - 22);
+  g.textAlign = "right"; spruchZeichnen(g, W - 28, H - 22, 24);
   return c;
 }
 function tageText(tage) { return tage <= 0 ? tr("HEUTE NACHT") : tage === 1 ? tr("MORGEN") : `${tr("IN")} ${tage} ${tr("TAGEN")}`; }

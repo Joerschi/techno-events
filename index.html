@@ -1245,6 +1245,48 @@
     .aus-knoepfe > * { width: 40px; height: 40px; }
     .aus-knoepfe .aus-ticket { font-size: .72rem; letter-spacing: 0; }
   }
+  /* ===== Karten: linke Hälfte (wann & wo) und rechte Hälfte (Line-up & Sound). Am Handy unsichtbare Hüllen, am PC zwei Spalten ===== */
+  .k-links, .k-rechts { display: contents; }
+  @media (min-width: 1024px) {
+    /* Wochenende & Top 3 */
+    .karte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; align-items: start; padding: 18px 22px 20px 26px; }
+    .karte > * { grid-column: 1 / -1; min-width: 0; }
+    .karte > .k-links { display: block; grid-column: 1; } .karte > .k-rechts { display: block; grid-column: 2; padding-right: 58px; }
+    .karte .cover.poster, .karte.kompakt .cover.poster, .karte.top .cover.poster { height: 160px; margin: -18px -22px 18px -26px; } .karte .cover.poster.gross { height: 200px; }
+    .karte .zeile-oben { padding-right: 0; justify-content: flex-start; gap: 22px; }
+    .karte .zeile-oben .stern { position: absolute; right: 22px; top: 178px; width: 46px; height: 46px; font-size: 1.45rem; } .karte.top .zeile-oben .stern { top: 218px; }
+    .karte .zeit { font-size: 1.75rem; } .zeit.zwei-zeilen .z-datum { font-size: .72em; }
+    .karte .eq { height: 32px; gap: 5px; } .karte .eq i { height: 32px; width: 7px; }
+    .karte .ort { font-size: 1.4rem; margin-top: 8px; } .karte .ort small { font-size: 1.1rem; margin-top: 4px; } .karte .club-folgen { font-size: 1.4rem; }
+    .karte .lineup { font-size: 1.15rem; margin: 2px 0 12px; }
+    /* Ausblick */
+    .aus-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: dense; gap: 0 28px; align-items: start; padding: 16px 20px 8px; }
+    .aus-text > * { grid-column: 2; min-width: 0; } .aus-text > .aus-name { grid-column: 1 / -1; } .aus-text > .aus-ort, .aus-text > .aus-lineup { grid-column: 1; }
+    .aus-text .tags { margin-top: 0; }
+    .aus-name { font-size: 1.4rem; margin-bottom: 8px; } .aus-ort { font-size: 1.35rem; } .aus-lineup { font-size: 1.1rem; margin-top: 6px; line-height: 1.45; }
+    .aus-datum { left: 14px; top: 14px; padding: 6px 13px; } .aus-datum b { font-size: 1.35rem; } .aus-datum small { font-size: 1rem; }
+    .aus-knoepfe { gap: 8px; padding: 12px 20px; } .aus-knoepfe > * { width: 64px; height: 56px; font-size: 1.5rem; } .aus-knoepfe .aus-ticket { font-size: 1.1rem; }
+    .aus-crew { padding: 0 20px 18px; }
+    /* Favoriten */
+    .ticket { grid-template-columns: 150px 1fr; } .ticket .loch { left: 139px; } .ticket::before { left: 150px; }
+    .stub { padding: 24px 10px; } .stub .t { font-size: 3.6rem; } .stub .m { font-size: 1.4rem; } .stub .w { font-size: 1.1rem; } .stub .bar { height: 46px; margin: 18px 12px 0; }
+    .tbody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: dense; gap: 0 24px; align-items: start; padding: 18px 20px 18px 24px; }
+    .tbody > * { grid-column: 2; min-width: 0; } .tbody > .poster, .tbody > .tn, .tbody > .aktionen, .tbody > .aktionen-huelle { grid-column: 1 / -1; } .tbody > .cd, .tbody > .to { grid-column: 1; justify-self: start; }
+    .tbody .cd { font-size: 1.1rem; padding: 5px 11px; } .tbody .tn { font-size: 1.5rem; } .tbody .to { font-size: 1.4rem; } .tbody .tl { font-size: 1.15rem; margin: 2px 0 10px; } .tbody .ta { font-size: 1.1rem; }
+    .tbody > div:empty { display: none; }   /* Wetter noch nicht geladen: keine leere Zeile freihalten */
+    /* für alle Karten */
+    .karte .chip.klein, .aus .chip.klein, .ticket .chip.klein { font-size: 1rem; padding: 7px 12px; }
+    .karte .reinhoeren, .ticket .reinhoeren { font-size: 1.05rem; padding: 9px 15px; }
+    .karte .tipp, .aus .tipp { font-size: 1.1rem; line-height: 1.45; } .karte .dj-alarm { font-size: 1rem; } .karte .anreise { font-size: 1.1rem; }
+    .karte .aktionen .btn, .ticket .aktionen .btn { font-size: 15px !important; min-height: 72px; gap: 6px; } .karte .aktionen .btn .i, .ticket .aktionen .btn .i { font-size: 1.6rem; }
+    .karte .btn.dabei, .aus .btn.dabei, .ticket .btn.dabei { font-size: 18px !important; min-height: 58px !important; }
+    .aus-stern { width: 46px; height: 46px; font-size: 1.45rem; right: 14px; top: 14px; }
+    /* Menü und Filter */
+    .label { font-size: 1.1rem; }
+    .nav a { font-size: 14px !important; } .nav a span { font-size: 1.5rem; }
+    .region button, .filter .chip, .mehr-filter summary, .pass-zeile button { font-size: 15.5px !important; min-height: 46px; } .suche input { font-size: 1.15rem; }
+    .fav-zeile { padding: 14px 18px; } .fav-zeile b { font-size: 1.15rem; } .fav-zeile small { font-size: 1rem; }
+  }
   /* ===== v1.95.0 Alle Wochenenden wählbar ===== */
   .we-wahl { display: grid; gap: 6px; margin-bottom: 6px; }
   .we-wahl .we-reihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 6px; margin: 0; }
@@ -1496,7 +1538,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.99.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.99.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2647,7 +2689,7 @@ const BANNER = () => BREIT.matches ? 600 : 360;   // Titelbild bei Favoriten & A
 const posterSpeicher = new Map();   // fertige Poster merken – spart Rechenzeit beim Filtern und Umschalten
 function poster(ev, gross, festeBreite) {
   // Breite des Posters passend zur Karte: so bleibt auf breiten Bildschirmen (Tablet, PC) der Titel sichtbar
-  const H = gross ? 160 : 128, hPx = gross ? 150 : 118;
+  const H = gross ? 160 : 128, hPx = BREIT.matches ? (gross ? 200 : 160) : gross ? 150 : 118;   // hPx = Höhe im CSS (.cover.poster)
   const karte = (document.getElementById("event-liste") || {}).clientWidth || 360;
   const W = festeBreite || Math.max(260, Math.floor(H * karte / hPx / 10) * 10);   // nicht breiter als die Karte, sonst schneidet das Handy links/rechts ab
   const pk = (ev.id || ev.name) + "|" + ev.datum + "|" + (gross ? 1 : 0) + "|" + W + "|" + (ev.lineup || []).join(",") + "|" + (ev.start || "") + "|" + SPRACHE;
@@ -3638,7 +3680,8 @@ function eventKarte(ev, rang) {
   }
   oben.append(eqFuer(ev));
   oben.append(sternKnopf(ev));
-  k.append(oben);
+  const links = el("div", "k-links"), rechts = el("div", "k-rechts"); k.append(links, rechts);
+  links.append(oben);
   if (merkliste.has(evKey(ev))) k.classList.add("gemerkt");
   const imPoster = (ev.name || "").replace(/\s+/g, " ").trim().length <= 60;   // das Poster zeigt Namen bis 60 Zeichen ganz (2 Zeilen) – nicht doppelt
   const titel = el("div", "titel" + (imPoster ? " im-poster" : ""), imPoster ? "" : ev.name);
@@ -3647,18 +3690,18 @@ function eventKarte(ev, rang) {
   else if (!rang && fuerDich(ev)) titel.append(el("span", "fuer-dich-tag", "FÜR DICH"));
   if ((partyNeu[evKey(ev)] || 0) >= 3) titel.append(el("span", "hot-tag", "🔥 HOT"));
   if (clubFolgt(ev)) titel.append(el("span", "club-tag", "❤️ DEIN CLUB"));
-  if (!imPoster || titel.childNodes.length) k.append(titel);
+  if (!imPoster || titel.childNodes.length) links.append(titel);
   if (laeuftJetzt(ev)) oben.querySelector(".z-uhr").append(el("span", "noch", "● " + nochText(ev)));
   const ort = el("div", "ort", [ev.club, ev.stadt].filter(Boolean).join(" · "));
   if (ev.club) { const fb = el("button", "club-folgen" + (clubFolgt(ev) ? " an" : ""), clubFolgt(ev) ? "❤️" : "♡"); fb.type = "button"; fb.title = clubFolgt(ev) ? "Club entfolgen" : "Club folgen"; fb.setAttribute("aria-label", fb.title); fb.onclick = (e) => { e.stopPropagation(); clubUmschalten(ev); }; ort.prepend(fb); }   // vorne: rutscht nie allein auf eine neue Zeile
   if (ev.adresse) ort.append(el("small", "", ev.adresse));
-  k.append(ort);
+  links.append(ort);
   if (ev.lineup && ev.lineup.length) {
     const meine = djsVon(ev);
-    if (meine.length) k.append(el("div", "dj-alarm", "❤️ Dein DJ spielt: " + meine.join(", ")));
-    k.append(lineupEl(ev.lineup, "lineup"));
+    if (meine.length) rechts.append(el("div", "dj-alarm", "❤️ Dein DJ spielt: " + meine.join(", ")));
+    rechts.append(lineupEl(ev.lineup, "lineup"));
   }
-  { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(ev); }; k.append(h); }
+  { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(ev); }; rechts.append(h); }
   const tags = el("div", "tags");
   if (istFestival(ev)) tags.append(festivalChip(ev));
   (ev.genre || []).forEach(g => tags.append(genreChip(g)));
@@ -3667,8 +3710,8 @@ function eventKarte(ev, rang) {
   if (TS[ev.tickets]) tags.append(el("span", "chip klein ts " + TS[ev.tickets][1], TS[ev.tickets][0]));
   { const vk = vorverkaufKnopf(ev); if (vk) tags.append(vk); }
   if (ev.alter) tags.append(el("span", "chip klein ts", ev.alter));
-  k.append(tags);
-  if (ev.tipp) k.append(el("div", "tipp", "→ " + (EN && ev.tipp_en || ev.tipp)));
+  rechts.append(tags);
+  if (ev.tipp) rechts.append(el("div", "tipp", "→ " + (EN && ev.tipp_en || ev.tipp)));
   k.append(anreiseBlock(ev));
   k.append(aktionen(ev, false));
   return k;

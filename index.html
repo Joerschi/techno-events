@@ -9,17 +9,18 @@
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Techno Events">
+<meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Techno Events</title>
-<meta property="og:title" content="Techno Events 🎧">
-<meta property="og:description" content="Alle Techno-Events fürs Wochenende – mit Fahrzeit, Tickets und Crew.">
-<meta property="og:image" content="https://techno.howeverto.me/vorschau.png">
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.0 -->
+<title>See You on the Floor</title>
+<meta property="og:title" content="See You on the Floor 🎧">
+<meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
+<meta property="og:image" content="https://techno.howeverto.me/vorschau.png?v=2">
 <meta property="og:image:width" content="256">
 <meta property="og:image:height" content="256">
 <meta property="og:type" content="website">
-<meta name="description" content="Alle Techno-Events fürs Wochenende – mit Fahrzeit, Tickets und Crew.">
+<meta name="description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
 <style>/* Schriften liegen auf dem eigenen Server (Datenschutz: keine Verbindung zu Google) */@font-face{font-family:"Unbounded";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Unbounded";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/unbounded-latin-900-normal.woff2) format("woff2")}@font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/space-mono-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-mono-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}</style>
 <style>
   :root {
@@ -56,7 +57,7 @@
   @media (min-width: 1024px) {
     .wrap .kopf { justify-content: space-between; margin: 10px 0 16px; }
     .wrap .kopf .logo { width: 116px; }
-    .wrap .kopf h1 .t1 { font-size: 5.2rem; } .wrap .kopf h1 .t2 { font-size: 1.7rem; margin-top: 10px; }
+    .wrap .kopf h1 .t1 { font-size: 6rem; } .wrap .kopf h1 .t2 { font-size: 3.4rem; margin-top: 10px; } .wrap .kopf-motto { font-size: 1.75rem; margin-top: 16px; } .wrap .kopf-was { font-size: 1.25rem; }
     .wrap .pb-uhr { max-width: none; }
     .wrap .box-pc { display: inline; }   /* hängende Boxen und Traverse links und rechts, gezeichnet neben der Zeichenfläche (−62 bis 422 statt 0 bis 360) */
     .wrap .booth svg { width: 74.38%; margin: 0 auto; overflow: visible; }   /* 360 / 484 */
@@ -654,7 +655,13 @@
   .scroll-leiste.an { opacity: 1; transition: opacity .1s; }
   .kopf { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 16px); margin: 6px 0 4px; }
   .kopf h1 { text-align: center; }
-  .kopf h1 .t1 { font-size: clamp(1.9rem, 9.4vw, 3rem); }
+  .kopf-mitte { min-width: 0; text-align: center; }
+  .kopf h1 .t1 { font-size: clamp(2.6rem, 15.6vw, 4.6rem); white-space: nowrap; }
+  .kopf h1 .t2 { display: block; font: 900 clamp(1.45rem, 8.7vw, 2.55rem)/1 Unbounded, sans-serif; letter-spacing: 0; white-space: nowrap; }
+  .kopf h1 .t2::before, .kopf h1 .t2::after { display: none; }
+  .kopf-motto { margin: 12px 0 0; font: 900 clamp(.86rem, 4.7vw, 1.35rem)/1.1 Unbounded, sans-serif; text-transform: uppercase; white-space: nowrap; color: var(--acid); text-shadow: 0 0 12px rgba(57,255,20,.65); }
+  .kopf-was { margin: 8px 0 4px; font: 700 clamp(.66rem, 3.75vw, 1rem)/1.2 "Space Mono", monospace; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; color: #fff; }
+  @media (max-width: 639px) { .kopf .logo { display: none; } }   /* am Handy braucht der Name die ganze Breite */
   .logo.rechts .logo-platte { animation-direction: reverse; }
   .kopf h1 { margin: 0; }
   .logo { width: clamp(48px, 14vw, 70px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 0 6px rgba(255,106,0,.55)) drop-shadow(0 0 14px rgba(255,16,240,.35)); }
@@ -679,6 +686,10 @@
   @keyframes funkeln { from { opacity: .25; } to { opacity: 1; } }
   .beat .booth .bx-licht { animation: ringPuls .9375s ease-out infinite; }
   .beat .booth .bx-bar { animation: barPuls .9375s ease-out infinite; }
+  /* «UTZ!» springt abwechselnd aus der linken und rechten Box, nur mit Musik */
+  .booth .utz { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; font: 900 17px Unbounded, sans-serif; fill: #ffe600; stroke: #1a0800; stroke-width: 2.4px; paint-order: stroke; text-anchor: middle; }
+  .beat .booth .utz { animation: utz .9375s ease-out infinite; } .beat .booth .utz.u2 { animation-delay: -.46875s; }
+  @keyframes utz { 0% { opacity: 0; transform: scale(.5); } 12% { opacity: 1; transform: scale(1.15); } 40% { opacity: 1; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(.95); } }
   @keyframes barPuls { 0% { opacity: 1; } 100% { opacity: .55; } }
   @keyframes ringPuls { 0% { opacity: .75; } 100% { opacity: .3; } }
   .booth .vu rect { animation: vu .46875s steps(1) infinite; }
@@ -1310,7 +1321,7 @@
   <div class="wrap">
     <div class="meta"><button class="meta-ort" id="meta-ort" title="Startort wechseln"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9" r="2.6" fill="currentColor"/></svg><b id="meta-start">DEIN STANDORT?</b></button><span class="meta-r"><button class="modus-btn" id="modus-btn" type="button" title="Floor / Lounge" aria-label="Floor / Lounge">🎛</button><span class="bpm">128 BPM</span><button class="sound-btn" id="sound-btn" aria-label="Sound an/aus">🔊</button></span></div>
     <div class="kopf">
-    <svg class="logo" viewBox="0 0 100 100" aria-label="Techno Events Logo">
+    <svg class="logo" viewBox="0 0 100 100" aria-label="See You on the Floor Logo">
       <defs>
         <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39ff14"/><stop offset=".35" stop-color="#00e5ff"/><stop offset=".7" stop-color="#ff10f0"/><stop offset="1" stop-color="#ff6a00"/></linearGradient>
       </defs>
@@ -1328,7 +1339,12 @@
       </g>
       <circle cx="50" cy="59" r="1.6" fill="#050505"/>
     </svg>
-    <h1 aria-label="Techno Events"><span class="t1" data-text="Techno">Techno</span><span class="t2">Events</span></h1>
+    <!-- NAME: steht hier, in APP_NAME (Skript), im <head>, in manifest.webmanifest, sw.js und tools/vorschau.py. Reserve-Name: See You on the Dance Floor -->
+    <div class="kopf-mitte">
+      <h1 aria-label="See You on the Floor"><span class="t1" data-text="See You">See You</span><span class="t2">on the Floor</span></h1>
+      <p class="kopf-motto">Loud. Late. Party.</p>
+      <p class="kopf-was">Electronic Dance Music Events</p>
+    </div>
     <svg class="logo rechts" aria-hidden="true" viewBox="0 0 100 100">
       
       <g class="logo-platte">
@@ -1433,6 +1449,7 @@
         <g class="woofer" style="transform-origin:29px 76.5px"><circle cx="29" cy="76.5" r="14" fill="url(#bx-membran)" stroke="#34343f" stroke-width="1.2"/><circle cx="29" cy="76.5" r="9.5" fill="none" stroke="#26262f" stroke-width="1"/><circle cx="29" cy="76.5" r="4.6" fill="#2c2c36" stroke="#4a4a58" stroke-width=".7"/></g>
         <g class="led-c" fill="#fff"><circle cx="6" cy="27" r="1.1"/><circle cx="52" cy="27" r="1.1"/><circle cx="6" cy="58.5" r="1.1"/><circle cx="52" cy="58.5" r="1.1"/><circle cx="6" cy="91" r="1.1"/><circle cx="52" cy="91" r="1.1"/></g>
       </g>
+      <g transform="rotate(-14 30 14)"><text class="utz" x="30" y="17">UTZ!</text></g><g transform="rotate(14 330 14)"><text class="utz u2" x="330" y="17">UTZ!</text></g>
       <rect x="66" y="104" width="228" height="18" rx="2" fill="#121217" stroke="#34343f" stroke-width="1"/>
       <g class="pult-led"><rect x="72.0" y="110" width="7" height="5" rx="1" fill="#00e5ff"/><rect x="81.0" y="110" width="7" height="5" rx="1" fill="#1fbfff"/><rect x="90.1" y="110" width="7" height="5" rx="1" fill="#4a8dff"/><rect x="99.1" y="110" width="7" height="5" rx="1" fill="#7a5cff"/><rect x="108.2" y="110" width="7" height="5" rx="1" fill="#a63dff"/><rect x="117.2" y="110" width="7" height="5" rx="1" fill="#d425f5"/><rect x="126.2" y="110" width="7" height="5" rx="1" fill="#ff10f0"/><rect x="135.3" y="110" width="7" height="5" rx="1" fill="#ff2a9d"/><rect x="144.3" y="110" width="7" height="5" rx="1" fill="#ff3d5e"/><rect x="153.4" y="110" width="7" height="5" rx="1" fill="#ff6a1f"/><rect x="162.4" y="110" width="7" height="5" rx="1" fill="#ff8a1f"/><rect x="171.4" y="110" width="7" height="5" rx="1" fill="#ffa01f"/><rect x="180.5" y="110" width="7" height="5" rx="1" fill="#ffa01f"/><rect x="189.5" y="110" width="7" height="5" rx="1" fill="#ff8a1f"/><rect x="198.6" y="110" width="7" height="5" rx="1" fill="#ff6a1f"/><rect x="207.6" y="110" width="7" height="5" rx="1" fill="#ff3d5e"/><rect x="216.6" y="110" width="7" height="5" rx="1" fill="#ff2a9d"/><rect x="225.7" y="110" width="7" height="5" rx="1" fill="#ff10f0"/><rect x="234.7" y="110" width="7" height="5" rx="1" fill="#d425f5"/><rect x="243.8" y="110" width="7" height="5" rx="1" fill="#a63dff"/><rect x="252.8" y="110" width="7" height="5" rx="1" fill="#7a5cff"/><rect x="261.8" y="110" width="7" height="5" rx="1" fill="#4a8dff"/><rect x="270.9" y="110" width="7" height="5" rx="1" fill="#1fbfff"/><rect x="279.9" y="110" width="7" height="5" rx="1" fill="#00e5ff"/></g>
       <g class="deck">
@@ -1492,7 +1509,7 @@
       <a href="#tickets"><span>★</span>Favoriten</a><a href="#weekend"><span>🔎</span>Filter</a><a href="#event-liste"><span>⚡</span>Weekend</a><a href="#ausblick"><span>🔭</span>Ausblick</a><a href="#" id="standort-btn" class="nav-ort" title="Startort wechseln"><span>📍</span><b id="standort-label">Standort</b></a>
     </nav>
 
-    <div class="standort-hilfe" id="standort-hilfe" hidden>Standort freigeben: <b>Einstellungen → Apps → (Chrome bzw. Techno Events) → Berechtigungen → Standort → Erlauben</b>. In Chrome zusätzlich: Schloss-Symbol neben der Adresse → Berechtigungen → Standort.</div>
+    <div class="standort-hilfe" id="standort-hilfe" hidden>Standort freigeben: <b>Einstellungen → Apps → (Chrome bzw. diese App) → Berechtigungen → Standort → Erlauben</b>. In Chrome zusätzlich: Schloss-Symbol neben der Adresse → Berechtigungen → Standort.</div>
 
     <div class="willkommen" id="willkommen" hidden><span>👋 <b>Neu hier?</b> Die App in 1 Minute erklärt.</span><button type="button" id="willkommen-los">Anleitung</button><button type="button" class="weg" id="willkommen-weg" aria-label="Ausblenden">✕</button></div>
     <div class="label" id="tickets"><b>// Meine Favoriten</b><small id="t-anzahl"></small></div>
@@ -1520,7 +1537,7 @@
 
     <footer>
       <button class="btn crew" id="install" hidden style="border-color:var(--cyan);color:var(--cyan);margin-bottom:10px">📲 Als App installieren</button>
-      <button class="btn acid crew" id="crew-link">🔗 Techno Events an die Crew – Link kopieren</button>
+      <button class="btn acid crew" id="crew-link">🔗 See You on the Floor an die Crew – Link kopieren</button>
       Quellen: Resident Advisor, Eventfrog, technoairlines, Guidle, zuri.net, luzern.com, Club-Websites. Instagram/Facebook nicht einsehbar.<br>
       Fahrpläne: Stand der Ausgabe – kurz vor Abfahrt im SBB-Link prüfen. Fahrzeiten Auto ab deinem Startort (📍 oben wählen), ohne Stau. Umkreis = Luftlinie.<br>
       📅 öffnet Google Kalender · 📍 öffnet Google Maps · 💬 fragt die Crew per WhatsApp · 🙋 sagt der Crew per WhatsApp zu.
@@ -1538,7 +1555,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.99.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.0.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1601,10 +1618,12 @@
 
 <script>
 // ======================================================================
-// TECHNO EVENTS – Daten kommen aus zwei Dateien neben dieser Seite:
+// SEE YOU ON THE FLOOR – Daten kommen aus zwei Dateien neben dieser Seite:
 //   tickets.json = deine Tickets (pflegt Claude, wenn du «Ticket für …» schreibst)
 //   events.json  = das Wochenende + Ausblick (erstellt jeden Donnerstag)
 // ======================================================================
+// Name der App: hier ändern gilt für alle Texte, Teilen-Bilder und Dateinamen im Skript
+const APP_NAME = "See You on the Floor", APP_ZEILEN = ["SEE YOU", "ON THE FLOOR"], APP_DATEI = "see-you-on-the-floor";
 const GUIDE_URL = "https://techno.howeverto.me/";
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const MONATE = ["JAN", "FEB", "MÄR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ"];
@@ -1623,12 +1642,12 @@ const DICT = {
   "Die App in 1 Minute erklärt.": "The app explained in 1 minute.", "Favoriten": "Favourites", "Neu hier?": "New here?", "Nur Morgenzug": "Morning train only",
   "ÖV hin & zurück": "Public transport both ways", "Standort": "Location", "Standort freigeben:": "Allow location:", "TAGE": "DAYS", "STD": "HRS", "SEK": "SEC",
   "nächste Wochen": "next weeks", "via SomaFM · werbefrei & hörerfinanziert": "via SomaFM · ad-free & listener-supported", "via NTS Radio · werbefrei": "via NTS Radio · ad-free", "↓ ZIEHEN ZUM AKTUALISIEREN": "↓ PULL TO REFRESH",
-  "📣 App empfehlen": "📣 Recommend the app", "📣 MEIN APP-TIPP FÜR DICH": "📣 MY APP TIP FOR YOU", "HOL SIE DIR! 🔥": "GET IT! 🔥", "ALLE PARTYS": "ALL PARTIES", "AN EINEM ORT": "IN ONE PLACE", "▲ DIE PARTY-APP": "▲ THE PARTY APP", "🎧 Techno · House · Trance": "🎧 Techno · House · Trance", "📍 Schweiz & Deutschland": "📍 Switzerland & Germany", "👥 Crew, Zusagen & Treffpunkt": "👥 Crew, RSVPs & meeting point", "⏰ Vorverkauf-Erinnerungen": "⏰ Presale reminders", "EINTRITT": "ADMISSION", "GRATIS · OHNE KONTO": "FREE · NO ACCOUNT", "✓ EMPFOHLEN": "✓ RECOMMENDED",
+  "📣 App empfehlen": "📣 Recommend the app", "📣 MEIN APP-TIPP FÜR DICH": "📣 MY APP TIP FOR YOU", "HOL SIE DIR! 🔥": "GET IT! 🔥", "ALLE PARTYS": "ALL PARTIES", "AN EINEM ORT": "IN ONE PLACE", "▲ DIE PARTY-APP": "▲ THE PARTY APP", "🎧 Techno · House · Trance · Drum & Bass": "🎧 Techno · House · Trance · Drum & Bass", "📍 Schweiz & Deutschland": "📍 Switzerland & Germany", "👥 Crew, Zusagen & Treffpunkt": "👥 Crew, RSVPs & meeting point", "⏰ Vorverkauf-Erinnerungen": "⏰ Presale reminders", "EINTRITT": "ADMISSION", "GRATIS · OHNE KONTO": "FREE · NO ACCOUNT", "✓ EMPFOHLEN": "✓ RECOMMENDED",
   "⚠️ Effekte reduzieren": "⚠️ Reduce effects", "✨ Effekte an": "✨ Effects on", "❓ Anleitung": "❓ Guide", "🎆 Party-Jahr": "🎆 Party year", "🎖 Party-Pass": "🎖 Party pass",
-  "👥 Crew beitreten": "👥 Join a crew", "📸 Als Story teilen": "📸 Share as story", "🔒 Datenschutz": "🔒 Privacy", "🔗 Techno Events an die Crew – Link kopieren": "🔗 Send Techno Events to your crew – copy link",
+  "👥 Crew beitreten": "👥 Join a crew", "📸 Als Story teilen": "📸 Share as story", "🔒 Datenschutz": "🔒 Privacy", [`🔗 ${APP_NAME} an die Crew – Link kopieren`]: `🔗 Send ${APP_NAME} to your crew – copy link`,
   "Made by Party People – for Party People 🎧": "Made by Party People – for Party People 🎧",
   ". In Chrome zusätzlich: Schloss-Symbol neben der Adresse → Berechtigungen → Standort.": ". In Chrome also: lock icon next to the address → Permissions → Location.",
-  "Einstellungen → Apps → (Chrome bzw. Techno Events) → Berechtigungen → Standort → Erlauben": "Settings → Apps → (Chrome or Techno Events) → Permissions → Location → Allow",
+  "Einstellungen → Apps → (Chrome bzw. diese App) → Berechtigungen → Standort → Erlauben": "Settings → Apps → (Chrome or this app) → Permissions → Location → Allow",
   "Fahrpläne: Stand der Ausgabe – kurz vor Abfahrt im SBB-Link prüfen. Fahrzeiten Auto ab deinem Startort (📍 oben wählen), ohne Stau. Umkreis = Luftlinie.": "Timetables as of the weekly edition – check the SBB link before you leave. Drive times from your start location (choose 📍 at the top), without traffic. Radius = as the crow flies.",
   "Quellen: Resident Advisor, Eventfrog, technoairlines, Guidle, zuri.net, luzern.com, Club-Websites. Instagram/Facebook nicht einsehbar.": "Sources: Resident Advisor, Eventfrog, technoairlines, Guidle, zuri.net, luzern.com, club websites. Instagram/Facebook not accessible.",
   "📅 öffnet Google Kalender · 📍 öffnet Google Maps · 💬 fragt die Crew per WhatsApp · 🙋 sagt der Crew per WhatsApp zu.": "📅 opens your calendar · 📍 opens Google Maps · 💬 asks your crew on WhatsApp · 🙋 tells your crew you're in.",
@@ -1639,7 +1658,7 @@ const DICT = {
   "Keine Events mit diesen Filtern – grösseren Umkreis wählen?": "No events with these filters – try a bigger radius?",
   "Wo feierst du?": "Where are you partying?", "LÄUFT GERADE": "ON NOW", "PARTYS AM WEEKEND": "PARTIES THIS WEEKEND", "NOCH": "", "TAG": "DAY", "BIS ZUM WEEKEND": "TO THE WEEKEND", "CREW-TRACK VON": "CREW TRACK BY", "MEIN MOMENT": "MY MOMENT", "mithören": "listen too", "🎬 Als Party Wrapped ansehen": "🎬 View as Party Wrapped", "Partys erlebt": "parties", "Party erlebt": "party", "AUF DER TANZFLÄCHE": "ON THE DANCEFLOOR", "Stunden": "hours", "UNTERWEGS": "ON THE ROAD", "Kilometer": "kilometres", "DEIN SOUND": "YOUR SOUND", "LIEBLINGS-LOCATION": "FAVOURITE VENUE", "HÖCHSTE PARTY": "HIGHEST PARTY", "BESTE PARTY": "BEST PARTY", "📸 Teilen": "📸 Share", "🌙 HEUTE NACHT": "🌙 TONIGHT", "🙋 ICH BIN DABEI": "🙋 I'M IN", "✓ DABEI": "✓ I'M IN", "🎟 ZUR PARTY": "🎟 TO THE PARTY", "⏳ BALD IST WEEKEND": "⏳ WEEKEND IS COMING", "🔥 FAST WEEKEND!": "🔥 ALMOST WEEKEND!", "🚀 HEUTE GEHT'S LOS!": "🚀 IT STARTS TONIGHT!", "TAGE": "DAYS", "STD": "HRS", "🔥 ES IST WEEKEND!": "🔥 IT'S THE WEEKEND!", "☀️ SONNTAG = DAYDANCE": "☀️ SUNDAY = DAYDANCE", "Raus mit dir – die Nacht wartet.": "Get out there – the night is waiting.", "Afterhour, Daydance oder Couch? Du entscheidest.": "Afterhour, daydance or couch? Your call.", "*gähn* … war's gut gestern? 😴": "*yawn* … was last night good? 😴", "Montag … zum Glück kommt das Weekend wieder 🫠": "Monday … luckily the weekend comes back 🫠", "Morgen ist Freitag! Schon was geplant? 🔥": "Tomorrow is Friday! Got plans? 🔥", "FREITAG! Partylaune! 🕺": "FRIDAY! Party mood! 🕺", "Ausgeschlafen? Heute Nacht geht's ab! 💃": "Slept in? Tonight's going to be wild! 💃", "Samstagnacht! Wo gehst du hin? 🪩": "Saturday night! Where are you going? 🪩", "Noch wach? Ich auch 🎧": "Still up? Me too 🎧", "Fr 20:00 · neue Partys ab Do.": "Fri 8 pm · new parties from Thu", "🥁 Tipp im Takt weiter …": "🥁 Keep tapping to the beat …", "🗳 CREW-ABSTIMMUNG": "🗳 CREW VOTE", "🗳 Stimme zurückgenommen": "🗳 Vote withdrawn", "🗳 Deine Stimme ist bei der Crew": "🗳 Your vote is in", "du": "you", "🔥 HOT": "🔥 HOT", "🎶 Crew-Track": "🎶 Crew track", "Teil einen Track oder ein Set mit deiner Crew – alle sehen ihn oben in der App (14 Tage lang).": "Share a track or set with your crew – everyone sees it at the top of the app (for 14 days).", "🎶 Mit Crew teilen": "🎶 Share with crew", "SoundCloud, Mixcloud, YouTube, Spotify, Apple Music oder Bandcamp": "SoundCloud, Mixcloud, YouTube, Spotify, Apple Music or Bandcamp", "🎶 Track ist bei deiner Crew": "🎶 Track sent to your crew", "Wo und wann trifft sich die Crew? Alle aus deiner Crew sehen es auf der Karte.": "Where and when does the crew meet? Everyone in your crew sees it on the card.", "z. B. Bahnhof Luzern, 21:30": "e.g. Lucerne station, 21:30", "📍 Treffpunkt speichern": "📍 Save meeting point", "📍 Treffpunkt steht": "📍 Meeting point set", "Treffpunkt gelöscht": "Meeting point removed", "📍 Treffpunkt:": "📍 Meeting point:", "📍 Treffpunkt ändern": "📍 Change meeting point", "📍 Treffpunkt festlegen": "📍 Set meeting point", "🎵 Geiler Track! Merken": "🎵 Great track! Save it", "🥐 Frühstück in der Nähe": "🥐 Breakfast nearby", "📸 Erinnerungsbild": "📸 Memory picture", "Deine gemerkten Momente – finde heraus, welcher Track das war:": "Your saved moments – find out which track it was:", "Tipp: Frag in der Crew-Gruppe, wer den Track kennt – oder schau, ob das Set später online kommt.": "Tip: ask your crew chat who knows the track – or check if the set goes online later.", "WIR WAREN": "WE WERE", "MIT DER CREW": "WITH THE CREW", "DABEI ✓": "THERE ✓", "ich": "me", "Guten Morgen, Sunrise-Raver! 🌅": "Good morning, sunrise raver! 🌅", "⚠️ Keine Verbindung": "⚠️ No connection", "Dauer-Raver": "Non-stop raver", "3 Wochenenden in Folge": "3 weekends in a row", "Sunrise-Raver": "Sunrise raver", "Am Wochenende zwischen 5 und 9 Uhr in der App": "In the app between 5 and 9 am on a weekend", "Track-Jäger": "Track hunter", "3 Tracks in der Party gemerkt": "Saved 3 tracks at a party", "Treffpunkt-Boss": "Meeting-point boss", "Treffpunkt für die Crew festgelegt": "Set a meeting point for the crew", "Crew-DJ": "Crew DJ", "Track mit der Crew geteilt": "Shared a track with the crew", "Erinnerungs-Sammler": "Memory collector", "Erinnerungsbild geteilt": "Shared a memory picture", "🫶 Safer Clubbing": "🫶 Safer clubbing", "IM NOTFALL": "IN AN EMERGENCY", "AUFEINANDER ACHTEN": "LOOK OUT FOR EACH OTHER", "INFOS & DRUG CHECKING": "INFO & DRUG CHECKING", "Sanität": "Ambulance", "Polizei": "Police", "Notruf EU": "EU emergency", "Notruf": "Emergency", "Giftnotruf": "Poison hotline", "Genug Wasser trinken und Pausen an der frischen Luft machen": "Drink enough water and take breaks in the fresh air", "Auf deine Crew achten – niemand geht allein heim": "Look out for your crew – nobody goes home alone", "Awareness-Team oder Personal im Club ansprechen, wenn es jemandem nicht gut geht": "Talk to the awareness team or club staff if someone isn't feeling well", "Im Notfall sofort Hilfe rufen und offen sagen, was genommen wurde": "In an emergency, call for help right away and say openly what was taken", "Anonym und kostenlos. Aktuelle Zeiten und Warnungen auf den Seiten der Angebote.": "Anonymous and free. Current hours and warnings on the services' websites.", "– Drug Checking (DIZ), Substanzwarnungen": "– drug checking (DIZ), substance warnings", "– Drug Checking & Beratung (Contact Nightlife)": "– drug checking & advice (Contact Nightlife)", "– Drug Checking (DIBS), Warnungen": "– drug checking (DIBS), warnings", "– Infos & Beratung von Party People für Party People": "– info & advice by party people for party people", "🎧 Was hörst du gern?": "🎧 What do you like to hear?", "Tipp 1–3 Sounds an – passende Partys rutschen nach oben.": "Tap 1–3 sounds – matching parties move to the top.", "✓ Fertig": "✓ Done", "Später": "Later", "Abbrechen": "Cancel", "ändern": "change", "💚 Für dich:": "💚 For you:", "FÜR DICH": "FOR YOU", "Maximal 3 – nimm erst einen raus": "Max. 3 – remove one first", "💚 Passende Partys stehen jetzt oben": "💚 Matching parties are now at the top", "Partys, die gerade laufen": "Parties happening right now", "Sag uns, wo du bist – dann siehst du die Partys in deiner Nähe.": "Tell us where you are – and see the parties near you.", "📍 Meinen Standort verwenden": "📍 Use my location", "🏠 Wohnort eingeben": "🏠 Enter my town", "📍 Standort blockiert – wähl einfach deine Region:": "📍 Location blocked – just pick your region:", "📍 Standort nicht gefunden – wähl einfach deine Region:": "📍 Location not found – just pick your region:", "Schweiz": "Switzerland", "München": "Munich", "Rhein-Main": "Rhine-Main", "Dieses Weekend ist durch 🥲": "This weekend is over 🥲", "Donnerstag früh kommen die nächsten Partys. Schau so lange in den Ausblick oder in deine Favoriten.": "The next parties drop on Thursday morning. Until then, check the outlook or your favourites.", "Noch nichts gemerkt – tipp auf ☆ bei einem Event.": "Nothing saved yet – tap ☆ on an event.",
   "Der Ausblick kommt mit der nächsten Ausgabe.": "Coming up arrives with the next edition.", "Die Top 3 kommen mit der nächsten Ausgabe.": "The top 3 arrive with the next edition.",
-  "Jeden Donnerstag früh erscheinen hier alle Techno-Events der nächsten drei Wochenenden.": "Every Thursday morning, all techno events for the next three weekends appear here.",
+  "Jeden Donnerstag früh erscheinen hier alle Partys der nächsten drei Wochenenden.": "Every Thursday morning, all parties for the next three weekends appear here.",
   "Noch keine Favoriten": "No favourites yet", "Tippe bei einem Event auf ☆ – dann erscheint es hier mit Countdown. Gespeichert nur auf deinem Handy.": "Tap ☆ on an event – it shows up here with a countdown. Saved only on your phone.",
   "✓ WAR DABEI": "✓ BEEN THERE", "⭐ Wie war's?": "⭐ How was it?", "Ort folgt": "Venue TBA", "HEUTE!": "TODAY!", "MORGEN!": "TOMORROW!", "● LÄUFT GERADE": "● HAPPENING NOW", "● LIVE": "● LIVE",
   "🚗 Losfahren": "🚗 Leave", "Start": "Start", "JETZT": "NOW", "Party läuft": "Party's on", "bis Abfahrt": "until departure", "bis Start": "until start", "🚀 Let's go": "🚀 Let's go",
@@ -1670,7 +1689,7 @@ const DICT = {
   "Nutzerzähler": "User counter", "Einmal pro Tag meldet die App anonym «ein Gerät war da» (gehashte Zufallsnummer und ob App oder Browser) an howeverto.me – keine IP, kein Standort, kein Name.": "Once a day the app anonymously reports “a device was here” (hashed random number and app or browser) to howeverto.me – no IP, no location, no name.",
   "Schriften": "Fonts", "Liegen direkt bei der App – es wird keine Verbindung zu Google Fonts aufgebaut.": "Hosted with the app – no connection to Google Fonts.", "Links": "Links",
   "Google Maps, Kalender, SBB, WhatsApp und Ticketseiten öffnen fremde Dienste – dort gelten deren Regeln.": "Google Maps, calendar, SBB, WhatsApp and ticket sites are third-party services – their rules apply there.", "Fragen? howeverto.me": "Questions? howeverto.me",
-  "❓ So funktioniert's": "❓ How it works", "Alle Techno-Events fürs Wochenende – mit Fahrzeit, Tickets und deiner Crew. So geht's:": "All techno events for the weekend – with drive time, tickets and your crew. Here's how:",
+  "❓ So funktioniert's": "❓ How it works", "Alle elektronischen Partys fürs Wochenende – mit Fahrzeit, Tickets und deiner Crew. So geht's:": "All electronic music parties for the weekend – with drive time, tickets and your crew. Here's how:",
   "⭐ Favoriten": "⭐ Favourites", "Stern ☆": "Star ☆", "bei einem Event antippen – es erscheint ganz oben unter «Meine Favoriten» mit Countdown.": "tap it on an event – it appears at the top under “My favourites” with a countdown.",
   "Nochmals tippen": "Tap again", "nimmt es wieder raus. Gespeichert nur auf deinem Handy.": "to remove it. Saved only on your phone.", "Vorbei?": "Over?", "Erlebte Events landen unter «Schon erlebt».": "Past events move to “Been there”.",
   "Beim Countdown und bei Favoriten (bis ca. 2 Wochen vorher) – bei Open-Airs mit Tipp, was du einpacken solltest.": "On the countdown and favourites (up to about 2 weeks ahead) – for open-airs with a tip on what to pack.",
@@ -1710,11 +1729,11 @@ const DICT = {
   "⚠️ Effekte reduziert – kein Strobo, keine Blitze": "⚠️ Effects reduced – no strobe, no flashes", "✨ Effekte wieder an": "✨ Effects back on", "Dieses Event ist nicht mehr in der aktuellen Ausgabe": "This event is no longer in the current edition",
   "☔ Regenjacke einpacken": "☔ Pack a rain jacket", "😎 Sonnenbrille & Sonnencreme nicht vergessen": "😎 Don't forget sunglasses & sunscreen", "🏔 Bestes Open-Air-Wetter!": "🏔 Perfect open-air weather!",
   "🧥 Open-Air bei Kälte – warm anziehen, Mütze & Handschuhe": "🧥 Cold open-air – dress warm, hat & gloves", "⚡ Gewitter möglich – Infos des Veranstalters checken": "⚡ Thunderstorms possible – check the organiser's info",
-  "📲 Auf dem iPhone installieren": "📲 Install on iPhone", "📲 Hol dir Techno Events als App aufs iPhone.": "📲 Get Techno Events as an app on your iPhone.", "So geht's": "How", "So kommt Techno Events als App auf dein iPhone:": "Here's how to get Techno Events as an app on your iPhone:",
+  "📲 Auf dem iPhone installieren": "📲 Install on iPhone", [`📲 Hol dir ${APP_NAME} als App aufs iPhone.`]: `📲 Get ${APP_NAME} as an app on your iPhone.`, "So geht's": "How", [`So kommt ${APP_NAME} als App auf dein iPhone:`]: `Here's how to get ${APP_NAME} as an app on your iPhone:`,
   "📲 Als App installieren": "📲 Install as app", "🆕": "🆕", "Rave": "Rave", "Melodic": "Melodic", "Bass & DnB": "Bass & DnB", "Hard Dance": "Hard Dance", "Acid & Electro": "Acid & Electro", "Trance & Psy": "Trance & Psy",
   "Progressive House & Trance": "Progressive House & Trance", "Deep House & Downtempo": "Deep House & Downtempo", "Dunkle Electronica": "Dark electronica", "Spacige Electronica": "Spacey electronica", "Classics · Electronic der 90er & 2000er": "Classics · electronic from the 90s & 2000s", "Techno · kuratiert von Felix Kröcher": "Techno · curated by Felix Kröcher", "Festival-Sets · Nature One & mehr": "Festival sets · Nature One & more",
   "Startort wechseln ": "Change start location", "Air-Horn": "Air horn", "Radio": "Radio", "Wer kommt mit? 🔥": "Who's coming? 🔥", "Wer kommt noch mit? 🔥": "Who else is coming? 🔥",
-  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "📱 In der Techno-Events-App öffnen": "📱 Open in the Techno Events app", "💾 Sichern": "💾 Backup", "💾 Wiederherstellen": "💾 Restore", "💾 Crew & Favoriten sichern": "💾 Back up crew & favourites", "💬 Per WhatsApp an mich": "💬 Send to myself via WhatsApp", "📋 Link kopieren": "📋 Copy link", "📤 Teilen …": "📤 Share …", "✓ Wiederherstellen": "✓ Restore", "Wiederherstellen ersetzt die Daten auf diesem Gerät.": "Restoring replaces the data on this device.", "Schick dir diesen Link selbst (z. B. per WhatsApp an dich oder als Notiz). Nach einem Neuinstallieren oder auf einem neuen Handy: Link antippen – Crew, Favoriten, Zusagen und Einstellungen sind wieder da.": "Send this link to yourself (e.g. via WhatsApp or as a note). After reinstalling or on a new phone: tap the link – crew, favourites, RSVPs and settings are back.", "⚠️ Der Link enthält deine Geräte-ID – wer ihn hat, kann in deiner Crew als du auftreten. Nur an dich selbst schicken.": "⚠️ The link contains your device ID – anyone who has it can appear as you in your crew. Only send it to yourself.", "📋 Sicherungs-Link kopiert": "📋 Backup link copied", "✓ Wiederhergestellt – lädt neu …": "✓ Restored – reloading …", "Sicherungs-Link ist beschädigt": "Backup link is damaged", "Vorverkauf in den Kalender": "Add ticket sale to calendar", "🎟 Tickets": "🎟 Tickets", "Mitfahren braucht das neue Server-Update": "Riding along needs the new server update", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "🎪 FESTIVAL": "🎪 FESTIVAL", "🎉 PARADE": "🎉 PARADE", "TAGE": "DAYS", "FESTIVAL-PASS": "FESTIVAL PASS", "🎪 DU + DEINE CREW": "🎪 YOU + YOUR CREW", "FESTIVAL-CREW? 🎪": "FESTIVAL CREW? 🎪", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Techno-Crew!*": "👥 *Join my techno crew!*",
+  "👉 Infos, Tickets & Anreise:": "👉 Info, tickets & travel:", "ICH BIN": "I'M", "📱 In der App öffnen": "📱 Open in the app", "💾 Sichern": "💾 Backup", "💾 Wiederherstellen": "💾 Restore", "💾 Crew & Favoriten sichern": "💾 Back up crew & favourites", "💬 Per WhatsApp an mich": "💬 Send to myself via WhatsApp", "📋 Link kopieren": "📋 Copy link", "📤 Teilen …": "📤 Share …", "✓ Wiederherstellen": "✓ Restore", "Wiederherstellen ersetzt die Daten auf diesem Gerät.": "Restoring replaces the data on this device.", "Schick dir diesen Link selbst (z. B. per WhatsApp an dich oder als Notiz). Nach einem Neuinstallieren oder auf einem neuen Handy: Link antippen – Crew, Favoriten, Zusagen und Einstellungen sind wieder da.": "Send this link to yourself (e.g. via WhatsApp or as a note). After reinstalling or on a new phone: tap the link – crew, favourites, RSVPs and settings are back.", "⚠️ Der Link enthält deine Geräte-ID – wer ihn hat, kann in deiner Crew als du auftreten. Nur an dich selbst schicken.": "⚠️ The link contains your device ID – anyone who has it can appear as you in your crew. Only send it to yourself.", "📋 Sicherungs-Link kopiert": "📋 Backup link copied", "✓ Wiederhergestellt – lädt neu …": "✓ Restored – reloading …", "Sicherungs-Link ist beschädigt": "Backup link is damaged", "Vorverkauf in den Kalender": "Add ticket sale to calendar", "🎟 Tickets": "🎟 Tickets", "Mitfahren braucht das neue Server-Update": "Riding along needs the new server update", "🚫 Ausverkauft": "🚫 Sold out", "🔥 Wenige Tickets": "🔥 Few tickets left", "🎟 Nur Abendkasse": "🎟 Door sales only", "🆓 Eintritt frei": "🆓 Free entry", "❤️ DEIN CLUB": "❤️ YOUR CLUB", "Ambient & Downtempo": "Ambient & Downtempo", "Party-Karte": "Party map", "Clubs folgen": "Following clubs", "Welchen Clubs du folgst, bleibt nur auf deinem Handy.": "Which clubs you follow stays on your phone only.", "🔎 DJ, Party oder Club suchen": "🔎 Search DJ, party or club", "Ausblick": "Outlook", "🔴 Crew zeigen: Ich bin hier": "🔴 Show crew: I'm here", "🔴 Crew sieht: du bist hier ✓": "🔴 Crew sees you're here ✓", "🔴 Deine Crew sieht, dass du hier bist": "🔴 Your crew can see you're here", "Live-Status entfernt": "Live status removed", "ICH BIN GRAD AUF": "I'M AT", "📍 Ich bin hier · teilen": "📍 I'm here · share", "🛋 Lounge – gedimmtes Nachtlicht, ruhiger Look": "🛋 Lounge – dimmed night light, calm look", "🎛 Floor – volle Lichtshow": "🎛 Floor – full light show", "↑ Favorit": "↑ Favourite", "✓ Verbunden": "✓ Connected", "📋 Link kopiert – im Status als Text einfügen": "📋 Link copied – paste it as caption", "DABEI!": "IN!", "🎪 FESTIVAL": "🎪 FESTIVAL", "🎉 PARADE": "🎉 PARADE", "TAGE": "DAYS", "FESTIVAL-PASS": "FESTIVAL PASS", "🎪 DU + DEINE CREW": "🎪 YOU + YOUR CREW", "FESTIVAL-CREW? 🎪": "FESTIVAL CREW? 🎪", "HEUTE NACHT": "TONIGHT", "MORGEN": "TOMORROW", "IN": "IN", "TAGEN": "DAYS", "Ich bin dabei": "I'm in", "wer kommt mit?": "who's coming?", "🙋 ICH BIN DABEI!": "🙋 I'M IN!", "👥 *Komm in meine Party-Crew!*": "👥 *Join my party crew!*",
   "Dann sehen wir in der App, wer an welches Event geht.": "Then we can see in the app who's going to which event.", "👉 Antippen & beitreten:": "👉 Tap & join:",
   "NOCH": "", "TAG": "DAY", "HEUTE": "TODAY", "WER KOMMT MIT? 🔥": "WHO'S COMING? 🔥", "MEIN PARTY-JAHR": "MY PARTY YEAR", "EVENT": "EVENT", "EVENTS": "EVENTS", "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE": "MADE BY PARTY PEOPLE – FOR PARTY PEOPLE"
 };
@@ -1734,7 +1753,7 @@ const REGELN = [
   [/^🕺 (\d+) Stunden auf der Tanzfläche$/, "🕺 $1 hours on the dancefloor"], [/^🕺 (\d+) Stunden getanzt$/, "🕺 $1 hours danced"], [/^🚗 (\d+) km unterwegs \(hin & zurück\)$/, "🚗 $1 km travelled (round trip)"], [/^🚗 (\d+) km unterwegs$/, "🚗 $1 km travelled"],
   [/^🎧 Dein Sound: /, "🎧 Your sound: "], [/^🏠 Lieblings-Location: (.+) \((\d+)×\)$/, "🏠 Favourite venue: $1 ($2×)"], [/^📍 Top-Stadt: /, "📍 Top city: "], [/^🏅 Beste Party: /, "🏅 Best party: "],
   [/^🎆 Dein Party-Jahr (\d+)$/, "🎆 Your party year $1"], [/^🎖 (\d+) neue Abzeichen – schau in deinen Party-Pass!$/, "🎖 $1 new badges – check your party pass!"], [/^🎖 Neues Abzeichen: /, "🎖 New badge: "],
-  [/^👥 (\d+) Party People nutzen Techno Events$/, "👥 $1 party people use Techno Events"], [/^✨ Neue Version (.+) – lädt …$/, "✨ New version $1 – loading …"],
+  [new RegExp("^👥 (\\d+) Party People nutzen " + APP_NAME + "$"), "👥 $1 party people use " + APP_NAME], [/^✨ Neue Version (.+) – lädt …$/, "✨ New version $1 – loading …"],
   [/^🔊 DROP! Viel Spass bei /, "🔊 DROP! Have fun at "], [/^🔊 Los geht's! Viel Spass bei /, "🔊 Here we go! Have fun at "], [/^❤️ Dein DJ spielt: /, "❤️ Your DJ is playing: "],
   [/^❤️ Du folgst jetzt /, "❤️ You now follow "], [/^Nicht mehr gefolgt: /, "Unfollowed: "], [/^❤️ Nur meine DJs \((\d+)\)$/, "❤️ My DJs only ($1)"], [/^🏠 Fahrzeiten ab /, "🏠 Drive times from "],
   [/^🎧 Reinhören · /, "🎧 Listen · "], [/^👥 Crew (.+) gespeichert$/, "👥 Crew $1 saved"], [/^Start (.*)$/, "Start $1"], [/ – wer kommt mit\? 🔥/, " – who's coming? 🔥"],
@@ -1799,7 +1818,7 @@ Object.assign(DICT, { "Wochenende": "Weekend", "bis zu 3 Wochenenden – oben um
   "Club-Modus": "Club mode", "läuft Musik, wird die App zum Club: Lichtshow, Laser im Takt und Nebel.": "while music plays, the app turns into a club: light show, lasers on the beat and fog.",
   "Display aus": "Screen off", "in der Android-App läuft das Radio weiter, auch bei gesperrtem Handy.": "in the Android app the radio keeps playing, even with the phone locked.",
   "erscheint früh am Morgen die neue Ausgabe – mit ⚡ Fresh Drop.": "the new edition arrives early in the morning – with a ⚡ fresh drop." });
-Object.assign(DICT, { "Psst … Musik? 🎶": "Psst … music? 🎶", "Drück mich! 🎧": "Tap me! 🎧", "Lust auf Techno?": "Fancy some techno?", "Ich bin bereit! 🔥": "I'm ready! 🔥", "Hände hoch! 🙌": "Hands up! 🙌", "Lauter! 🔥": "Louder! 🔥", "Tanz mit! 💃": "Dance! 💃", "Was für ein Track!": "What a track!" });
+Object.assign(DICT, { "Psst … Musik? 🎶": "Psst … music? 🎶", "Drück mich! 🎧": "Tap me! 🎧", "Lust auf Party?": "Fancy a party?", "Ich bin bereit! 🔥": "I'm ready! 🔥", "Hände hoch! 🙌": "Hands up! 🙌", "Lauter! 🔥": "Louder! 🔥", "Tanz mit! 💃": "Dance! 💃", "Was für ein Track!": "What a track!" });
 for (const k of Object.keys(DICT)) if (!k.endsWith(":")) DICT[k + ":"] = DICT[k] + ":";
 function sprachKnopf() {
   const b = document.createElement("button"); b.type = "button"; b.id = "sprache-link";
@@ -1899,7 +1918,7 @@ function kalenderLink(ev) {
     ev.genre && ev.genre.length ? "Genre: " + ev.genre.join(", ") : "",
     ev.preis ? "Preis: " + ev.preis : "",
     ev.link ? "Tickets/Infos: " + ev.link : "",
-    "", "Techno Events: " + eventLink(ev)
+    "", APP_NAME + ": " + eventLink(ev)
   ].filter((z, i, a) => z !== "" || (i > 0 && a[i - 1] !== "")).join("\n");
   const ort = [ev.club, ev.adresse].filter(Boolean).join(", ");
   return "https://calendar.google.com/calendar/render?action=TEMPLATE"
@@ -1920,7 +1939,7 @@ function icsEvent(ev) {
     "END:VEVENT"].join("\r\n");
 }
 function icsLaden(evs, name) {
-  const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Techno Events//DE", ...evs.map(icsEvent), "END:VCALENDAR"].join("\r\n");
+  const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + APP_NAME + "//DE", ...evs.map(icsEvent), "END:VCALENDAR"].join("\r\n");
   const url = URL.createObjectURL(new Blob([txt], { type: "text/calendar" }));
   const a = document.createElement("a"); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
@@ -2257,11 +2276,11 @@ async function sichernDialog() {
   f.append(el("p", "", "Schick dir diesen Link selbst (z. B. per WhatsApp an dich oder als Notiz). Nach einem Neuinstallieren oder auf einem neuen Handy: Link antippen – Crew, Favoriten, Zusagen und Einstellungen sind wieder da."));
   const anz = [crew.code ? "👥 Crew " + crew.code : "", `★ ${favoriten.length} Favoriten`, `🙋 ${zusagen.size} Zusagen`].filter(Boolean).join(" · ");
   f.append(el("p", "crew-check", anz));
-  const wa = waKnopf("btn wa", "https://wa.me/?text=" + encodeURIComponent("💾 Meine Techno-Events-Sicherung (nur für mich – nicht weitergeben):\n" + link), "💬 Per WhatsApp an mich");
+  const wa = waKnopf("btn wa", "https://wa.me/?text=" + encodeURIComponent("💾 Meine Sicherung von " + APP_NAME + " (nur für mich – nicht weitergeben):\n" + link), "💬 Per WhatsApp an mich");
   const kopie = el("button", "btn", "📋 Link kopieren"); kopie.type = "button";
   kopie.onclick = async () => { try { await navigator.clipboard.writeText(link); zeigeToast("📋 Sicherungs-Link kopiert"); } catch (e) { prompt("Link kopieren:", link); } };
   f.append(wa, kopie);
-  if (navigator.share) { const t = el("button", "btn", "📤 Teilen …"); t.type = "button"; t.onclick = () => navigator.share({ title: "Techno Events Sicherung", text: link }).catch(() => {}); f.append(t); }
+  if (navigator.share) { const t = el("button", "btn", "📤 Teilen …"); t.type = "button"; t.onclick = () => navigator.share({ title: APP_NAME + " – Sicherung", text: link }).catch(() => {}); f.append(t); }
   f.append(el("p", "crew-check", "⚠️ Der Link enthält deine Geräte-ID – wer ihn hat, kann in deiner Crew als du auftreten. Nur an dich selbst schicken."));
   // Zurückholen direkt hier – klappt auch, wenn der Link im Browser statt in der App aufgeht
   f.append(el("label", "", "📥 Sicherung zurückholen – Link hier einfügen"));
@@ -2304,7 +2323,7 @@ function neuerCrewCode() {
 }
 function einladenLink() {
   const text = [
-    `👥 *Komm in meine Techno-Crew!*`,
+    `👥 *Komm in meine Party-Crew!*`,
     `Dann sehen wir in der App, wer an welches Event geht.`,
     "",
     "👉 Antippen & beitreten:",
@@ -2527,7 +2546,7 @@ function radioStarten() {
   radioStatPause();   // Senderwechsel: bisherige Zeit dem alten Sender gutschreiben
   radio.laeuft = false; radio.server = radio.gut[radio.nr] || 0;   // Server, der zuletzt ging, zuerst
   radioVerbinden();
-  try { if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: SENDER[radio.nr].name, artist: "Techno Events Radio · " + (SENDER[radio.nr].quelle || "SomaFM"), album: "Techno Events", artwork: [{ src: new URL("radio-cover.png", location.href).href, sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+  try { if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: SENDER[radio.nr].name, artist: APP_NAME + " Radio · " + (SENDER[radio.nr].quelle || "SomaFM"), album: APP_NAME, artwork: [{ src: new URL("radio-cover.png", location.href).href, sizes: "512x512", type: "image/png" }] }); } catch (e) {}
 }
 document.getElementById("radio-knopf").onclick = () => {
   document.getElementById("radio").classList.add("offen"); document.getElementById("radio-leiste").hidden = false; radioAnzeigen(); radioVorwaermen();
@@ -2651,7 +2670,7 @@ function nutzungsArt() {
 }
 function nutzerZeigen(n) {
   const z = document.getElementById("nutzer"); if (!z || !n) return;
-  z.textContent = `👥 ${n} Party People nutzen Techno Events`; z.hidden = false;
+  z.textContent = `👥 ${n} Party People nutzen ${APP_NAME}`; z.hidden = false;
 }
 async function zaehlen() {
   const heute = new Date().toISOString().slice(0, 10);
@@ -2968,7 +2987,7 @@ function neonText(g, text, x, y, farbe, blur = 28) {
 }
 function kopfUndFuss(g) {
   g.textAlign = "center";
-  g.font = "700 40px 'Space Mono', monospace"; neonText(g, "// TECHNO EVENTS", 540, 150, FARBE.orange, 18);
+  g.font = "700 40px 'Space Mono', monospace"; neonText(g, "// " + APP_NAME.toUpperCase(), 540, 150, FARBE.orange, 18);
   g.font = "800 44px Inter, sans-serif"; g.fillStyle = "#fff"; g.fillText("techno.howeverto.me", 540, 1800);
   g.font = "700 30px 'Space Mono', monospace"; g.fillStyle = "#998f86"; g.fillText("MADE BY PARTY PEOPLE – FOR PARTY PEOPLE", 540, 1850);
 }
@@ -3239,10 +3258,17 @@ async function partyStory(ev, o) {
   const fest = istFestival(ev);
   if (fest) { wimpelKette(g, 1080, 0, 28, F, 30); if (!o.ticketBild) o = Object.assign({}, o, { ticket: Object.assign({ unten1: "FESTIVAL-PASS", unten2: "🎪 DU + DEINE CREW" }, o.ticket || {}) }); if (o.blase === "WER KOMMT MIT? 🔥") o = Object.assign({}, o, { blase: "FESTIVAL-CREW? 🎪" }); }
   g.textAlign = "center";
-  g.font = "700 34px 'Space Mono', monospace"; neonText(g, "// TECHNO EVENTS", 540, 96, FARBE.orange, 14);
+  g.font = "700 34px 'Space Mono', monospace"; neonText(g, "// " + APP_NAME.toUpperCase(), 540, 96, FARBE.orange, 14);
   // Überschrift: kleine Zeile + riesiges Neon
   if (o.klein) { g.font = "800 50px Inter, sans-serif"; g.fillStyle = "#fff"; g.fillText(tr(o.klein), 540, 192); }
-  const gt = tr(o.gross); let gr = 190;
+  if (o.grossZeilen) {
+    let y = 224;
+    for (const z of o.grossZeilen) {
+      let gz = 104; g.font = `900 ${gz}px Unbounded, sans-serif`; while (g.measureText(z).width > 800 && gz > 40) { gz -= 3; g.font = `900 ${gz}px Unbounded, sans-serif`; }
+      y += gz * .82; g.save(); g.shadowColor = o.grossFarbe || lf; g.shadowBlur = 40; g.fillStyle = z === o.grossZeilen[0] ? "#fff" : (o.grossFarbe || lf); g.fillText(z, 540, y); g.fillText(z, 540, y); g.restore(); y += 14;
+    }
+  }
+  const gt = o.gross ? tr(o.gross) : ""; let gr = 190;
   g.font = `900 ${gr}px Unbounded, sans-serif`; while (g.measureText(gt).width > 990 && gr > 70) { gr -= 6; g.font = `900 ${gr}px Unbounded, sans-serif`; }
   g.save(); g.shadowColor = o.grossFarbe || lf; g.shadowBlur = 60; g.fillStyle = o.grossFarbe || lf; g.fillText(gt, 540, 228 + gr * .78);
   g.shadowBlur = 8; g.fillStyle = "rgba(255,255,255,.35)"; g.fillText(gt, 540, 228 + gr * .78); g.restore();
@@ -3312,7 +3338,7 @@ async function storyTeilen(ev, dabei) {
   const c = await partyStory(ev, tage <= 0 ? { klein: "🔥 ES GEHT LOS", gross: "HEUTE NACHT", blase: "WER KOMMT MIT? 🔥" }
     : tage === 1 ? { klein: "⏳ NUR NOCH 1 NACHT SCHLAFEN", gross: "MORGEN!", blase: "WER KOMMT MIT? 🔥" }
     : { klein: tr("NUR NOCH"), gross: `${tage} ${tr("TAGE")}`, blase: "WER KOMMT MIT? 🔥" });
-  statusTeilen(c, "techno-events-story.png", eventLink(ev));
+  statusTeilen(c, APP_DATEI + "-story.png", eventLink(ev));
 }
 
 // ======================= APP EMPFEHLEN =======================
@@ -3320,7 +3346,7 @@ async function storyTeilen(ev, dabei) {
 // Statt eines Events steckt eine «App-Eintrittskarte» in der Szene. Link + kurzer Text gehen mit (für den Chat).
 function appTicketBauen(F) {
   const W = 940, P = 54, c = document.createElement("canvas"), g = c.getContext("2d"), lf = leuchtFarbe(F), r = zufall(F.h ^ 0xa99);
-  const punkte = ["🎧 Techno · House · Trance", "📍 Schweiz & Deutschland", "👥 Crew, Zusagen & Treffpunkt", "⏰ Vorverkauf-Erinnerungen"].map(tr);
+  const punkte = ["🎧 Techno · House · Trance · Drum & Bass", "📍 Schweiz & Deutschland", "👥 Crew, Zusagen & Treffpunkt", "⏰ Vorverkauf-Erinnerungen"].map(tr);
   const titel = [tr("ALLE PARTYS"), tr("AN EINEM ORT")];
   const yTitel = 128, gr = 84, yPunkte = yTitel + titel.length * gr * 1.08 + 40, yRiss = yPunkte + punkte.length * 66 + 30, H = yRiss + 132;
   c.width = W; c.height = H;
@@ -3359,11 +3385,11 @@ async function appEmpfehlen(knopf) {
   if (knopf) knopf.disabled = true;
   try {
     const F = eventFarben(null);
-    const c = await partyStory(null, { farben: F, klein: "📣 MEIN APP-TIPP FÜR DICH", gross: "TECHNO EVENTS", grossFarbe: FARBE.orange, blase: "HOL SIE DIR! 🔥", ticketBild: appTicketBauen(F) });
-    const text = EN ? `🎧 Do you know Techno Events? All techno, house & trance parties in Switzerland and Germany in one place – free, no account. 👉 ${GUIDE_URL}`
-                    : `🎧 Kennst du schon Techno Events? Alle Techno-, House- & Trance-Partys in der Schweiz und Deutschland an einem Ort – gratis, ohne Konto. 👉 ${GUIDE_URL}`;
+    const c = await partyStory(null, { farben: F, klein: "📣 MEIN APP-TIPP FÜR DICH", grossZeilen: APP_ZEILEN, grossFarbe: FARBE.orange, blase: "HOL SIE DIR! 🔥", ticketBild: appTicketBauen(F) });
+    const text = EN ? `🎧 Do you know ${APP_NAME}? All techno, house, trance & drum and bass parties in Switzerland and Germany in one place – free, no account. 👉 ${GUIDE_URL}`
+                    : `🎧 Kennst du schon ${APP_NAME}? Alle Techno-, House-, Trance- & Drum-and-Bass-Partys in der Schweiz und Deutschland an einem Ort – gratis, ohne Konto. 👉 ${GUIDE_URL}`;
     try { navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
-    await bildTeilen(c, "techno-events-app.png", text);
+    await bildTeilen(c, APP_DATEI + "-app.png", text);
   } finally { if (knopf) knopf.disabled = false; }
 }
 document.getElementById("empfehlen-link").onclick = (e) => appEmpfehlen(e.currentTarget);
@@ -3444,7 +3470,7 @@ function passZeigen() {
   if (djs.length) { const dl = el("div", "pass-stempel"); for (const d of djs) { const s = el("span", "", d + " ✕"); s.style.cursor = "pointer"; s.onclick = () => { djUmschalten(d); s.remove(); }; dl.append(s); } f.append(dl); }
   else f.append(el("p", "", "Noch keine. Bei einem Event auf «🎧 Reinhören» und dann auf 🤍 tippen."));
   const ics = el("button", "popup-link", "📅 Alle kommenden Favoriten in den Kalender"); ics.type = "button";
-  ics.onclick = () => { const k = favoriten.filter(x => x.datum && endDatum(x) > new Date()); if (!k.length) { zeigeToast("Keine kommenden Favoriten"); return; } icsLaden(k, "techno-events-favoriten.ics"); };
+  ics.onclick = () => { const k = favoriten.filter(x => x.datum && endDatum(x) > new Date()); if (!k.length) { zeigeToast("Keine kommenden Favoriten"); return; } icsLaden(k, APP_DATEI + "-favoriten.ics"); };
   f.append(ics);
   f.append(el("p", "ds-klein", "Alles nur auf deinem Handy gespeichert."));
   popup("🎖 Party-Pass", f);
@@ -3509,7 +3535,7 @@ async function jahrBild(r) {
 // ---- Kurzanleitung ----
 function guideZeigen() {
   const f = el("div", "guide");
-  f.append(el("p", "", "Alle Techno-Events fürs Wochenende – mit Fahrzeit, Tickets und deiner Crew. So geht's:"));
+  f.append(el("p", "", "Alle elektronischen Partys fürs Wochenende – mit Fahrzeit, Tickets und deiner Crew. So geht's:"));
   const teile = [
     ["⭐ Favoriten", [
       ["Stern ☆", "bei einem Event antippen – es erscheint ganz oben unter «Meine Favoriten» mit Countdown."],
@@ -5394,7 +5420,7 @@ function listeZeigen() {
   if (!daten.events.length) {
     const l = el("div", "leer");
     l.append(el("b", "", "Ausgabe wird erstellt"));
-    l.append(document.createTextNode("Jeden Donnerstag früh erscheinen hier alle Techno-Events der nächsten drei Wochenenden."));
+    l.append(document.createTextNode("Jeden Donnerstag früh erscheinen hier alle Partys der nächsten drei Wochenenden."));
     liste.append(l);
     return;
   }
@@ -5472,12 +5498,12 @@ function vorverkaufKnopf(ev) {
   const txt = vorverkaufText(ev); if (!txt) return null;
   const st = vorverkaufStart(ev), en = new Date(st.getTime() + 30 * 60e3);
   const titel = `${istFestival(ev) ? "🎪" : "🎟"} ${EN ? "Ticket sale" : "Vorverkauf"}: ${ev.name}`;
-  const info = [`${ev.name} · ${kurzDatum(ev)}${ev.start ? " " + ev.start : ""}${ev.club ? " · " + ev.club : ""}`, ev.link ? (EN ? "Tickets: " : "Tickets: ") + ev.link : "", "Techno Events: " + eventLink(ev)].filter(Boolean).join("\n");
+  const info = [`${ev.name} · ${kurzDatum(ev)}${ev.start ? " " + ev.start : ""}${ev.club ? " · " + ev.club : ""}`, ev.link ? (EN ? "Tickets: " : "Tickets: ") + ev.link : "", APP_NAME + ": " + eventLink(ev)].filter(Boolean).join("\n");
   const a = link("chip klein ts ts-gelb vv-knopf", "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(titel) + "&dates=" + gcalStamp(st) + "/" + gcalStamp(en) + "&ctz=Europe/Zurich&details=" + encodeURIComponent(info), txt + " · 📅");
   a.title = EN ? "Add ticket sale to calendar" : "Vorverkauf in den Kalender";
   if (IOS) a.onclick = (e) => {
     e.preventDefault();
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Techno Events//DE", "BEGIN:VEVENT", "UID:vv-" + evKey(ev).replace(/[^a-z0-9@.-]/gi, "") + "@techno.howeverto.me", "DTSTAMP:" + icsStempel(new Date()),
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//" + APP_NAME + "//DE", "BEGIN:VEVENT", "UID:vv-" + evKey(ev).replace(/[^a-z0-9@.-]/gi, "") + "@techno.howeverto.me", "DTSTAMP:" + icsStempel(new Date()),
       "DTSTART:" + icsStempel(st), "DTEND:" + icsStempel(en), "SUMMARY:" + icsText(titel), "DESCRIPTION:" + icsText(info.replace(/\\n/g, "\n")), ev.link ? "URL:" + ev.link : "",
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(titel), "TRIGGER:-PT15M", "END:VALARM",
       ...(istFestival(ev) ? ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(titel), "TRIGGER:-P1D", "END:VALARM"] : []),   // Festivals: schon am Vortag erinnern
@@ -5796,7 +5822,7 @@ new MutationObserver(() => {
 }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
 // ---- Maskottchen spricht: kurze Sprüche in der Sprechblase ----
-const SPRUECHE_AUS = ["Psst … Musik? 🎶", "Drück mich! 🎧", "Lust auf Techno?", "Ich bin bereit! 🔥"];
+const SPRUECHE_AUS = ["Psst … Musik? 🎶", "Drück mich! 🎧", "Lust auf Party?", "Ich bin bereit! 🔥"];
 const SPRUECHE_AN = ["Bass! 🔊", "Hände hoch! 🙌", "Lauter! 🔥", "Tanz mit! 💃", "Was für ein Track!", "One more! 🎶", "Feel the beat! ⚡"];
 function maskottchenSagt(text, ms = 2600) {
   const k = document.getElementById("radio-knopf"), b = k && k.querySelector(".m-blase");
@@ -5925,14 +5951,14 @@ async function pushEinschalten(fe) {
   // Erst die Erlaubnis – direkt aus dem Tipp heraus, sonst fragt das iPhone gar nicht
   let erlaubt = Notification.permission;
   if (erlaubt !== "granted") erlaubt = await Notification.requestPermission();
-  if (erlaubt !== "granted") { fe.textContent = EN ? "Notifications are blocked. Allow them in Settings → Notifications → Techno Events." : "Mitteilungen sind blockiert. Erlauben unter Einstellungen → Mitteilungen → Techno Events."; return false; }
+  if (erlaubt !== "granted") { fe.textContent = EN ? "Notifications are blocked. Allow them in Settings → Notifications → this app." : "Mitteilungen sind blockiert. Erlauben unter Einstellungen → Mitteilungen → diese App."; return false; }
   const reg = await navigator.serviceWorker.ready;
   const key = (await (await fetch(PUSH_URL + "?schluessel", { cache: "no-store" })).json()).key;
   let abo = await reg.pushManager.getSubscription();
   if (!abo) abo = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64urlBytes(key) });
   localStorage.setItem("te-push", "1"); localStorage.removeItem("te-push-stand");
   await pushSync(true);
-  await fetch(PUSH_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktion: "test", endpoint: abo.endpoint, titel: "🔊 Techno Events", text: EN ? "Reminders are on – see you on the dancefloor!" : "Erinnerungen sind an – wir sehen uns auf dem Dancefloor!" }) }).catch(() => {});
+  await fetch(PUSH_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktion: "test", endpoint: abo.endpoint, titel: "🔊 " + APP_NAME, text: EN ? "Reminders are on – see you on the dancefloor!" : "Erinnerungen sind an – wir sehen uns auf dem Dancefloor!" }) }).catch(() => {});
   return true;
 }
 async function pushAusschalten() {
@@ -5946,7 +5972,7 @@ function pushDialog() {
   const f = el("div", "crew-form");
   try { localStorage.setItem("te-push-hinweis", "1"); } catch (e) {}
   if (istIOS && !inEigenerApp) {
-    f.append(el("p", "", EN ? "On the iPhone, reminders only work once Techno Events is on your Home Screen – Apple’s rule. It takes 20 seconds:" : "Auf dem iPhone gehen Erinnerungen erst, wenn Techno Events auf dem Home-Bildschirm liegt – das ist Apples Regel. Dauert 20 Sekunden:"));
+    f.append(el("p", "", EN ? "On the iPhone, reminders only work once " + APP_NAME + " is on your Home Screen – Apple’s rule. It takes 20 seconds:" : "Auf dem iPhone gehen Erinnerungen erst, wenn " + APP_NAME + " auf dem Home-Bildschirm liegt – das ist Apples Regel. Dauert 20 Sekunden:"));
     const b = el("button", "btn acid", EN ? "📲 Show me how" : "📲 Zeig mir wie"); b.type = "button";
     f.append(b); const zu = popup(EN ? "🔔 Reminders" : "🔔 Erinnerungen", f); b.onclick = () => { zu(); iosAnleitung(); }; return;
   }
@@ -6027,7 +6053,7 @@ setTimeout(sicherungPruefen, 600);
 (() => {
   const q = location.search;
   if (!/Android/i.test(navigator.userAgent) || window.TechnoApp || !/[?&](crew|e|sicherung)=/.test(q)) return;
-  const b = el("a", "app-oeffnen", "📱 In der Techno-Events-App öffnen");
+  const b = el("a", "app-oeffnen", "📱 In der App öffnen");
   b.href = "intent://techno.howeverto.me/" + q + "#Intent;scheme=https;package=ch.technoevents.app;end";
   const zu = el("button", "", "✕"); zu.type = "button"; zu.onclick = (e) => { e.preventDefault(); w.remove(); };
   const w = el("div", "app-oeffnen-leiste"); w.append(b, zu); document.body.append(w);
@@ -6205,7 +6231,7 @@ document.addEventListener("click", (e) => {
       // Neue App-Version auf GitHub? Dann Seite neu laden, damit auch Design-Änderungen sofort da sind
       try {
         const html = await (await fetch(location.pathname, { cache: "no-store" })).text();
-        const neu = (html.match(/TECHNO EVENTS · (v[\d.]+)/) || [])[1];
+        const neu = (html.match(/TECHNO EVENTS · (v[\d.]+)/) || [])[1];   // steht als Kommentar oben im <head>, damit auch Versionen vor 2.0 das Update erkennen
         const jetzt = (document.getElementById("version").textContent.match(/v[\d.]+/) || [])[0];
         if (neu && jetzt && neu !== jetzt) { zeigeToast("✨ Neue Version " + neu + " – lädt …"); setTimeout(() => location.reload(), 700); return; }
       } catch (e) {}
@@ -6263,7 +6289,7 @@ function iosAnleitung() {
     const li = el("li", ""); li.innerHTML = `<span class="ios-nr">${i + 1}</span><span class="ios-sym">${symbol}</span><span class="ios-txt"><b class="ios-t">${titel}</b><small>${text}</small></span>`;
     ol.append(li);
   });
-  f.append(el("p", "", EN ? "Techno Events then works like a real app: own icon, full screen, push reminders." : "Danach läuft Techno Events wie eine echte App: eigenes Icon, Vollbild, Push-Erinnerungen."), ol,
+  f.append(el("p", "", EN ? APP_NAME + " then works like a real app: own icon, full screen, push reminders." : "Danach läuft " + APP_NAME + " wie eine echte App: eigenes Icon, Vollbild, Push-Erinnerungen."), ol,
     el("p", "crew-check", EN ? "💡 From now on, always open it via the icon – Safari and the app have separate storage. Take your favourites and crew along with 💾 Save / Restore." : "💡 Ab jetzt immer über das Icon öffnen – Safari und die App haben getrennte Speicher. Favoriten und Crew mit 💾 Sichern / Zurückholen mitnehmen."));
   popup(EN ? "📲 Install on iPhone" : "📲 Auf dem iPhone installieren", f);
 }
@@ -6276,7 +6302,7 @@ else if (istIOS) {
   let weg = null; try { weg = localStorage.getItem("te-ios-hinweis"); } catch (e) {}
   if (!weg) {
     const h = el("div", "willkommen");
-    h.append(el("span", "", "📲 Hol dir Techno Events als App aufs iPhone."));
+    h.append(el("span", "", `📲 Hol dir ${APP_NAME} als App aufs iPhone.`));
     const los = el("button", "", "So geht's"); los.type = "button"; los.onclick = iosAnleitung;
     const x = el("button", "weg", "✕"); x.type = "button"; x.setAttribute("aria-label", "Ausblenden");
     x.onclick = () => { h.remove(); try { localStorage.setItem("te-ios-hinweis", "1"); } catch (e) {} };

@@ -1,7 +1,7 @@
 {
-  "name": "Techno Events",
-  "short_name": "Techno Events",
-  "description": "Alle Techno-Events fürs Wochenende – mit Fahrzeit, Tickets, Wetter und Crew.",
+  "name": "See You on the Floor",
+  "short_name": "The Floor",
+  "description": "Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum & Bass und mehr – mit Fahrzeit, Tickets und Crew.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

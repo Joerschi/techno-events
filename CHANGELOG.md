@@ -1,4 +1,11 @@
-# Changelog – Techno Events
+# Changelog – See You on the Floor (bis v1.99.1: Techno Events)
+
+## v2.0.0 – 29.12.2026
+- Neuer Name: «See You on the Floor» mit «Loud. Late. Party.» und «Electronic Dance Music Events». Im Kopf, in allen Texten, Teilen-Bildern, Kalender-Einträgen und im Link-Vorschaubild. Unter dem App-Symbol steht «The Floor». Die Adresse techno.howeverto.me bleibt, Favoriten und Crew ebenso.
+- Kopf neu gestaltet: Der Name nutzt am Handy die ganze Breite, die Schallplatten stehen ab Tablet daneben.
+- Mit Musik springt «UTZ!» abwechselnd aus der linken und rechten Box. Ohne Musik oder mit «Effekte reduziert» bleibt es unsichtbar.
+- Texte sprechen jetzt alle elektronischen Partys an, nicht nur Techno.
+- Technik: Der Name steht im Skript an einer Stelle (`APP_NAME`), weitere Stellen sind im Kommentar «NAME:» aufgelistet. Der Kommentar mit der Version im `<head>` muss bleiben, daran erkennen ältere Versionen das Update.
 
 ## v1.99.1 – 29.12.2026
 - PC (ab 1024 px): Der Inhalt der Karten wächst mit. Links steht gross, wann und wo, rechts Line-up, Reinhören, Sounds und Tipp; Bild, Schrift und Knöpfe sind grösser. Gilt für Wochenende, Top 3, Ausblick und Favoriten.

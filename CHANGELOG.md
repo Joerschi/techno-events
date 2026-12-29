@@ -1,5 +1,10 @@
 # Changelog – Techno Events
 
+## v1.98.0 – 29.12.2026
+- Crowd im Club-Modus: Der Lichtrand folgt jetzt der echten Helligkeit der Lichtshow. Beim Blitz leuchtet er auf, im Dunkeln verschwindet er fast. Bleibt es länger dunkel, gehen ein paar Handy-Lichter an.
+- Alle tanzen anders: neun Moves (wippen, Seitenschritt, springen, Faust, Welle, klatschen, zeigen …), eigene Grösse, Frisur und eigenes Taktgefühl. Beim Drop springen fast alle, in ruhigen Szenen wird sanft gewippt.
+- «Effekte reduziert»: Die Crowd steht still, nur die Farbe wechselt. Spar-Modus zeichnet mit halber Bildrate.
+
 ## v1.97.0 – 29.12.2026
 - DJ-Pult als kleine Bühne: Traverse mit sechs Scheinwerfern, Discokugel vor warmer Lichtwand, Boxen mit Lichtring von Orange bis Violett und eine LED-Leiste am Pult.
 - Am PC (ab 1024 px) hängen aussen links und rechts Festival-Boxen an der Traverse, darunter steht je ein Bass. Alles endet an derselben Kante wie Countdown und Menü.

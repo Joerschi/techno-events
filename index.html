@@ -623,15 +623,9 @@
   .konfetti { position: fixed; top: 45%; left: 50%; width: 9px; height: 14px; z-index: 90; pointer-events: none; border-radius: 2px; animation: konfettiFlug 1.4s cubic-bezier(.2,.7,.4,1) forwards; }
   @keyframes konfettiFlug { 0% { transform: translate(0,0) rotate(0); opacity: 1; } 100% { transform: translate(var(--kx), var(--ky)) rotate(var(--kr)); opacity: 0; } }
   /* Crowd-Silhouette, CO₂, Moment-Knopf, Crew-Radio, Wrapped */
-  .crowd { position: fixed; left: 0; right: 0; bottom: 0; height: 138px; z-index: 4; pointer-events: none; display: none; }
+  .crowd { position: fixed; left: 0; right: 0; bottom: 0; height: 176px; z-index: 4; pointer-events: none; display: none; }   /* gezeichnet in crowdBauen() */
   body.beat .crowd { display: block; }
-  .crowd svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 -2px 3px var(--fc, #ff10f0)) drop-shadow(0 -1px 0 var(--fc, #ff10f0)); }   /* Gegenlicht: Umrisse leuchten in der Lichtfarbe */
-  @keyframes crowdWipp2 { 50% { transform: translateY(7px) scaleY(.98); } }
-  .crowd .reihe1 { transform-origin: 50% 100%; } .crowd .reihe2 { transform-origin: 50% 100%; }
-  body.beat:not(.ruhig) .crowd .reihe1 { animation: crowdWipp .46875s ease-in-out infinite; }
-  body.beat:not(.ruhig) .crowd .reihe2 { animation: crowdWipp .46875s ease-in-out -.23s infinite; }
-  @keyframes crowdWipp { 50% { transform: translateY(8px); } }
-  body.szene-blinder .crowd svg, body.szene-strobo .crowd svg { filter: drop-shadow(0 -2px 10px rgba(255,255,255,.7)); }
+  .crowd canvas { width: 100%; height: 100%; display: block; }
   .co2 { position: fixed; bottom: 0; width: 38vw; height: 0; z-index: 4; pointer-events: none; opacity: 0;
     background: radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.95), rgba(230,235,255,.6) 35%, rgba(200,210,255,.15) 65%, transparent 75%); filter: blur(6px); }
   .co2.l { left: 4vw; } .co2.r { right: 4vw; }
@@ -1501,7 +1495,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.97.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.98.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -4618,25 +4612,144 @@ function konfetti() {
 }
 
 // ======================= CROWD, CO₂, MEIN MOMENT =======================
+// Die Crowd wird Bild für Bild auf eine Zeichenfläche gemalt (statt zwei starrer Reihen): Jede Person hat eigene Moves, Grösse,
+// Frisur und Taktgefühl. Der Lichtrand liest die echte Helligkeit der Lichtshow ab – ist es dunkel, verschwindet er fast.
 (function crowdBauen() {
-  const h = 92, w = Math.max(240, Math.round(Math.min(innerWidth, 1400) / 1.5)); let r1 = "", r2 = "";   // 1.5× grösser, nicht verzerrt
-  for (let i = 0, x = -10; x < w + 20; i++) {           // zwei Reihen Köpfe mit Schultern, ab und zu Hände hoch
-    const k = 9 + (i * 7 % 5), y = 52 + (i * 13 % 9);
-    r2 += `<circle cx="${x + 6}" cy="${y - 14}" r="${k * .8}"/><rect x="${x - 8}" y="${y - 6}" width="${k * 2.4}" height="60" rx="10"/>`;
-    if (i % 3 === 1) r2 += `<path d="M${x - 4} ${y - 4} L${x - 14} ${y - 40}" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M${x + 16} ${y - 4} L${x + 24} ${y - 42}" stroke="#000" stroke-width="5" stroke-linecap="round"/>`;
-    x += 24 + (i * 11 % 9);
-  }
-  for (let i = 0, x = 0; x < w + 20; i++) {
-    const k = 12 + (i * 5 % 4), y = 76 + (i * 7 % 6);
-    r1 += `<circle cx="${x + 8}" cy="${y - 16}" r="${k}"/><rect x="${x - 10}" y="${y - 6}" width="${k * 2.6}" height="40" rx="12"/>`;
-    if (i % 2 === 0) r1 += `<path d="M${x - 6} ${y - 2} L${x - 18} ${y - 50}" stroke="#000" stroke-width="7" stroke-linecap="round"/>`;
-    x += 34 + (i * 9 % 10);
-  }
-  const c = el("div", "crowd");
-  c.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><g class="reihe2" fill="#050307">${r2}</g><g class="reihe1" fill="#000">${r1}</g></svg>`;
-  document.body.append(c);
+  const HOEHE = 176, c = el("div", "crowd"), cv = document.createElement("canvas"), g = cv.getContext("2d");
+  cv.setAttribute("aria-hidden", "true"); c.append(cv); document.body.append(c);
   for (const s of ["l", "r"]) { const co = el("div", "co2 " + s); co.id = "co2-" + s; document.body.append(co); }
   const m = el("button", "moment-knopf", "📸"); m.type = "button"; m.title = "Mein Moment teilen"; m.onclick = momentTeilen; document.body.append(m);
+
+  // Szene → [Lichtfarbe (null = Farbe der Phrase), Stärke 0–1]
+  const LICHT = { warm: ["#ff9a4d", .8], violett: ["#a77bff", .9], rotraum: ["#ff2a48", 1], rot: ["#ff2a48", .9], gruen: ["#39ff14", .9], uv: ["#8a2bff", .5], amber: ["#ffb347", .75],
+    konturen: ["#ff8a4d", .7], roehren: ["#dfe6ff", 1], blinder: ["#ffffff", 1], strobo: ["#ffffff", 1], blitze: ["#e6e9ff", 1], hell: ["#ffeccf", .9], dunkel: [null, .06] };
+  // Körperhaltung zu einem Zeitpunkt b (in Schlägen): hoch/runter, seitlich, Neigung, Kopf, Hände links/rechts (Einheit: Kopfradius, ab Hals)
+  const S = Math.sin, PI = Math.PI, tief = b => .5 + .5 * Math.cos(2 * PI * b);
+  const MOVES = {
+    wippen: b => [.4 * tief(b), .12 * S(PI * b), .02 * S(PI * b), .14 * S(PI * b), -1.5, 3.6, 1.5, 3.6],
+    schritt: b => [.3 * tief(b), .75 * S(PI * b), .08 * S(PI * b), -.1 * S(PI * b), -1.9, 2.9 + .5 * S(PI * b), 1.9, 2.9 - .5 * S(PI * b)],
+    springen: b => [.35 - 1.35 * Math.abs(S(PI * b)), 0, 0, .06 * S(PI * b), -1.5, -2.2 - .4 * tief(b), 1.5, -2.2 - .4 * tief(b)],
+    faust: b => [.35 * tief(b), .1 * S(PI * b), .05, .1 * S(PI * b), -1.5, 3.6, 1.2 + .15 * S(PI * b), -2.7 + 1.1 * tief(b)],
+    welle: b => [.25 * tief(b), .35 * S(PI * b / 2), .06 * S(PI * b / 2), .1 * S(PI * b / 2), -1.3 + .9 * S(PI * b / 2), -2.5, 1.3 + .9 * S(PI * b / 2), -2.5],
+    wechsel: b => [.35 * tief(b), .2 * S(PI * b), .05 * S(PI * b), .08 * S(PI * b), -1.5, -1.8 - .9 * S(PI * b), 1.5, -1.8 + .9 * S(PI * b)],
+    klatschen: b => { const k = Math.pow(Math.max(0, Math.cos(PI * b)), 3), x = .15 + 1.25 * (1 - k); return [.35 * tief(b), 0, 0, .06 * S(PI * b), -x, -2.4, x, -2.4]; },
+    zeigen: b => [.4 * tief(b), .15 * S(PI * b), -.04, .16 * S(PI * b), -1.5, 3.6, .9 + .25 * S(PI * b), -2.9 + .3 * tief(b)],
+    handy: b => [.12 * tief(b), .1 * S(PI * b / 2), .02 * S(PI * b / 2), 0, -1.5, 3.6, .8, -2.5]
+  };
+  const LAUNE = {
+    ruhig: ["wippen", "wippen", "wippen", "schritt", "schritt", "welle", "zeigen", "handy"],
+    groove: ["wippen", "schritt", "schritt", "faust", "faust", "welle", "wechsel", "klatschen", "zeigen", "springen", "handy"],
+    aufbau: ["faust", "faust", "wechsel", "klatschen", "klatschen", "welle", "zeigen", "springen"],
+    drop: ["springen", "springen", "springen", "springen", "faust", "wechsel", "welle"]
+  };
+  const laune = sz => sz === "blinder" || sz === "regenbogen" ? "drop" : /^(faecher-schnell|strobo|roehren)$/.test(sz) ? "aufbau"
+    : /^(dunkel|uv)$/.test(sz) || document.body.classList.contains("club-1") ? "ruhig" : "groove";
+  const wahl = l => l[Math.floor(Math.random() * l.length)];
+
+  let leute = [], B = 0, dpr = 1, schlag = 0, zuletzt = 0, laeuft = false, licht = 0, dunkelSeit = 0, alteSzene = null;
+  const lichtEl = () => document.querySelector(".licht-raum"), showEl = () => document.querySelector(".lichtshow");
+  function aufstellen() {
+    B = innerWidth; dpr = Math.min(devicePixelRatio || 1, document.body.classList.contains("leicht") ? 1 : 2);
+    cv.width = Math.round(B * dpr); cv.height = HOEHE * dpr; leute = [];
+    for (const vorn of [false, true]) {
+      const abstand = vorn ? 62 : 46;
+      for (let x = -10 + Math.random() * 20; x < B + 30; x += abstand * (.8 + Math.random() * .45)) {
+        const r = (vorn ? 16 : 12) * (.88 + Math.random() * .26);
+        leute.push({ vorn, x, r, y: HOEHE - (vorn ? 27 : 60) + (Math.random() - .5) * 11, m: Math.random() < .5 ? -1 : 1, versatz: (Math.random() - .5) * .16,
+          kraft: .7 + Math.random() * .5, frisur: Math.floor(Math.random() * 8), halb: Math.random() < .15,
+          move: wahl(LAUNE.groove), vorher: "wippen", mix: 1, wechsel: 4 + Math.random() * 16, lampe: Math.random() < .16 });
+      }
+    }
+  }
+  function neuerMove(p, l) { const n = wahl(LAUNE[l]); if (n !== p.move) { p.vorher = p.move; p.move = n; p.mix = 0; } p.wechsel = schlag + 8 + Math.random() * 16; }
+
+  // Arm mit Ellbogen: Schulter → Ellbogen → Hand (Zweiknochen-Rechnung, der Ellbogen zeigt nach aussen)
+  function arm(sx, sy, hx, hy, seite, l) {
+    let dx = hx - sx, dy = hy - sy; const d = Math.hypot(dx, dy) || 1, max = l * 1.98;
+    if (d > max) { dx *= max / d; dy *= max / d; hx = sx + dx; hy = sy + dy; }
+    const e = Math.min(d, max), h = Math.sqrt(Math.max(0, l * l - e * e / 4)), nx = -dy / e, ny = dx / e, v = nx * seite >= 0 ? 1 : -1;
+    g.moveTo(sx, sy); g.lineTo(sx + dx / 2 + nx * h * v, sy + dy / 2 + ny * h * v); g.lineTo(hx, hy);
+    return [hx, hy];
+  }
+  // Silhouette; w = um wie viel sie rundum grösser gezeichnet wird (für den Lichtrand)
+  function silhouette(p, h, w) {
+    const r = p.r, kx = h[3] * r * 1.2, ky = -r * 1.05;
+    g.beginPath(); g.roundRect(-r * 1.5 - w, r * .12 - w, r * 3 + 2 * w, 130, r * .85); g.fill();
+    g.beginPath(); g.arc(kx, ky, r + w, 0, 7); g.fill();
+    g.beginPath();
+    if (p.frisur === 1) g.arc(kx, ky - r * 1.15, r * .45 + w, 0, 7);                                                              // Dutt
+    else if (p.frisur === 2) g.roundRect(kx - r - w, ky - w, r * 2 + 2 * w, r * 1.6 + 2 * w, r * .35);          // lange Haare
+    else if (p.frisur === 3) for (let i = 0; i < 5; i++) { const a = PI * (1 + i / 4); g.moveTo(kx, ky); g.arc(kx + Math.cos(a) * r * .8, ky + S(a) * r * .75, r * .48 + w, 0, 7); }   // Locken
+    else if (p.frisur === 4) g.roundRect(kx - r * 1.35 - w, ky - r * .5 - w, r * 2.7 + 2 * w, r * .3 + 2 * w, r * .15);            // Hut
+    else if (p.frisur === 5) { g.roundRect(kx - r * 1.3 - w, ky - r * .4 - w, r * .55 + 2 * w, r * .95 + 2 * w, r * .25); g.roundRect(kx + r * .75 - w, ky - r * .4 - w, r * .55 + 2 * w, r * .95 + 2 * w, r * .25); }   // Kopfhörer
+    g.fill();
+    g.lineWidth = r * .56 + 2 * w; g.beginPath();
+    arm(-r * 1.2, r * .55, h[4] * r, h[5] * r, -1, r * 1.75); const hand = arm(r * 1.2, r * .55, h[6] * r, h[7] * r, 1, r * 1.75); g.stroke();
+    return hand;
+  }
+  function malen(sz, farbe, still) {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, B, HOEHE); g.lineCap = g.lineJoin = "round";
+    const leicht = document.body.classList.contains("leicht");
+    const rand = g.createLinearGradient(0, -48, 0, 34); rand.addColorStop(0, farbe); rand.addColorStop(.6, farbe); rand.addColorStop(1, "transparent");   // Licht kommt von oben
+    const stufe = document.body.classList.contains("club-1") ? .7 : 1, wo = B * (.5 + .5 * S(schlag * PI / 16));   // der hellste Fleck wandert über die Crowd
+    const nah = Math.max(260, B * .45), lampen = still ? 0 : Math.max(0, Math.min(1, (schlag - dunkelSeit - 1) / 2)) * (sz === "dunkel" ? 1 : 0);
+    for (const p of leute) {
+      const b = (still ? p.wechsel : schlag + p.versatz) * (p.halb ? .5 : 1);
+      let h = MOVES[p.move](b);
+      if (p.mix < 1) { const a = MOVES[p.vorher](b), u = p.mix * p.mix * (3 - 2 * p.mix); h = h.map((v, i) => a[i] + (v - a[i]) * u); }
+      if (p.m < 0) h = [h[0], -h[1], -h[2], -h[3], -h[6], h[7], -h[4], h[5]];
+      const k = p.kraft * stufe, d = (p.x - wo) / nah, hell = Math.min(1, licht * (.5 + .5 * Math.exp(-d * d)) * (p.vorn ? 1 : .8));
+      g.save(); g.translate(p.x + h[1] * p.r * k, p.y + h[0] * p.r * k); g.rotate(h[2] * k);
+      g.fillStyle = g.strokeStyle = rand;
+      if (!leicht) { g.globalAlpha = hell * .22; silhouette(p, h, 4.5); }
+      g.globalAlpha = hell; silhouette(p, h, 1.5);
+      g.globalAlpha = 1; g.fillStyle = g.strokeStyle = p.vorn ? "#000" : "#050307";
+      const hand = silhouette(p, h, 0);
+      const mitHandy = p.move === "handy" && p.mix > .6;
+      if (mitHandy) {                                       // man sieht das leuchtende Display von hinten
+        const [hx, hy] = p.m > 0 ? hand : [Math.max(h[4] * p.r, -p.r * 4), h[5] * p.r], q = p.r;
+        g.fillStyle = "#000"; g.fillRect(hx - q * .42, hy - q * 1.15, q * .84, q * 1.3); g.fillStyle = "#9fc4ff"; g.globalAlpha = .55; g.fillRect(hx - q * .32, hy - q * 1.02, q * .64, q * 1.02);
+      } else if (p.lampe && lampen > 0) {                   // bleibt es dunkel, gehen ein paar Handy-Lichter an
+        const hx = h[6] * p.r, hy = Math.min(h[7] * p.r, -p.r * 2.4), q = p.r; g.globalAlpha = lampen;
+        g.strokeStyle = "#000"; g.lineWidth = q * .56; g.beginPath(); const [lx, ly] = arm(q * 1.2, q * .55, hx, hy, 1, q * 1.75); g.stroke();
+        const s = g.createRadialGradient(lx, ly - q * .4, 0, lx, ly - q * .4, q * 1.3); s.addColorStop(0, "#fff"); s.addColorStop(.18, "rgba(235,240,255,.75)"); s.addColorStop(1, "rgba(200,215,255,0)");
+        g.fillStyle = s; g.fillRect(lx - q * 1.3, ly - q * 1.7, q * 2.6, q * 2.6);
+      }
+      g.restore();
+    }
+  }
+  const phrasenFarbe = () => { const f = document.body.style.getPropertyValue("--fc").trim(); return /^#[0-9a-f]{6}$/i.test(f) ? f : "#ff10f0"; };
+  function lichtJetzt(sz, still) {
+    const [farbe, staerke] = LICHT[sz] || [null, .85];
+    if (still || !showEl()) return [farbe || phrasenFarbe(), staerke * .6];
+    const raum = +getComputedStyle(lichtEl()).opacity, puls = Math.exp(-(schlag % 1) * 2.2);
+    const an = /^(faecher|laser$)/.test(sz) ? .35 + .65 * puls : +getComputedStyle(showEl()).opacity * (/^(blinder|strobo|blitze)$/.test(sz) ? 1 : .75 + .25 * puls);   // Fächer und Laser leuchten ausserhalb der .lichtshow
+    return [farbe || phrasenFarbe(), staerke * an * (.35 + .65 * raum)];
+  }
+  const sichtbar = () => { const b = document.body.classList; return b.contains("beat") && !b.contains("lounge") && !b.contains("karte-offen"); };
+  function bild(t) {
+    if (!sichtbar() || ruhig) { laeuft = false; if (sichtbar()) standbild(); return; }
+    requestAnimationFrame(bild);
+    if (document.body.classList.contains("leicht") && t - zuletzt < 30) return;   // Spar-Modus: halbe Bildrate
+    const dt = Math.min(.1, Math.max(0, (t - zuletzt) / 1000)); zuletzt = t; schlag += dt * bpm / 60;
+    if (szene !== alteSzene) {
+      alteSzene = szene; if (szene === "dunkel") dunkelSeit = schlag;
+      const l = laune(szene);
+      for (const p of leute) if (l === "drop") { if (Math.random() < .85) neuerMove(p, l); } else if (Math.random() < .5) p.wechsel = schlag + Math.random() * 3;   // nicht alle im selben Moment
+    }
+    for (const p of leute) { if (schlag > p.wechsel) neuerMove(p, laune(szene)); if (p.mix < 1) p.mix = Math.min(1, p.mix + dt * 2.2); }
+    const [farbe, ziel] = lichtJetzt(szene, false);
+    licht = ziel > licht ? ziel : Math.max(ziel, licht - dt * 6);   // geht sofort an, klingt kurz nach
+    malen(szene, farbe, false);
+  }
+  function standbild() { const [f, l] = lichtJetzt(szene, true); licht = l; malen(szene, f, true); }   // «Effekte reduziert»: niemand bewegt sich, nur die Farbe der Szene
+  function los() {
+    if (!sichtbar()) return;
+    if (B !== innerWidth || !leute.length) aufstellen();
+    if (ruhig) standbild(); else if (!laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(bild); }
+  }
+  new MutationObserver(los).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", () => { if (sichtbar() && B !== innerWidth) { aufstellen(); if (ruhig) standbild(); } });
 })();
 function co2() {
   if (document.body.classList.contains("ruhig")) return;

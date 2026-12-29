@@ -1,5 +1,8 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.5 – 29.12.2026
+- PC (ab 1024 px): Der ganze Name steht in einer Zeile von Schallplatte zu Schallplatte, darunter «Loud. Late. Party.» und «Electronic Dance Music Events» in einer Reihe. Der Kopf ist flacher, das Menü rutscht höher. Handy und Tablet unverändert.
+
 ## v2.0.4 – 29.12.2026
 - Handy und Tablet: Die Schallplatten im Kopf stehen links und rechts genau an der Kante der Blöcke, unter den Zeilen ist mehr Luft.
 

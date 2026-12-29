@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.4 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.5 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -55,10 +55,17 @@
   /* Kopfbereich am PC: Logo, Countdown, DJ-Pult und Menü schliessen alle an derselben Kante ab */
   .box-pc { display: none; }
   @media (min-width: 1024px) {
-    .wrap .kopf { gap: 40px; margin: 12px 0 20px; }   /* Schallplatten an der gemeinsamen Kante der Blöcke */
-    .wrap .kopf-mitte { flex: 0 1 600px; }
-    .wrap .kopf .logo { width: 116px; }
-    .wrap .kopf h1 .t1 { font-size: 4.4rem; letter-spacing: .05em; margin-right: -.05em; } .wrap .kopf h1 .t2 { font-size: 1.25rem; letter-spacing: .3em; gap: 16px; margin-top: 12px; } .wrap .kopf h1 .t2::after { margin-left: -.3em; } .wrap .kopf-motto { font-size: 1.15rem; letter-spacing: .06em; margin-top: 16px; } .wrap .kopf-was { font-size: .95rem; letter-spacing: .12em; margin-top: 9px; }
+    /* Kopf am PC: ganzer Name in einer Zeile von Platte zu Platte, darunter beide Texte in einer Reihe */
+    .wrap .kopf { gap: 0; margin: 14px 0 22px; }
+    .wrap .kopf-mitte { flex: 0 0 auto; }
+    .wrap .kopf .logo { width: 92px; }
+    .wrap .kopf h1 { display: flex; align-items: baseline; justify-content: center; gap: .4em; font-size: 2.6rem; }
+    .wrap .kopf h1 .t1, .wrap .kopf h1 .t2 { display: block; margin: 0; font: 900 1em/1 Unbounded, sans-serif; letter-spacing: 0; }
+    .wrap .kopf h1 .t2::before, .wrap .kopf h1 .t2::after { display: none; }
+    .wrap .kopf-zeile { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
+    .wrap .kopf-zeile::before, .wrap .kopf-zeile::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--orange)); }
+    .wrap .kopf-zeile::after { background: linear-gradient(90deg, var(--laser), transparent); }
+    .wrap .kopf-motto { margin: 0; font-size: 1rem; } .wrap .kopf-was { margin: 0; font-size: .9rem; }
     .wrap .pb-uhr { max-width: none; }
     .wrap .box-pc { display: inline; }   /* hängende Boxen und Traverse links und rechts, gezeichnet neben der Zeichenfläche (−62 bis 422 statt 0 bis 360) */
     .wrap .booth svg { width: 74.38%; margin: 0 auto; overflow: visible; }   /* 360 / 484 */
@@ -1343,8 +1350,7 @@
     <!-- NAME: steht hier, in APP_NAME (Skript), im <head>, in manifest.webmanifest, sw.js und tools/vorschau.py. Reserve-Name: See You on the Dance Floor -->
     <div class="kopf-mitte">
       <h1 aria-label="See You on the Floor"><span class="t1" data-text="See You">See You</span><span class="t2">on the Floor</span></h1>
-      <p class="kopf-motto">Loud. Late. Party.</p>
-      <p class="kopf-was">Electronic Dance Music Events</p>
+      <div class="kopf-zeile"><p class="kopf-motto">Loud. Late. Party.</p><p class="kopf-was">Electronic Dance Music Events</p></div>
     </div>
     <svg class="logo rechts" aria-hidden="true" viewBox="0 0 100 100">
       
@@ -1556,7 +1562,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.0.4<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.0.5<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">

@@ -1,5 +1,11 @@
 # Changelog – Techno Events
 
+## v1.92.0 – 29.12.2026
+- Alle Wochenenden wählbar: Neben den nächsten Wochenenden öffnet «Später ▾» alle weiteren, für die es schon Partys im Ausblick gibt. Vorher zählten nur die Partys der aktuellen Ausgabe, darum standen dort höchstens drei Zeiträume.
+- Genre-Filter zeigt jetzt alle Sounds, auch wenn an diesem Wochenende keine passende Party läuft (z. B. «Bass & DnB»). Darunter führt «Weitere … am …» direkt zum richtigen Wochenende.
+- Sammler liest neu auch die Eventfrog-Rubrik «Dubstep & Drum and Bass».
+- «↕ Drive» (Englisch) passt auf dem Handy in seinen Knopf.
+
 ## v1.91.7 – 26.12.2026
 - Wochen-Check (320–1280 px, DE/EN): «🎧 Reinhören» überlappte bei Karten ohne Line-up die Adresse, jetzt mit Abstand.
 - «🙋 Ich bin dabei» mit gut lesbarer Schrift (vorher 9 px auf schmalen Handys).

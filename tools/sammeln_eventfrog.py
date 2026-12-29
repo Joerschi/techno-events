@@ -40,6 +40,7 @@ RUBRIKEN = {
     "electronic-edm-partys": "Electronic & EDM",
     "trance-ambient-partys": "Trance & Ambient",
     "goa-partys": "Goa",
+    "dubstep-d-n-b-partys": "Dubstep & Drum and Bass",
 }
 PRO_SEITE = 48
 MAX_SEITEN = 15          # Sicherung, falls die Liste nie leer wird
@@ -230,7 +231,16 @@ def sammeln(alt: dict[str, dict], heute: datetime, rubriken: dict[str, str],
         for seite_nr in range(1, max_seiten + 1):
             url = (f"{BASIS}/de/event-list/ch/{slug}.html"
                    f"?shop_recpage={seite_nr}&perPage={PRO_SEITE}")
-            links = links_aus_liste(holen(url))
+            try:
+                links = links_aus_liste(holen(url))
+            except Exception as e:  # eine kaputte Rubrik stoppt die anderen nicht
+                print(f"  ! Rubrik {rubrik}: {e}", file=sys.stderr)
+                stats["fehler"] += 1
+                # Bekannte Events behalten, sonst fehlen sie bis zum nächsten Lauf.
+                for link, ev in alt.items():
+                    if ev.get("rubrik") == rubrik and heute_s <= (ev["ende_datum"] or ev["datum"]):
+                        events.setdefault(link, ev)
+                break
             stats["seiten"] += 1
             time.sleep(PAUSE)
             if not links:

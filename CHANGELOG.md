@@ -1,5 +1,8 @@
 # Changelog – Techno Events
 
+## v1.96.0 – 29.12.2026
+- Laptop und PC (ab 1024 px): Die eine Spalte ist jetzt rund 50 % breiter (940 statt 640 px). Titelbilder in Favoriten und Ausblick sind dort flacher, das DJ-Pult behält seine Grösse, damit die Partys nicht nach unten rutschen. Handy und Tablet hochkant unverändert.
+
 ## v1.95.0 – 29.12.2026
 - Alle Wochenenden wählbar: Neben den nächsten Wochenenden öffnet «Später ▾» alle weiteren, für die es schon Partys im Ausblick gibt. Vorher zählten nur die Partys der aktuellen Ausgabe, darum standen dort höchstens drei Zeiträume.
 - Genre-Filter zeigt jetzt alle Sounds, auch wenn an diesem Wochenende keine passende Party läuft (z. B. «Bass & DnB»). Darunter führt «Weitere … am …» direkt zum richtigen Wochenende.

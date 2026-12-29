@@ -1,6 +1,6 @@
 {
-  "code": 20,
-  "name": "3.7.1",
-  "neu_de": ["Widget mit grossem Maskottchen", "Radio-Knopf im Widget", "Updates direkt in der App"],
-  "neu_en": ["widget with big mascot", "radio button in the widget", "updates right in the app"]
+  "code": 21,
+  "name": "4.0.0",
+  "neu_de": ["Neuer Name: See You on the Floor", "Widget in Orange, gelb wenn eine Party läuft"],
+  "neu_en": ["new name: See You on the Floor", "widget in orange, yellow while a party is on"]
 }

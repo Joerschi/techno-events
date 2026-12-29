@@ -1223,6 +1223,13 @@
     .aus-knoepfe > * { width: 40px; height: 40px; }
     .aus-knoepfe .aus-ticket { font-size: .72rem; letter-spacing: 0; }
   }
+  /* ===== v1.95.0 Alle Wochenenden wählbar ===== */
+  .we-wahl { display: grid; gap: 6px; margin-bottom: 6px; }
+  .we-wahl .we-reihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 6px; margin: 0; }
+  .we-wahl .chip { min-width: 0; padding: 9px 2px; text-align: center; white-space: nowrap; font-size: clamp(11.5px, 3.2vw, 14px); letter-spacing: 0; }
+  .we-wahl .we-spaeter { border-color: var(--cyan); }
+  .we-wahl .we-fern { padding: 6px; border: 1px dashed var(--line); }
+  @media (max-width: 430px) { .filter .reihe.tag-reihe .chip.sort { padding-left: 2px !important; padding-right: 2px !important; letter-spacing: 0 !important; font-size: 11px !important; } }   /* «↕ Drive» wurde abgeschnitten */
 </style>
 </head>
 <body>
@@ -1395,7 +1402,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.94.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.95.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -4416,7 +4423,7 @@ function voteBox() {
   const box = el("div", "vote-box"); box.append(el("b", "", "🗳 CREW-ABSTIMMUNG"));
   const ol = el("ol");
   for (const [k, namen] of Object.entries(zaehl).sort((a, b) => b[1].length - a[1].length).slice(0, 3)) {
-    const ev = daten.events.find(e => evKey(e) === k); if (!ev) continue;
+    const ev = wePool().find(e => evKey(e) === k); if (!ev) continue;
     const li = el("li"); li.append(el("strong", "", ev.name), document.createTextNode(` · ${namen.length} `), el("small", "", "(" + namen.join(", ") + ")")); ol.append(li);
   }
   box.append(ol); return box;
@@ -4975,7 +4982,12 @@ function weKey(e) {
   d.setDate(d.getDate() + ({ 4: 1, 5: 0, 6: -1, 0: -2, 1: -3, 2: -4, 3: -5 })[dow]);
   return d.toISOString().slice(0, 10);
 }
-function weListe() { return [...new Set(daten.events.map(weKey))].sort(); }
+// Alles, was wählbar ist: die Partys der Ausgabe plus der Ausblick. Früher zählte nur die Ausgabe, darum gab es höchstens drei Wochenenden.
+function wePool() {
+  const jetzt = new Date(), da = new Set(daten.events.map(evKey));
+  return [...daten.events, ...(daten.ausblick || []).filter(e => e && e.datum && endDatum(e) > jetzt && !da.has(evKey(e)))];
+}
+function weListe() { return [...new Set(wePool().map(weKey))].sort(); }
 function weLabel(k) {
   const f = new Date(k + "T12:00"), s = new Date(f); s.setDate(f.getDate() + 2);
   return f.getMonth() === s.getMonth() ? `${f.getDate()}.–${s.getDate()}.${s.getMonth() + 1}.` : `${f.getDate()}.${f.getMonth() + 1}.–${s.getDate()}.${s.getMonth() + 1}.`;
@@ -4989,7 +5001,27 @@ function weAktiv() {
   }
   return filter.we;
 }
-function weEvents() { const w = weAktiv(), jetzt = new Date(); return daten.events.filter(e => (!w || weKey(e) === w) && endDatum(e) > jetzt); }
+function weEvents() { const w = weAktiv(), jetzt = new Date(); return wePool().filter(e => (!w || weKey(e) === w) && endDatum(e) > jetzt); }
+// Die nächsten Wochenenden direkt als Knöpfe, alle späteren hinter «Später ▾» – so bleibt der Filter eine Zeile hoch
+let spaeterOffen = false;
+function weWahl() {
+  const l = weListe(), pool = wePool(), n = Math.min(3, Math.max(2, new Set(daten.events.map(weKey)).size));
+  const text = k => `${weLabel(k)} · ${pool.filter(e => weKey(e) === k).length}`;
+  const box = el("div", "we-wahl"), nah = chipReihe(l.slice(0, n), "we", text), fern = l.slice(n);
+  nah.classList.add("we-reihe"); box.append(nah);
+  if (!fern.length) return box;
+  const gewaehlt = fern.includes(filter.we);
+  const b = el("button", "chip we-spaeter" + (gewaehlt ? " on" : ""), `${gewaehlt ? text(filter.we) : EN ? "Later" : "Später"} ${spaeterOffen ? "▴" : "▾"}`);
+  b.type = "button"; b.setAttribute("aria-expanded", String(spaeterOffen));
+  b.onclick = () => { spaeterOffen = !spaeterOffen; filterZeigen(); };
+  nah.append(b);
+  if (spaeterOffen) {
+    const r = chipReihe(fern, "we", text); r.classList.add("we-reihe", "we-fern");
+    r.addEventListener("click", () => { spaeterOffen = false; filterZeigen(); });   // nach der Wahl wieder zuklappen
+    box.append(r);
+  }
+  return box;
+}
 function filterZeigen() {
   document.body.classList.toggle("ohne-ampel", !startBeiBasis());
   const f = document.getElementById("filter");
@@ -4997,7 +5029,7 @@ function filterZeigen() {
   if (!daten.events.length) return;
   const evW = weEvents();
   // Zeile 0: Wochenende wählen (nur wenn die Ausgabe mehrere Wochenenden enthält)
-  if (weAktiv()) f.append(chipReihe(weListe(), "we", k => `${weLabel(k)} · ${daten.events.filter(e => weKey(e) === k).length}`)), f.lastChild.classList.add("we-reihe");
+  if (weAktiv()) f.append(weWahl());
   // Zeile 1: Tag + Sortierung
   const r1 = chipReihe(["Alle", "Fr", "Sa", "So"], "tag"); r1.classList.add("tag-reihe");
   const sort = el("button", "chip sort", filter.sort === "zeit" ? "↕ Fahrt" : "↕ Start");
@@ -5042,7 +5074,7 @@ function filterZeigen() {
     r.append(c); det.append(r);
   }
   det.append(el("div", "mf-titel", "Sound"));
-  const vorhanden = new Set(evW.flatMap(familien));
+  const vorhanden = new Set(wePool().flatMap(familien));   // alle Sounds, auch wenn sie erst an einem späteren Weekend laufen (z. B. Bass & DnB)
   const reihenfolge = GENRE_FAMILIEN.map(f => f[0]).filter(n => vorhanden.has(n));
   const rest = [...vorhanden].filter(n => !reihenfolge.includes(n));
   det.append(chipReihe(["Alle", ...reihenfolge, ...rest], "genre", g => g === "Alle" ? "Alle" : `${g} ${evW.filter(e => familien(e).includes(g)).length}`));
@@ -5106,16 +5138,19 @@ function listeZeigen() {
 // Genre/Stadt gefiltert → zeigen, wie viele passende Partys an den anderen Weekends kommen
 function weHinweis(liste) {
   if (filter.jetzt || (filter.genre === "Alle" && filter.stadt === "Alle")) return;
-  const akt = weAktiv(), jetzt = new Date();
+  const akt = weAktiv(), jetzt = new Date(), pool = wePool();
+  let gezeigt = 0;
   for (const w of weListe()) {
     if (w === akt) continue;
-    const n = daten.events.filter(e => weKey(e) === w && endDatum(e) > jetzt &&
+    if (gezeigt >= 5) break;
+    const n = pool.filter(e => weKey(e) === w && endDatum(e) > jetzt &&
       (filter.genre === "Alle" || familien(e).includes(filter.genre)) && (filter.stadt === "Alle" || e.stadt === filter.stadt) &&
       (!standort.aktiv || filter.km === 999 || luftlinie(e) <= filter.km)).length;
     if (!n) continue;
+    gezeigt++;
     const b = el("button", "we-hinweis"); b.type = "button";
     b.append(document.createTextNode(`${EN ? "More" : "Weitere"} `), el("b", "", `${n} × ${[filter.genre, filter.stadt].filter(x => x !== "Alle").join(" · ")}`), document.createTextNode(` ${EN ? "on" : "am"} ${weLabel(w)} →`));
-    b.onclick = () => { filter.we = w; filter.tag = "Alle"; filterZeigen(); listeZeigen(); document.getElementById("weekend").scrollIntoView({ behavior: "smooth" }); };
+    b.onclick = () => { filter.we = w; spaeterOffen = false; filter.tag = "Alle"; filterZeigen(); listeZeigen(); document.getElementById("weekend").scrollIntoView({ behavior: "smooth" }); };
     liste.append(b);
   }
 }

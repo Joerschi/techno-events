@@ -988,12 +988,20 @@
   .stempel small { display: block; font: 700 .7rem "Space Mono", monospace; letter-spacing: .1em; }
   /* 5) Tonight-Modus */
   .tonight { position: relative; margin: 16px 0 6px; padding: 20px 18px 18px; border: 2px solid var(--orange); background: linear-gradient(160deg, rgba(255,106,0,.22), rgba(255,16,240,.12) 60%, rgba(0,0,0,.6)); box-shadow: 0 0 10px var(--orange), 0 0 34px rgba(255,106,0,.45), inset 0 0 30px rgba(255,106,0,.18); overflow: hidden; }
-  /* ---- Tablet quer / Desktop: zwei Spalten ---- */
-  .wrap.zwei { max-width: 1240px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 36px; align-items: start; }   /* zwei gleich breite Spalten */
+  /* ---- Tablet quer / Desktop: links schmal «meine» Sachen, rechts der Zeitstrahl (Wochenende, darunter Ausblick) ---- */
+  .wrap.zwei { max-width: 1240px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 0 28px; }
+  .wrap.zwei .kopf h1 .t1 { font-size: 2rem; }   /* Spalte ist so schmal wie ein Handy: Schrift nach Spalte, nicht nach Bildschirm */
+  .wrap.zwei .nav a { font-size: 10px !important; letter-spacing: 0 !important; }
   .wrap.zwei > footer { grid-column: 1 / -1; }
   .wrap.zwei .spalte-r > .label:first-child { margin-top: 18px; }
   .spalte-l, .spalte-r { min-width: 0; }
-  .wrap.zwei .spalte-l > #ausblick { margin-top: 26px; }
+  @media (min-width: 1180px) {   /* genug Platz: Partys zu zweit nebeneinander, gelesen wie ein Text (links → rechts, dann nächste Zeile) */
+    .wrap.zwei { grid-template-columns: 380px minmax(0, 1fr); gap: 0 36px; }
+    .wrap.zwei .kopf h1 .t1 { font-size: 2.2rem; } .wrap.zwei .nav a { font-size: 11px !important; }
+    .wrap.zwei #event-liste, .wrap.zwei #ausblick-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
+    .wrap.zwei #event-liste > *, .wrap.zwei #ausblick-liste > * { grid-column: 1 / -1; min-width: 0; }
+    .wrap.zwei #event-liste > .karte, .wrap.zwei #ausblick-liste > .aus { grid-column: auto; }
+  }
   .filter .reihe.tag-reihe { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
   .filter .reihe.tag-reihe .chip { margin: 0 !important; width: 100%; text-align: center; padding-left: 2px; padding-right: 2px; }
   .filter > .reihe:nth-child(1) .chip.sort, .filter .reihe.tag-reihe .chip.sort { grid-column: auto; }
@@ -1229,7 +1237,7 @@
     .aus-knoepfe > * { width: 40px; height: 40px; }
     .aus-knoepfe .aus-ticket { font-size: .72rem; letter-spacing: 0; }
   }
-  /* ===== v1.92.0 Alle Wochenenden wählbar ===== */
+  /* ===== v1.95.0 Alle Wochenenden wählbar ===== */
   .we-wahl { display: grid; gap: 6px; margin-bottom: 6px; }
   .we-wahl .we-reihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 6px; margin: 0; }
   .we-wahl .chip { min-width: 0; padding: 9px 2px; text-align: center; white-space: nowrap; font-size: clamp(11.5px, 3.2vw, 14px); letter-spacing: 0; }
@@ -1408,7 +1416,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.92.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.95.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2553,11 +2561,13 @@ const POSTER_STIL = {
   "Ambient & Downtempo": { f: ["#7fc4bb", "#b04dff"], bg: "#04080c", m: "wellen" }
 };
 function zufall(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const ZWEI_KARTEN = matchMedia("(min-width: 1180px)");   // gleiche Grenze wie im CSS bei .wrap.zwei
 const posterSpeicher = new Map();   // fertige Poster merken – spart Rechenzeit beim Filtern und Umschalten
 function poster(ev, gross, festeBreite) {
   // Breite des Posters passend zur Karte: so bleibt auf breiten Bildschirmen (Tablet, PC) der Titel sichtbar
   const H = gross ? 160 : 128, hPx = gross ? 150 : 118;
-  let karte = (document.getElementById("event-liste") || {}).clientWidth || 360;
+  let karte = (document.getElementById(gross ? "top-liste" : "event-liste") || {}).clientWidth || 360;
+  if (!gross && ZWEI_KARTEN.matches) karte = (karte - 16) / 2;   // am PC stehen zwei Karten nebeneinander
   const W = festeBreite || Math.max(260, Math.floor(H * karte / hPx / 10) * 10);   // nicht breiter als die Karte, sonst schneidet das Handy links/rechts ab
   const pk = (ev.id || ev.name) + "|" + ev.datum + "|" + (gross ? 1 : 0) + "|" + W + "|" + (ev.lineup || []).join(",") + "|" + (ev.start || "") + "|" + SPRACHE;
   if (posterSpeicher.has(pk)) return posterSpeicher.get(pk).cloneNode(true);
@@ -5417,7 +5427,7 @@ function morgenDanach() {
   }, 1800);
 }
 
-// Tablet quer & Desktop: links Countdown, Favoriten & Top 3 – rechts das Wochenende
+// Tablet quer & Desktop: links Countdown, Favoriten & Top 3 – rechts das Wochenende und darunter der Ausblick (immer früher → später)
 const BREIT = matchMedia("(min-width: 980px)");
 function layoutAnpassen() {
   const w = document.querySelector(".wrap"), start = document.getElementById("weekend"), fuss = w && w.querySelector(":scope > footer");
@@ -5428,10 +5438,12 @@ function layoutAnpassen() {
     let n = w.firstElementChild, rechts = false;
     const kinder = [];
     while (n && n !== fuss) { kinder.push(n); n = n.nextElementSibling; }
-    const LINKS = new Set(["safer", "ausblick", "ausblick-liste"]);   // Ausblick links unter die Favoriten → beide Spalten etwa gleich lang
+    const LINKS = new Set(["safer"]);
     kinder.forEach((k, i) => { k.dataset.pos = i; if (k === start) rechts = true; (rechts && !LINKS.has(k.id) ? r : l).append(k); });
     w.insertBefore(l, fuss); w.insertBefore(r, fuss); w.classList.add("zwei");
   } else if (!BREIT.matches && zwei) {
+    // später eingefügte Boxen (z. B. «Bald ist Weekend») haben noch keine Nummer → direkt hinter ihren Vorgänger
+    w.querySelectorAll(":scope > .spalte-l > :not([data-pos]), :scope > .spalte-r > :not([data-pos])").forEach(k => { const v = k.previousElementSibling; k.dataset.pos = v ? +v.dataset.pos + .01 : 0; });
     const alle = [...w.querySelectorAll(":scope > .spalte-l > *, :scope > .spalte-r > *")].sort((a, b) => (+a.dataset.pos || 0) - (+b.dataset.pos || 0));
     alle.forEach(k => w.insertBefore(k, fuss));
     w.querySelectorAll(":scope > .spalte-l, :scope > .spalte-r").forEach(s => s.remove());
@@ -5440,7 +5452,7 @@ function layoutAnpassen() {
 }
 layoutAnpassen();
 const layoutWechsel = () => { layoutAnpassen(); try { if (daten.events.length) allesNeuZeichnen(); } catch (e) {} };   // Poster an neue Breite anpassen
-try { BREIT.addEventListener("change", layoutWechsel); } catch (e) { BREIT.addListener(layoutWechsel); }
+for (const mq of [BREIT, ZWEI_KARTEN]) { try { mq.addEventListener("change", layoutWechsel); } catch (e) { mq.addListener(layoutWechsel); } }
 
 // ======================= SPAR-MODUS (automatisch) =======================
 // Misst beim Start des Club-Modus, wie flüssig die App läuft. Ruckelt es, wird still auf eine leichtere Show umgeschaltet.

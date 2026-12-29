@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.1 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.2 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -55,9 +55,9 @@
   /* Kopfbereich am PC: Logo, Countdown, DJ-Pult und Menü schliessen alle an derselben Kante ab */
   .box-pc { display: none; }
   @media (min-width: 1024px) {
-    .wrap .kopf { justify-content: space-between; margin: 10px 0 16px; }
+    .wrap .kopf { justify-content: center; gap: 40px; margin: 6px 0 12px; }
     .wrap .kopf .logo { width: 116px; }
-    .wrap .kopf h1 .t1 { font-size: 6rem; } .wrap .kopf h1 .t2 { font-size: 2.45rem; margin-top: 10px; } .wrap .kopf-motto { font-size: 1.75rem; margin-top: 16px; } .wrap .kopf-was { font-size: 1.25rem; }
+    .wrap .kopf h1 .t1 { font-size: 4.4rem; } .wrap .kopf h1 .t2 { font-size: 1.25rem; margin-top: 8px; } .wrap .kopf-motto { font-size: 1.15rem; margin-top: 12px; } .wrap .kopf-was { font-size: .95rem; }
     .wrap .pb-uhr { max-width: none; }
     .wrap .box-pc { display: inline; }   /* hängende Boxen und Traverse links und rechts, gezeichnet neben der Zeichenfläche (−62 bis 422 statt 0 bis 360) */
     .wrap .booth svg { width: 74.38%; margin: 0 auto; overflow: visible; }   /* 360 / 484 */
@@ -230,7 +230,8 @@
   .guide ul { margin: 0 0 12px; padding-left: 20px; }
   .guide li { margin: 0 0 6px; font-size: .88rem; line-height: 1.45; color: #e6dcd2; }
   .guide li b { color: #fff; }
-  .radio { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); pointer-events: none; display: flex; justify-content: flex-end; }
+  .radio { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(64px + var(--radio-hoch, 0px) + env(safe-area-inset-bottom, 0px)); transition: bottom .35s ease; pointer-events: none; display: flex; justify-content: flex-end; }
+  .radio.offen { --radio-hoch: 0px !important; }
   .radio-knopf { pointer-events: auto; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--orange); background: #0c0705; font-size: 1.5rem; cursor: pointer; box-shadow: 0 0 14px rgba(255,106,0,.5); }
   .radio.an .radio-knopf { animation: puls 1.2s ease-in-out infinite; }
   .radio-knopf { padding: 4px; display: grid; place-items: center; }
@@ -656,12 +657,11 @@
   .kopf { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 16px); margin: 6px 0 4px; }
   .kopf h1 { text-align: center; }
   .kopf-mitte { min-width: 0; text-align: center; }
-  .kopf h1 .t1 { font-size: clamp(2.6rem, 15.6vw, 4.6rem); white-space: nowrap; }
-  .kopf h1 .t2 { display: block; font: 900 clamp(1.1rem, 6.3vw, 1.85rem)/1 Unbounded, sans-serif; letter-spacing: 0; white-space: nowrap; }
-  .kopf h1 .t2::before, .kopf h1 .t2::after { display: none; }
-  .kopf-motto { margin: 12px 0 0; font: 900 clamp(.86rem, 4.7vw, 1.35rem)/1.1 Unbounded, sans-serif; text-transform: uppercase; white-space: nowrap; color: var(--acid); text-shadow: 0 0 12px rgba(57,255,20,.65); }
-  .kopf-was { margin: 8px 0 4px; font: 700 clamp(.66rem, 3.75vw, 1rem)/1.2 "Space Mono", monospace; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; color: #fff; }
-  @media (max-width: 639px) { .kopf .logo { display: none; } }   /* am Handy braucht der Name die ganze Breite */
+  .kopf h1 .t1 { font-size: clamp(1.8rem, 10vw, 3.4rem); white-space: nowrap; }
+  .kopf h1 .t2 { font-size: clamp(.6rem, 3.1vw, 1rem); letter-spacing: .12em; white-space: nowrap; }   /* klein, mit feinen Linien links und rechts */
+  .kopf h1 .t2::after { margin-left: -.12em; }
+  .kopf-motto { margin: 8px 0 0; font: 900 clamp(.62rem, 3.2vw, 1.05rem)/1.1 Unbounded, sans-serif; text-transform: uppercase; white-space: nowrap; color: var(--acid); text-shadow: 0 0 12px rgba(57,255,20,.65); }
+  .kopf-was { margin: 5px 0 0; font: 700 clamp(.55rem, 2.75vw, .9rem)/1.2 "Space Mono", monospace; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: #fff; }
   .logo.rechts .logo-platte { animation-direction: reverse; }
   .kopf h1 { margin: 0; }
   .logo { width: clamp(48px, 14vw, 70px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 0 6px rgba(255,106,0,.55)) drop-shadow(0 0 14px rgba(255,16,240,.35)); }
@@ -1555,7 +1555,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.0.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.0.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -4929,6 +4929,24 @@ function tickerZeigen() {
   sp.style.animationDuration = Math.max(30, Math.round(text.length * .22)) + "s";   // gleiche Geschwindigkeit, egal wie lang
 }
 setInterval(() => { if (!document.hidden) tickerZeigen(); }, 120000);
+
+// Radio-Maskottchen rutscht nach oben, wenn es sonst das Menü oder den «Neu hier?»-Hinweis verdecken würde
+(function () {
+  const radio = document.getElementById("radio"), knopf = document.getElementById("radio-knopf"); let t = 0, hoch = 0;
+  const pruefen = () => {
+    const k = knopf.getBoundingClientRect(); if (!k.width) return;   // Radio offen: nichts zu tun
+    const unten = innerHeight - 64 + 16, hoehe = knopf.offsetHeight + 26, links = innerWidth - 12 - knopf.offsetWidth - 6;   // Ruheplatz samt Schild «RADIO»
+    let u = unten;
+    [...document.querySelectorAll(".willkommen, .nav")].map(e => e.getBoundingClientRect()).filter(r => r.height && r.right > links).sort((a, b) => b.top - a.top)
+      .forEach(r => { if (r.top < u && r.bottom > u - hoehe) u = r.top; });
+    const neu = u - hoehe < 0 ? 0 : Math.round(unten - u);
+    if (neu !== hoch) { hoch = neu; radio.style.setProperty("--radio-hoch", neu + "px"); }
+  };
+  const bald = () => { clearTimeout(t); t = setTimeout(pruefen, 200); };
+  addEventListener("scroll", bald, { passive: true }); addEventListener("resize", bald);
+  if (window.ResizeObserver) new ResizeObserver(bald).observe(document.body);
+  bald();
+})();
 
 // Leuchtende Scroll-Leiste rechts: wächst mit dem Scrollen, blendet nach kurzer Pause aus
 (function () {

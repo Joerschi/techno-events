@@ -1,5 +1,9 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.2 – 29.12.2026
+- Kopf kompakter: Name und beide Zeilen stehen zwischen den Schallplatten, auch am Handy. «ON THE FLOOR» ist klein, mit feinen Linien links und rechts. Gilt für Handy, Tablet und PC.
+- Radio-Maskottchen: Es rutscht nach oben, wenn es sonst das Menü («Standort») oder den «Neu hier?»-Hinweis verdecken würde.
+
 ## v2.0.1 – 29.12.2026
 - Kopf: «ON THE FLOOR» ist kleiner, «SEE YOU» bleibt gross.
 

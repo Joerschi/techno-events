@@ -824,7 +824,7 @@
   /* Pulsieren im Takt: jeder Schlag ein kurzer Licht-Kick in der Phrasen-Farbe, die Strahlen atmen mit (statt nur ein- und ausblenden) */
   .licht-raum::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
     background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--fc, #a64dff) 55%, transparent), transparent 70%); }
-  body.beat:not(.ruhig):not(.szene-dunkel) .licht-raum::after { animation: lichtKick .46875s ease-out infinite; }
+  body.beat:not(.ruhig):not(.szene-dunkel):not(.szene-stille):not(.szene-blinder) .licht-raum::after { animation: lichtKick .46875s ease-out infinite; }
   body.beat.club-1 .licht-raum::after { animation-duration: .9375s; }
   @keyframes lichtKick { 0% { opacity: .75; } 35% { opacity: .25; } 100% { opacity: 0; } }
   body.szene-faecher .faecher i { animation: faecherAuf 3.75s ease-in-out infinite alternate, strahlPuls .46875s ease-out infinite; }
@@ -939,6 +939,7 @@
     75%   { background: radial-gradient(circle at 75% 75%, rgba(255,106,0,.95), transparent 50%); }
     87.5% { background: radial-gradient(circle at 50% 50%, rgba(255,40,30,.95), transparent 55%); }
   }
+  body.szene-stille::after { background: rgba(0,0,0,.95) !important; animation: none !important; }   /* der Moment vor dem Drop */
   body.szene-dunkel::after { background: rgba(0,0,0,.93) !important; animation: none !important; }
   body.ruhig.szene-blitze .lichtshow { animation: none !important; background: radial-gradient(circle at 50% 30%, rgba(130,0,255,.35), transparent 60%); }
   /* Nebelmaschine: im Club-Modus pufft ab und zu Disco-Nebel von unten hoch – die Laser leuchten hindurch */
@@ -1495,7 +1496,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.98.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.99.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -4622,7 +4623,7 @@ function konfetti() {
 
   // Szene → [Lichtfarbe (null = Farbe der Phrase), Stärke 0–1]
   const LICHT = { warm: ["#ff9a4d", .8], violett: ["#a77bff", .9], rotraum: ["#ff2a48", 1], rot: ["#ff2a48", .9], gruen: ["#39ff14", .9], uv: ["#8a2bff", .5], amber: ["#ffb347", .75],
-    konturen: ["#ff8a4d", .7], roehren: ["#dfe6ff", 1], blinder: ["#ffffff", 1], strobo: ["#ffffff", 1], blitze: ["#e6e9ff", 1], hell: ["#ffeccf", .9], dunkel: [null, .06] };
+    konturen: ["#ff8a4d", .7], roehren: ["#dfe6ff", 1], blinder: ["#ffffff", 1], strobo: ["#ffffff", 1], blitze: ["#e6e9ff", 1], hell: ["#ffeccf", .9], dunkel: [null, .06], stille: [null, .1] };
   // Körperhaltung zu einem Zeitpunkt b (in Schlägen): hoch/runter, seitlich, Neigung, Kopf, Hände links/rechts (Einheit: Kopfradius, ab Hals)
   const S = Math.sin, PI = Math.PI, tief = b => .5 + .5 * Math.cos(2 * PI * b);
   const MOVES = {
@@ -4634,19 +4635,22 @@ function konfetti() {
     wechsel: b => [.35 * tief(b), .2 * S(PI * b), .05 * S(PI * b), .08 * S(PI * b), -1.5, -1.8 - .9 * S(PI * b), 1.5, -1.8 + .9 * S(PI * b)],
     klatschen: b => { const k = Math.pow(Math.max(0, Math.cos(PI * b)), 3), x = .15 + 1.25 * (1 - k); return [.35 * tief(b), 0, 0, .06 * S(PI * b), -x, -2.4, x, -2.4]; },
     zeigen: b => [.4 * tief(b), .15 * S(PI * b), -.04, .16 * S(PI * b), -1.5, 3.6, .9 + .25 * S(PI * b), -2.9 + .3 * tief(b)],
+    warten: () => [1.7, 0, 0, 0, -1.5, 3.6, 1.5, 3.6],            // kurz vor dem Drop: in die Knie und stillhalten …
+    wartenHand: () => [1.3, 0, 0, 0, -1.5, 3.6, .9, -2.6],         // … einige strecken schon die Hand hoch
     handy: b => [.12 * tief(b), .1 * S(PI * b / 2), .02 * S(PI * b / 2), 0, -1.5, 3.6, .8, -2.5]
   };
   const LAUNE = {
     ruhig: ["wippen", "wippen", "wippen", "schritt", "schritt", "welle", "zeigen", "handy"],
     groove: ["wippen", "schritt", "schritt", "faust", "faust", "welle", "wechsel", "klatschen", "zeigen", "springen", "handy"],
     aufbau: ["faust", "faust", "wechsel", "klatschen", "klatschen", "welle", "zeigen", "springen"],
+    stille: ["warten", "warten", "warten", "warten", "wartenHand"],
     drop: ["springen", "springen", "springen", "springen", "faust", "wechsel", "welle"]
   };
-  const laune = sz => sz === "blinder" || sz === "regenbogen" ? "drop" : /^(faecher-schnell|strobo|roehren)$/.test(sz) ? "aufbau"
+  const laune = sz => sz === "stille" ? "stille" : sz === "blinder" || sz === "regenbogen" ? "drop" : /^(faecher-schnell|strobo|roehren)$/.test(sz) ? "aufbau"
     : /^(dunkel|uv)$/.test(sz) || document.body.classList.contains("club-1") ? "ruhig" : "groove";
   const wahl = l => l[Math.floor(Math.random() * l.length)];
 
-  let leute = [], B = 0, dpr = 1, schlag = 0, zuletzt = 0, laeuft = false, licht = 0, dunkelSeit = 0, alteSzene = null;
+  let leute = [], B = 0, dpr = 1, schlag = 0, zuletzt = 0, laeuft = false, licht = 0, dunkelSeit = 0, dropSeit = -99, alteSzene = null;
   const lichtEl = () => document.querySelector(".licht-raum"), showEl = () => document.querySelector(".lichtshow");
   function aufstellen() {
     B = innerWidth; dpr = Math.min(devicePixelRatio || 1, document.body.classList.contains("leicht") ? 1 : 2);
@@ -4661,7 +4665,7 @@ function konfetti() {
       }
     }
   }
-  function neuerMove(p, l) { const n = wahl(LAUNE[l]); if (n !== p.move) { p.vorher = p.move; p.move = n; p.mix = 0; } p.wechsel = schlag + 8 + Math.random() * 16; }
+  function neuerMove(p, l) { const n = wahl(LAUNE[l]); if (n !== p.move) { p.vorher = p.move; p.move = n; p.mix = 0; } p.wechsel = schlag + 8 + Math.random() * 16; p.flott = l === "stille" || l === "drop" ? 2.5 : 1; }
 
   // Arm mit Ellbogen: Schulter → Ellbogen → Hand (Zweiknochen-Rechnung, der Ellbogen zeigt nach aussen)
   function arm(sx, sy, hx, hy, seite, l) {
@@ -4698,7 +4702,7 @@ function konfetti() {
       let h = MOVES[p.move](b);
       if (p.mix < 1) { const a = MOVES[p.vorher](b), u = p.mix * p.mix * (3 - 2 * p.mix); h = h.map((v, i) => a[i] + (v - a[i]) * u); }
       if (p.m < 0) h = [h[0], -h[1], -h[2], -h[3], -h[6], h[7], -h[4], h[5]];
-      const k = p.kraft * stufe, d = (p.x - wo) / nah, hell = Math.min(1, licht * (.5 + .5 * Math.exp(-d * d)) * (p.vorn ? 1 : .8));
+      const k = p.kraft * stufe * (1 + .5 * Math.max(0, 1 - (schlag - dropSeit) / 16)), d = (p.x - wo) / nah, hell = Math.min(1, licht * (.5 + .5 * Math.exp(-d * d)) * (p.vorn ? 1 : .8));
       g.save(); g.translate(p.x + h[1] * p.r * k, p.y + h[0] * p.r * k); g.rotate(h[2] * k);
       g.fillStyle = g.strokeStyle = rand;
       if (!leicht) { g.globalAlpha = hell * .22; silhouette(p, h, 4.5); }
@@ -4733,11 +4737,14 @@ function konfetti() {
     if (document.body.classList.contains("leicht") && t - zuletzt < 30) return;   // Spar-Modus: halbe Bildrate
     const dt = Math.min(.1, Math.max(0, (t - zuletzt) / 1000)); zuletzt = t; schlag += dt * bpm / 60;
     if (szene !== alteSzene) {
+      const drop = alteSzene === "stille";
       alteSzene = szene; if (szene === "dunkel") dunkelSeit = schlag;
+      if (drop) { schlag = dropSeit = Math.ceil(schlag); konfetti(); }     // alle springen auf denselben Schlag los
       const l = laune(szene);
-      for (const p of leute) if (l === "drop") { if (Math.random() < .85) neuerMove(p, l); } else if (Math.random() < .5) p.wechsel = schlag + Math.random() * 3;   // nicht alle im selben Moment
+      for (const p of leute) if (drop) { neuerMove(p, l); if (Math.random() < .9) p.move = "springen"; p.wechsel = schlag + 6 + Math.random() * 8; }
+        else if (l === "stille") neuerMove(p, l); else if (l === "drop") { if (Math.random() < .85) neuerMove(p, l); } else if (Math.random() < .5) p.wechsel = schlag + Math.random() * 3;   // nicht alle im selben Moment
     }
-    for (const p of leute) { if (schlag > p.wechsel) neuerMove(p, laune(szene)); if (p.mix < 1) p.mix = Math.min(1, p.mix + dt * 2.2); }
+    for (const p of leute) { if (schlag > p.wechsel) neuerMove(p, laune(szene)); if (p.mix < 1) p.mix = Math.min(1, p.mix + dt * 2.2 * (p.flott || 1)); }
     const [farbe, ziel] = lichtJetzt(szene, false);
     licht = ziel > licht ? ziel : Math.max(ziel, licht - dt * 6);   // geht sofort an, klingt kurz nach
     malen(szene, farbe, false);
@@ -5694,7 +5701,7 @@ function showPlanen(stufe) {
   const plan = [...groove, ["flaeche", 2], [wash, 2]];
   if (Math.random() < .35) plan.push(["dunkel", 1], ["violett", 3]);                // Breakdown: kurz Ruhe im Dunst
   plan.push(["faecher-schnell", 2], ["roehren", 1], ["faecher-schnell", 1], ["strobo", 1]);   // Build-up
-  plan.push(["dunkel", .5], ["blinder", 1], [Math.random() < .5 ? "regenbogen" : "faecher-schnell", 1]);   // DROP
+  plan.push(["stille", 1], ["blinder", .5], ["regenbogen", 2.5]);   // DROP: Licht aus, alle halten still → EIN Blitz → alle springen
   return plan;
 }
 function szeneWeiter() {
@@ -5706,7 +5713,8 @@ function szeneWeiter() {
     showFarbe(); show.schritte = showPlanen(stufe); show.pos = 0;
   }
   let [n, takte] = show.schritte[show.pos++];
-  if (ruhig && (n === "strobo" || n === "blinder" || n === "faecher-schnell")) n = "violett";
+  if (ruhig && (n === "strobo" || n === "blinder" || n === "stille" || n === "faecher-schnell")) n = "violett";
+  if (n === "strobo" && bpm > 170) n = "roehren";   // nie mehr als 3 Blitze pro Sekunde (lichtempfindliche Menschen)
   szeneSetzen(n);
   if (n === "blinder") { vibrieren([80, 40, 120]); kick(1.3); co2(); } else if (n === "strobo") vibrieren([25, 40, 25, 40, 25]);
   szeneTimer = setTimeout(szeneWeiter, takte * TAKT);

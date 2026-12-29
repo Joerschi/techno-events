@@ -50,7 +50,17 @@
   .scan { position: fixed; inset: 0; pointer-events: none; z-index: 1; background: repeating-linear-gradient(transparent 0 3px, rgba(255,255,255,.025) 3px 4px); }
 
   .wrap { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding: 18px 18px 90px; }
-  @media (min-width: 1024px) { .wrap { max-width: 940px; } .wrap .booth { max-width: 604px; margin-left: auto; margin-right: auto; } }   /* Laptop & PC: gleiche eine Spalte, nur breiter (Grenze auch in BREIT) */
+  @media (min-width: 1024px) { .wrap { max-width: 940px; } }   /* Laptop & PC: gleiche eine Spalte, nur breiter (Grenze auch in BREIT) */
+  /* Kopfbereich am PC: Logo, Countdown, DJ-Pult und Menü schliessen alle an derselben Kante ab */
+  .box-pc { display: none; }
+  @media (min-width: 1024px) {
+    .wrap .kopf { justify-content: space-between; margin: 10px 0 16px; }
+    .wrap .kopf .logo { width: 116px; }
+    .wrap .kopf h1 .t1 { font-size: 5.2rem; } .wrap .kopf h1 .t2 { font-size: 1.7rem; margin-top: 10px; }
+    .wrap .pb-uhr { max-width: none; }
+    .wrap .box-pc { display: inline; }   /* zusätzliche Box links und rechts, gezeichnet neben der Zeichenfläche (−62 bis 422 statt 0 bis 360) */
+    .wrap .booth svg { width: 74.38%; margin: 0 auto; overflow: visible; }   /* 360 / 484 */
+  }
 
   .ticker { position: relative; z-index: 2; border-top: 1px solid var(--acid); border-bottom: 1px solid var(--acid); box-shadow: var(--glow-g); overflow: hidden; white-space: nowrap; background: #000; }
   .ticker span { display: inline-block; padding: 8px 0; font: 700 .85rem "Space Mono", monospace; letter-spacing: .12em; color: var(--acid); text-shadow: var(--glow-g); animation: lauf 48s linear infinite; }
@@ -1290,6 +1300,18 @@
 <div class="booth">
     <div class="stand" id="stand"></div>
     <svg viewBox="0 0 360 136" aria-hidden="true">
+      <g class="box box-pc" transform="translate(-61.2 18)">
+        <rect x="0" y="0" width="58" height="104" rx="6" fill="#0b0b0e" stroke="#00e5ff" stroke-width="1.6"/>
+        <circle cx="29" cy="22" r="8" fill="#111" stroke="#00e5ff" stroke-width="1.2"/><circle cx="29" cy="22" r="3" fill="#00e5ff" class="led-c"/>
+        <g class="woofer" style="transform-origin:29px 68px"><circle cx="29" cy="68" r="22" fill="#111" stroke="#00e5ff" stroke-width="1.8"/>
+        <circle cx="29" cy="68" r="14" fill="#16161c" stroke="#ff10f0" stroke-width="1.2"/><circle cx="29" cy="68" r="5" fill="#ff10f0"/></g>
+      </g>
+      <g class="box box-pc" transform="translate(363.2 18)">
+        <rect x="0" y="0" width="58" height="104" rx="6" fill="#0b0b0e" stroke="#00e5ff" stroke-width="1.6"/>
+        <circle cx="29" cy="22" r="8" fill="#111" stroke="#00e5ff" stroke-width="1.2"/><circle cx="29" cy="22" r="3" fill="#00e5ff" class="led-c"/>
+        <g class="woofer" style="transform-origin:29px 68px"><circle cx="29" cy="68" r="22" fill="#111" stroke="#00e5ff" stroke-width="1.8"/>
+        <circle cx="29" cy="68" r="14" fill="#16161c" stroke="#ff10f0" stroke-width="1.2"/><circle cx="29" cy="68" r="5" fill="#ff10f0"/></g>
+      </g>
       <g class="box" transform="translate(0.8 18)">
         <rect x="0" y="0" width="58" height="104" rx="6" fill="#0b0b0e" stroke="#00e5ff" stroke-width="1.6"/>
         <circle cx="29" cy="22" r="8" fill="#111" stroke="#00e5ff" stroke-width="1.2"/><circle cx="29" cy="22" r="3" fill="#00e5ff" class="led-c"/>
@@ -1406,7 +1428,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>TECHNO EVENTS · v1.96.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>TECHNO EVENTS · v1.96.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ TECHNO DANCER APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -3931,7 +3953,6 @@ function standortAnzeigen(text) {
 }
 // Stand-Zeile: Schrift so weit verkleinern, bis alles auf eine Zeile passt
 const MONATE_LANG = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-function kurzMonat(t) { return String(t).replace(/\.?\s*(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)/, (m, n) => "." + (MONATE_LANG.indexOf(n) + 1) + "."); }
 function standEinpassen() {
   const z = document.getElementById("stand"); if (!z) return;
   let px = 11; z.style.fontSize = px + "px";
@@ -4999,12 +5020,16 @@ function weLabel(k) {
   const f = new Date(k + "T12:00"), s = new Date(f); s.setDate(f.getDate() + 2);
   return f.getMonth() === s.getMonth() ? `${f.getDate()}.–${s.getDate()}.${s.getMonth() + 1}.` : `${f.getDate()}.${f.getMonth() + 1}.–${s.getDate()}.${s.getMonth() + 1}.`;
 }
+// Das laufende oder nächste Wochenende, das noch nicht vorbei ist
+function weNaechstes() {
+  const heute = new Date(); heute.setHours(0, 0, 0, 0);
+  return weListe().find(k => { const so = new Date(k + "T23:59"); so.setDate(so.getDate() + 2); return so >= heute; }) || null;
+}
 function weAktiv() {
   const l = weListe();
   if (l.length < 2) return null;
   if (!l.includes(filter.we)) {
-    const heute = new Date(); heute.setHours(0, 0, 0, 0);
-    filter.we = l.find(k => { const so = new Date(k + "T23:59"); so.setDate(so.getDate() + 2); return so >= heute; }) || l[0];
+    filter.we = weNaechstes() || l[0];
   }
   return filter.we;
 }
@@ -5571,7 +5596,7 @@ async function start() {
   regionZeigen();
   requestAnimationFrame(standEinpassen);
   document.getElementById("stand").textContent = daten.stand
-    ? `⟳ ${String(daten.stand).replace(/\.20\d\d/, ".")}${daten.wochenende ? " · Weekend " + kurzMonat(daten.wochenende) : ""}`
+    ? `⟳ ${String(daten.stand).replace(/\.20\d\d/, ".")}${weNaechstes() ? " · Weekend " + weLabel(weNaechstes()) : ""}`
     : "";
   document.getElementById("we-datum").textContent = daten.wochenende || "";
   ticketsZeigen(); topZeigen(); filterZeigen(); listeZeigen(); ausblickZeigen(); saferZeigen();

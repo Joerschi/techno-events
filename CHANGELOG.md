@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.96.2 – 29.12.2026
+- Kopfbereich am PC (ab 1024 px): Logo, Countdown, DJ-Pult und Menü sind jetzt alle gleich breit. Der Titel ist grösser, neben dem Pult steht auf jeder Seite eine zweite Box. Handy unverändert.
+- Unter dem DJ-Pult steht jetzt immer das laufende oder nächste Wochenende. Bisher blieb dort bis zur neuen Ausgabe am Donnerstag das vergangene stehen.
+
 ## v1.96.1 – 29.12.2026
 - «Effekte reduziert»: Der kleine Equalizer auf den Karten zeigte ohne Animation vier gleich hohe Striche. Jetzt steht er still mit verschieden hohen Balken, ebenso der Equalizer im Radio-Display. Mit Effekten ändert sich nichts.
 

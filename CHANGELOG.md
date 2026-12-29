@@ -1,5 +1,9 @@
 # Changelog – Techno Events
 
+## v1.99.1 – 29.12.2026
+- PC (ab 1024 px): Der Inhalt der Karten wächst mit. Links steht gross, wann und wo, rechts Line-up, Reinhören, Sounds und Tipp; Bild, Schrift und Knöpfe sind grösser. Gilt für Wochenende, Top 3, Ausblick und Favoriten.
+- Menü, Filter und Suche haben am PC ebenfalls eine grössere Schrift. Handy unverändert.
+
 ## v1.99.0 – 29.12.2026
 - Der Drop: In der vollen Lichtshow (das erste Mal nach rund 2 Minuten Musik) geht am Ende jeder Runde das Licht aus, die Crowd geht einen Takt lang in die Knie und hält still. Dann ein einzelner Blitz mit Konfetti, und alle springen zusammen los.
 - Rücksicht auf lichtempfindliche Menschen: Beim Drop blitzt es nur einmal, der Strobo-Takt davor entfällt bei Tempo über 170 BPM. Mit «Effekte reduziert» gibt es weder Dunkel-Moment noch Blitz.

@@ -1,5 +1,9 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.11 – 30.12.2026
+- «🎧 Reinhören» erscheint nur noch, wenn echte Acts bekannt sind. Vorher suchte die App ohne Line-up nach dem Namen der Party und fand meist nichts (z. B. «Sleepless Silvester im Kiosk»). Platzhalter wie «Resident DJs & Special Guests» oder «TBA» zählen nicht als Act. Gilt für Karten, Favoriten und «Später».
+- Reinhören-Fenster: Name und Herz stehen oben, die drei Knöpfe darunter. Lange Namen überlappen nicht mehr.
+
 ## v2.0.10 – 29.12.2026
 - Geteilte Links: Ein Link zu einer Party an einem späteren Weekend oder unter «Später» meldete «nicht mehr in der aktuellen Ausgabe». Jetzt schaltet die App auf das richtige Weekend um und springt zur Karte. Gilt auch für Top 3, «Zur Party», Crew-Live und die Party-Karte, und wenn ein Filter die Party gerade ausblendet.
 - Filter: Neuer Tag «Do» (und Mo–Mi), sobald an diesem Weekend dann Partys laufen, z. B. 34 Partys an Silvester.

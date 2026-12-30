@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.10 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.11 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -375,9 +375,9 @@
   .radio-quelle { position: absolute; left: 12px; bottom: 5px; font: 600 .62rem Inter, sans-serif; color: var(--muted); text-decoration: none; }
   .reinhoeren { display: inline-flex; align-items: center; gap: 6px; margin: -4px 0 10px; padding: 6px 10px; border: 1px solid var(--cyan); background: #0c0705; color: var(--cyan); font: 700 .78rem Inter, sans-serif; cursor: pointer; }
   .hoer-liste { display: grid; gap: 8px; }
-  .hoer-zeile { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .hoer-zeile b { flex: 1; min-width: 0; color: #fff; font: 700 .95rem Inter, sans-serif; }
-  .hoer-zeile a { padding: 7px 9px; border: 1px solid var(--line); color: var(--cyan); text-decoration: none; font: 700 .74rem Inter, sans-serif; }
+  .hoer-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .hoer-zeile b { flex: 1 1 calc(100% - 46px); min-width: 0; overflow-wrap: anywhere; color: #fff; font: 700 .95rem Inter, sans-serif; }
+  .hoer-zeile a { flex: 1 1 auto; text-align: center; white-space: nowrap; padding: 7px 9px; border: 1px solid var(--line); color: var(--cyan); text-decoration: none; font: 700 .74rem Inter, sans-serif; }
   .story-knopf { position: relative; z-index: 2; display: block; width: 100%; margin-top: 12px; padding: 11px; border: 1px solid var(--orange); background: #0c0705; color: var(--orange); font: 800 .9rem Inter, sans-serif; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
   .story-bild { width: 100%; height: auto; display: block; border: 1px solid var(--line); margin: 6px 0 10px; }
   .pass-zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: -4px 0 12px; }
@@ -1565,7 +1565,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.0.10<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.0.11<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1719,7 +1719,7 @@ const DICT = {
   "unter «Schon erlebt»: Sterne und Notiz für jede Party – zählt fürs Party-Jahr.": "under “Been there”: stars and a note for every party – counts for your party year.", "🚗 Mitfahren": "🚗 Ride sharing",
   "mit Crew und Zusage: «Ich fahre» (freie Plätze), «Suche Mitfahrt» – oder beim Auto eines anderen «🙌 Mitfahren».": "with a crew and RSVP: “I'm driving” (free seats), “Need a ride” – or “🙌 Ride along” in someone else's car.", "ganz unten: schaltet Strobo, Blitze und Animationen aus.": "at the very bottom: turns off strobe, flashes and animations.",
   "📻 Radio & Reinhören": "📻 Radio & listening", "📻 unten rechts": "📻 bottom right", "öffnet das Radio: ▶ abspielen, ⏭ nächster Sender, 📣 Air-Horn. Läuft Musik, pulsieren die Laser im Takt.": "opens the radio: ▶ play, ⏭ next station, 📣 air horn. While music plays, the lasers pulse to the beat.",
-  "bei jedem Event: Sets der Künstler auf SoundCloud oder Mixcloud anhören.": "on every event: listen to the artists' sets on SoundCloud or Mixcloud.", "⟳ Aktualisieren": "⟳ Refresh", "Nach unten ziehen": "Pull down",
+  "sobald Acts bekannt sind: Sets der Künstler auf SoundCloud oder Mixcloud anhören.": "once acts are announced: listen to the artists' sets on SoundCloud or Mixcloud.", "⟳ Aktualisieren": "⟳ Refresh", "Nach unten ziehen": "Pull down",
   "lädt die neuesten Events – und eine neue App-Version, falls es eine gibt.": "loads the latest events – and a new app version if there is one.", "Jeden Donnerstag": "Every Thursday", "erscheint die neue Wochenend-Ausgabe.": "the new weekend edition comes out.",
   "📲 Als App aufs Handy": "📲 Install as an app", "in Chrome öffnen → Menü ⋮ → «App installieren» bzw. «Zum Startbildschirm hinzufügen».": "open in Chrome → menu ⋮ → “Install app” or “Add to home screen”.",
   "in Safari öffnen → Teilen-Symbol (Quadrat mit Pfeil) → «Zum Home-Bildschirm». Wichtig: So bleiben Favoriten und Crew sicher gespeichert.": "open in Safari → share icon (square with arrow) → “Add to Home Screen”. Important: that's how favourites and crew stay saved.",
@@ -2643,24 +2643,25 @@ function djUmschalten(name) {
 }
 
 // ---- Reinhören: Sets der Künstler auf SoundCloud / Mixcloud ----
+// Nur echte Acts zählen: Platzhalter wie «Resident DJs & Special Guests» oder «TBA» findet SoundCloud nicht
+const KEIN_ACT = /^(?:(?:tb[ac]|to be announced|line-?up|folgt|support|locals?|residents?|special|secret|surprise|guests?|gäste|djs?|and|und|more|mehr|many|weitere|friends|various|artists|acts|[&+,./…-])(?:\s+|$))+$/i;
+const actsVon = ev => (ev.lineup || []).filter(n => String(n).trim() && !KEIN_ACT.test(String(n).trim()));
 function reinhoerenZeigen(ev) {
   const f = el("div", "");
   f.append(el("p", "", "Hör dir vorher an, wer spielt – und tipp auf 🤍, um einem DJ zu folgen:"));
   const l = el("div", "hoer-liste");
-  // ohne Lineup: nach dem Event-Namen suchen (Aftermovies, Sets der Reihe)
-  const namen = ev.lineup && ev.lineup.length ? ev.lineup.slice(0, 8) : [ev.name];
+  const namen = actsVon(ev).slice(0, 8);
   for (const name of namen) {
     const z = el("div", "hoer-zeile");
     z.append(el("b", "", name));
     const folgt = djs.some(d => djNorm(d) === djNorm(name));
-    const istDj = !!(ev.lineup && ev.lineup.length);
     const herz = el("button", "herz" + (folgt ? " an" : ""), folgt ? "❤️" : "🤍"); herz.type = "button"; herz.title = "Folgen";
     herz.onclick = () => { djUmschalten(name); const jetzt = djs.some(d => djNorm(d) === djNorm(name)); herz.textContent = jetzt ? "❤️" : "🤍"; herz.classList.toggle("an", jetzt); };
-    if (istDj) z.append(herz);
+    z.append(herz);
     const q = encodeURIComponent(name.replace(/\s*[\[(].*?[\])]\s*/g, " ").replace(/\b(live|b2b.*|all night long)\b/ig, "").trim());
     z.append(link("", `https://soundcloud.com/search/sounds?q=${q}`, "SoundCloud ↗"));
     z.append(link("", `https://www.mixcloud.com/search/?q=${q}`, "Mixcloud ↗"));
-    z.append(link("", `https://www.youtube.com/results?search_query=${q}${istDj ? "+set" : ""}`, "YouTube ↗"));
+    z.append(link("", `https://www.youtube.com/results?search_query=${q}+set`, "YouTube ↗"));
     l.append(z);
   }
   f.append(l);
@@ -3593,7 +3594,7 @@ function guideZeigen() {
       ["📻 unten rechts", "öffnet das Radio: ▶ abspielen, ⏭ nächster Sender, 📣 Air-Horn."],
       ["Club-Modus", "läuft Musik, wird die App zum Club: Lichtshow, Laser im Takt und Nebel."],
       ["Display aus", "in der Android-App läuft das Radio weiter, auch bei gesperrtem Handy."],
-      ["🎧 Reinhören", "bei jedem Event: Sets der Künstler auf SoundCloud oder Mixcloud anhören."]]],
+      ["🎧 Reinhören", "sobald Acts bekannt sind: Sets der Künstler auf SoundCloud oder Mixcloud anhören."]]],
     ["⟳ Aktualisieren", [
       ["Nach unten ziehen", "lädt die neuesten Events – und eine neue App-Version, falls es eine gibt."],
       ["Jeden Donnerstag", "erscheint früh am Morgen die neue Ausgabe – mit ⚡ Fresh Drop."]]],
@@ -3745,7 +3746,7 @@ function eventKarte(ev, rang) {
     if (meine.length) rechts.append(el("div", "dj-alarm", "❤️ Dein DJ spielt: " + meine.join(", ")));
     rechts.append(lineupEl(ev.lineup, "lineup"));
   }
-  { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(ev); }; rechts.append(h); }
+  if (actsVon(ev).length) { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(ev); }; rechts.append(h); }
   const tags = el("div", "tags");
   if (istFestival(ev)) tags.append(festivalChip(ev));
   (ev.genre || []).forEach(g => tags.append(genreChip(g)));
@@ -5072,7 +5073,7 @@ function ticketsZeigen() {
     if (t.anreise !== "auto" && heimText(t)) an.push("🌙 " + heimText(t));
     if (t.notiz) an.push("ℹ️ " + t.notiz);
     { const reihe = el("div", "info-reihe");   // 🎧 Reinhören und Fahrzeit nebeneinander statt untereinander
-      if (!offen) { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(t); }; reihe.append(h); }
+      if (!offen && actsVon(t).length) { const h = el("button", "reinhoeren", "🎧 Reinhören"); h.type = "button"; h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(t); }; reihe.append(h); }
       if (an.length && an[0].startsWith("🚗")) reihe.append(el("span", "ta", an.shift()));
       if (reihe.childNodes.length) b.append(reihe); }
     if (an.length) b.append(el("div", "ta", an.join("\n"))), b.lastChild.style.whiteSpace = "pre-line";
@@ -5644,7 +5645,7 @@ function ausblickZeigen() {
     if (a.tipp) n.append(el("div", "tipp", "→ " + (EN && a.tipp_en ? a.tipp_en : a.tipp)));
     z.append(n);
     const k = el("div", "aus-knoepfe");
-    { const h = el("button", "", "🎧"); h.type = "button"; h.title = "Reinhören"; h.setAttribute("aria-label", "Reinhören"); h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(a); }; k.append(h); }
+    if (actsVon(a).length) { const h = el("button", "", "🎧"); h.type = "button"; h.title = "Reinhören"; h.setAttribute("aria-label", "Reinhören"); h.onclick = (e) => { e.stopPropagation(); reinhoerenZeigen(a); }; k.append(h); }
     k.append(link("", kalenderLink(a), "📅"));
     if (a.navi || hatKoordinaten(a)) k.append(link("", a.navi || `https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`, "📍"));
     k.append(waKnopf("", whatsappLink(a), "💬"));

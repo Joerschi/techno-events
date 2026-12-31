@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.11 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.12 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -1565,7 +1565,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.0.11<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.0.12<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -5688,18 +5688,26 @@ lebenAnwenden();
 setInterval(lebenAnwenden, 5 * 60000);
 
 // Fresh Drop: Ist seit dem letzten Besuch eine neue Ausgabe erschienen, gibt's einen kurzen Blitz
+// «Do 31.12.2026 04:40» → vergleichbare Zahl 202612310440 (0 = unbekannt)
+const standZeit = t => { const m = /(\d+)\.(\d+)\.(\d{4})(?:\s+(\d+):(\d+))?/.exec(t || ""); return m ? +(m[3] + [m[2], m[1], m[4] || "0", m[5] || "0"].map(x => x.padStart(2, "0")).join("")) : 0; };
 function freshDropPruefen() {
   if (!daten.stand) return;
   if (/[?&]drop=test/.test(location.search)) { setTimeout(() => freshDropPopup(daten.events.slice(0, 3)), 700); return; }   // Vorschau: …/?drop=test
   const k = "te-ausgabe-" + region, kIds = "te-ausgabe-ids-" + region;
   const ids = daten.events.map(evKey);
-  let alt = null, altIds = null;
-  try { alt = localStorage.getItem(k); altIds = JSON.parse(localStorage.getItem(kIds) || "null"); localStorage.setItem(k, daten.stand); localStorage.setItem(kIds, JSON.stringify(ids)); } catch (e) { return; }
-  if (!alt || alt === daten.stand) return;
-  // pro Ausgabe nur einmal – auch wenn der Speicher kurz eine ältere Ausgabe gesehen hat
   const kGez = "te-drop-gezeigt-" + region;
-  try { if (localStorage.getItem(kGez) === daten.stand) return; localStorage.setItem(kGez, daten.stand); } catch (e) { return; }
+  let bekannt = 0, altIds = null;
+  try {
+    bekannt = Math.max(standZeit(localStorage.getItem(k)), standZeit(localStorage.getItem(kGez)));
+    // Ältere Ausgabe (z. B. bei schlechtem Netz aus dem Speicher)? Dann nichts zeigen und nichts merken, sonst käme die neue danach nochmals
+    if (standZeit(daten.stand) < bekannt) return;
+    altIds = JSON.parse(localStorage.getItem(kIds) || "null");
+    localStorage.setItem(k, daten.stand); localStorage.setItem(kIds, JSON.stringify(ids));
+    if (!bekannt || standZeit(daten.stand) === bekannt) return;   // erster Besuch oder schon gesehen
+    localStorage.setItem(kGez, daten.stand);
+  } catch (e) { return; }
   const neu = altIds ? daten.events.filter(e => !altIds.includes(evKey(e))) : daten.events;
+  if (!neu.length) return;   // «0 neu» ist kein Fresh Drop
   setTimeout(() => freshDropPopup(neu), 700);
   if (ruhig) return;
   const blitz = el("div", "fresh-blitz"); document.body.append(blitz);

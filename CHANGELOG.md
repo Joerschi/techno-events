@@ -1,5 +1,9 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.12 – 31.12.2026
+- Fresh Drop: Das Fenster kommt pro Ausgabe nur noch einmal. Lud die App zwischendurch eine ältere Ausgabe aus dem Speicher, hielt sie diese für neu («0 neu») und zeigte danach auch die aktuelle nochmals. Jetzt vergleicht sie das Datum der Ausgaben, ältere zählen nicht. Ohne neue Events erscheint kein Fenster.
+- Offline-Speicher: Die neuste Ausgabe wird fertig gespeichert, auch wenn man die App gleich wieder schliesst, und hat Vorrang vor alten Resten.
+
 ## v2.0.11 – 30.12.2026
 - «🎧 Reinhören» erscheint nur noch, wenn echte Acts bekannt sind. Vorher suchte die App ohne Line-up nach dem Namen der Party und fand meist nichts (z. B. «Sleepless Silvester im Kiosk»). Platzhalter wie «Resident DJs & Special Guests» oder «TBA» zählen nicht als Act. Gilt für Karten, Favoriten und «Später».
 - Reinhören-Fenster: Name und Herz stehen oben, die drei Knöpfe darunter. Lange Namen überlappen nicht mehr.

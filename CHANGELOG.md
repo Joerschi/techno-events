@@ -1,5 +1,10 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.14 – 01.01.2027
+- Crew-Abstimmung: Zusagen zählen jetzt mit. Pro Party steht grün «✓ dabei: du, Lena» (fest zugesagt) und darunter «🗳 dafür: Mike» (möchte hin). Vorher zeigte die Box nur Stimmen, die eigene Zusage fehlte dort.
+- Gleicher Spitzname auf mehreren Geräten (App und Browser) zählt bei Zusagen und Stimmen als eine Person. Stammt ein Eintrag nur vom anderen Gerät, steht «du (anderes Gerät)».
+- «+1» bei Zusagen ohne Spitzname: Die App zeigt den Namen aus der Mitgliederliste, sonst «jemand ohne Namen».
+
 ## v2.0.13 – 01.01.2027
 - Crew-Abstimmung: Die Box zeigt jetzt alle laufenden Abstimmungen, nach Weekend sortiert, egal welches Weekend oder welcher Filter gewählt ist. Vorher sah man Stimmen für eine spätere Party erst, wenn man genau dieses Weekend wählte.
 - Ein Tipp auf eine Party in der Box springt direkt zu ihrer Karte.

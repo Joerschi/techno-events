@@ -1,5 +1,8 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.15 – 01.01.2027
+- Crew: Wer ohne Spitzname zusagt, heisst jetzt «Überraschungsgast» (bei mehreren «2 Überraschungsgäste») statt «jemand ohne Namen».
+
 ## v2.0.14 – 01.01.2027
 - Crew-Abstimmung: Zusagen zählen jetzt mit. Pro Party steht grün «✓ dabei: du, Lena» (fest zugesagt) und darunter «🗳 dafür: Mike» (möchte hin). Vorher zeigte die Box nur Stimmen, die eigene Zusage fehlte dort.
 - Gleicher Spitzname auf mehreren Geräten (App und Browser) zählt bei Zusagen und Stimmen als eine Person. Stammt ein Eintrag nur vom anderen Gerät, steht «du (anderes Gerät)».

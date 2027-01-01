@@ -1,5 +1,10 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.2.3 – 01.01.2027
+- Geteilte Links: Wer über einen Link kommt und zusagt, kann mit «💬 Antworten: Bin auch dabei!» direkt in den Chat zurückschreiben. Ohne Server und ohne Konto.
+- Nach «Ich bin dabei» bleibt die Party im Bild, mit Stempel. Vorher schrumpfte sie zu einer Zeile, und man sah plötzlich eine andere Party.
+- «✓ Dabei · teilen» fragt kurz: «In den Chat» (Bild mit Link zum Antippen) oder «Als Status oder Story» (nur das Bild). Vorher ging immer nur das Bild raus, in der Gruppe fehlte der Link.
+
 ## v2.2.2 – 01.01.2027
 - «Ich bin dabei» geht jetzt auch ohne Crew: ein Tipp, Stempel drauf, Party steht bei den Favoriten. Vorher öffnete sich zuerst das Crew-Fenster, und ohne Crew-Code ging es nicht weiter.
 - Nach der Zusage lädt eine kleine Zeile auf der Karte dazu ein: «Wer kommt mit? Crew gründen». Freiwillig, mit ✕ verschwindet sie für immer.

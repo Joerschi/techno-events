@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.2.2 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.2.3 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -456,6 +456,14 @@
   .crew-solo button { min-height: 44px; background: none; border: 0; color: var(--muted); font: 700 .8rem Inter, sans-serif; cursor: pointer; }
   .crew-solo .auf { flex: 1; min-width: 0; color: var(--acid); }
   .crew-solo .zu { flex: none; width: 46px; }
+  /* Über einen geteilten Link zugesagt: Antwort zurück in den Chat · Teilen-Auswahl «Chat oder Status» */
+  .aktionen .btn.antwort, .aus-crew .btn.antwort { grid-column: 1 / -1; min-height: 46px; background: var(--acid) !important; border-color: var(--acid) !important; color: #000 !important; font-size: clamp(12px, 3.6vw, 14px); box-shadow: 0 0 18px rgba(57,255,20,.35); }
+  .teil-wahl { display: grid; gap: 10px; }
+  .teil-wahl button { display: grid; gap: 4px; width: 100%; min-height: 64px; padding: 12px 14px; text-align: left; background: #000; border: 1px solid var(--cyan); color: var(--text); font: 400 .82rem/1.35 Inter, sans-serif; cursor: pointer; }
+  .teil-wahl button:first-child { border-color: var(--acid); box-shadow: 0 0 18px rgba(57,255,20,.25); }
+  .teil-wahl b { font: 800 1rem Inter, sans-serif; color: var(--cyan); }
+  .teil-wahl button:first-child b { color: var(--acid); }
+  .teil-wahl button:disabled { opacity: .55; }
   .crew-knoepfe { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; margin-top: 7px; }
   .crew-knoepfe > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; min-width: 0; margin: 0 !important; padding: 5px 2px !important; font: 700 .7rem Inter, sans-serif !important; letter-spacing: 0 !important; }
   .crew-knoepfe > * span:not(.i) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1379,8 +1387,8 @@
   .karte .chip.klein { background: rgba(255,255,255,.09) !important; border-color: transparent !important; color: #f0e8e0 !important; }
   /* vier Knöpfe als eine ruhige Leiste statt vier Kästchen */
   .aktionen { column-gap: 1px; }
-  .aktionen > .btn:not(.dabei) { background: rgba(255,255,255,.07) !important; border-color: transparent !important; }
-  @media (hover: hover) { .aktionen > .btn:not(.dabei):hover { background: rgba(255,255,255,.16) !important; } }
+  .aktionen > .btn:not(.dabei):not(.antwort) { background: rgba(255,255,255,.07) !important; border-color: transparent !important; }
+  @media (hover: hover) { .aktionen > .btn:not(.dabei):not(.antwort):hover { background: rgba(255,255,255,.16) !important; } }
   .btn.dabei:not(.ja) { background: linear-gradient(95deg, #ff6a00 30%, #ff3d8b); border-color: transparent; }
   body:not(.ruhig) .btn { transition: transform .12s ease-out; } body:not(.ruhig) .btn:active { transform: scale(.96); }
   /* Zusage: Stempel auf dem Poster */
@@ -1646,7 +1654,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.2.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.2.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1768,6 +1776,8 @@ const DICT = {
   "Speichern": "Save", "Crew beitreten": "Join crew", "✨ Neue Crew gründen – Code erzeugen": "✨ Start a new crew – create code", "📨 Freunde in die Crew einladen": "📨 Invite friends to your crew",
   "Crew verlassen": "Leave crew", "🔒 Was wird gespeichert?": "🔒 What is stored?", "Crew-Code: mind. 3 Zeichen, nur Buchstaben, Zahlen und -": "Crew code: at least 3 characters, letters, numbers and - only",
   "Neuer Code erzeugt – speichern und dann Freunde einladen.": "New code created – save, then invite friends.", "👥 Du bist schon in dieser Crew": "👥 You're already in this crew", "Crew verlassen ": "Leave crew",
+  "💬 Antworten: Bin auch dabei!": "💬 Reply: I'm in too!", "🙋 Bin auch dabei! 🔥": "🙋 I'm in too! 🔥", "Wo teilst du es?": "Where are you sharing?", "💬 In den Chat": "💬 To a chat", "📸 Als Status oder Story": "📸 As status or story",
+  "Bild mit Link: Deine Leute tippen drauf und sagen zu.": "Picture with link: your people tap it and say they're in.", "Nur das Bild, der Link ist kopiert.": "Just the picture, the link is copied.", "📋 Link auch kopiert – falls er im Chat fehlt: einfügen": "📋 Link copied too – paste it if it's missing in the chat",
   "👥 Wer kommt mit? Crew gründen": "👥 Who's coming? Start a crew", "Nicht mehr zeigen": "Don't show again", "✓ Du bist dabei – steht bei deinen Favoriten": "✓ You're in – saved to your favourites", "Partys, für die du schon zugesagt hast, sieht deine Crew dann auch.": "Your crew will also see the parties you've already said yes to.", "✓ Zugesagt – deine Crew sieht's": "✓ You're in – your crew can see it", "Zusage gemerkt – Server gerade nicht erreichbar": "Saved – server not reachable right now", "Zusage zurückgezogen": "Withdrawn", "Server gerade nicht erreichbar": "Server not reachable right now",
   "Mitfahr-Angabe entfernt": "Ride info removed", "🙋 Deine Crew sieht, dass du eine Mitfahrt suchst": "🙋 Your crew can see you need a ride", "🚗 Ich fahre ": "🚗 I'm driving", "Wie viele Plätze hast du frei?": "How many free seats do you have?",
   "Bitte nur fahren, wenn du fit bist – sonst lieber ÖV oder Taxi. 🙏": "Only drive if you're fit – otherwise take public transport or a taxi. 🙏",
@@ -2083,7 +2093,7 @@ function whatsappLink(ev) {
 // «Ich bin dabei» als WhatsApp-Nachricht an die Crew-Gruppe (keine Konten nötig)
 function dabeiLink(ev) {
   const text = [
-    `🙋 ICH BIN DABEI!`,
+    laeuftJetzt(ev) ? "📍 ICH BIN GRAD HIER" : "🙋 ICH BIN DABEI!",
     `🔊 ${ev.name}`,
     `🗓️ ${kurzDatum(ev)}${ev.start ? " ab " + ev.start : ""}${ev.club ? " · " + ev.club : ""}${ev.stadt ? ", " + ev.stadt : ""}`,
     "",
@@ -2092,6 +2102,11 @@ function dabeiLink(ev) {
     "👉 Infos, Tickets & Anreise:",
     eventLink(ev)
   ].join("\n");
+  return "https://wa.me/?text=" + encodeURIComponent(trText(text));
+}
+// Wer über einen geteilten Link zusagt, antwortet damit zurück in den Chat (sonst erfährt niemand davon – ohne Crew liegt die Zusage nur auf diesem Gerät)
+function antwortLink(ev) {
+  const text = ["🙋 Bin auch dabei! 🔥", `🔊 ${ev.name}`, `🗓️ ${kurzDatum(ev)}${ev.start ? " ab " + ev.start : ""}`, "", eventLink(ev)].join("\n");
   return "https://wa.me/?text=" + encodeURIComponent(trText(text));
 }
 function heimText(ev) {
@@ -2126,7 +2141,7 @@ function aktionen(ev, mitTicket) {
     const weg = el("button", "weg", "✕");
     weg.title = "Zusage zurückziehen"; weg.setAttribute("aria-label", "Zusage zurückziehen");
     weg.onclick = async () => {
-      zusagen.delete(evKey(ev)); setSpeichern("te-dabei", zusagen); partyMelden(ev, false); zeigeToast("Zusage zurückgezogen"); allesNeuZeichnen();
+      zusagen.delete(evKey(ev)); frischDabei.add(evKey(ev)); setSpeichern("te-dabei", zusagen); partyMelden(ev, false); zeigeToast("Zusage zurückgezogen"); neuZeichnenAmOrt(evKey(ev));
       if (crew.code) { await crewMelden(ev, "weg"); crewLaden(); }
     };
     const zeile = el("div", "dabei-zeile"); zeile.append(d, weg);
@@ -2150,7 +2165,9 @@ function aktionen(ev, mitTicket) {
       kr.prepend(fahre, suche);
     }
   }
-  if (ja && !crew.code) crewBox = crewEinladung(ev);
+  const antwort = ja && geteiltKey === evKey(ev) && endDatum(ev) > new Date();
+  if (antwort) box.append(waKnopf("btn antwort", antwortLink(ev), "💬 Antworten: Bin auch dabei!"));
+  if (ja && !crew.code && !antwort) crewBox = crewEinladung(ev);   // eins nach dem anderen: zuerst antworten, die Crew kommt später
   if (crewBox) box.append(crewBox);
   return huelle;
 }
@@ -2312,10 +2329,30 @@ function plaetzeWaehlen(ev) {
   f.append(r, el("p", "ds-klein", "Bitte nur fahren, wenn du fit bist – sonst lieber ÖV oder Taxi. 🙏"));
   zu = popup("🚗 Ich fahre", f);
 }
+let geteiltKey = "";            // Party, für die man über einen geteilten Link gekommen ist (nur bis zum Schliessen der App)
+const frischDabei = new Set();  // gerade zugesagt (oder zurückgezogen): Karte bleibt in der Liste gross stehen statt zur Favoriten-Zeile zu schrumpfen
+// Neu zeichnen, ohne dass die Karte davonrutscht: Die Favoriten darüber wachsen, darum genau so weit mitscrollen (Safari macht das nicht selbst)
+function neuZeichnenAmOrt(key) {
+  const finden = () => ["event-liste", "top-liste", "ausblick-liste", "ticket-liste"].map(id => document.querySelector(`#${id} [data-key="${CSS.escape(key)}"]`))
+    .filter(k => k && k.getClientRects().length).map(k => ({ k, r: k.getBoundingClientRect(), id: k.parentElement.closest("[id]").id }));
+  const alt = finden().find(x => x.r.bottom > 0 && x.r.top < innerHeight);
+  allesNeuZeichnenJetzt();
+  if (!alt) return;
+  // Wetter, Übersetzung usw. ändern die Höhe darüber noch kurz danach: 1,5 Sekunden nachführen, aber sofort aufhören, wenn jemand selbst scrollt oder tippt
+  const ende = performance.now() + 1500, stopp = new AbortController();
+  for (const t of ["touchstart", "pointerdown", "wheel", "keydown"]) window.addEventListener(t, () => stopp.abort(), { passive: true, signal: stopp.signal });
+  const halten = () => {
+    if (stopp.signal.aborted) return;
+    const neu = finden().find(x => x.id === alt.id), weg = neu ? neu.r.top - alt.r.top : 0;
+    if (Math.abs(weg) > 2) window.scrollBy({ top: weg, behavior: "instant" });
+    if (neu && performance.now() < ende) requestAnimationFrame(halten); else stopp.abort();
+  };
+  halten();
+}
 async function zusageStarten(ev) {
   if (zusagen.has(evKey(ev))) return;   // doppelt getippt, während der Stempel fällt
-  zusagen.add(evKey(ev)); setSpeichern("te-dabei", zusagen); partyMelden(ev, true); favHinzu(ev); kick(1.2); konfetti();
-  const gestempelt = stempeln(ev).then(allesNeuZeichnen);
+  zusagen.add(evKey(ev)); frischDabei.add(evKey(ev)); setSpeichern("te-dabei", zusagen); partyMelden(ev, true); favHinzu(ev); kick(1.2); konfetti();
+  const gestempelt = stempeln(ev).then(() => neuZeichnenAmOrt(evKey(ev)));
   // Ohne Crew gilt die Zusage nur für dich. Trittst du später einer Crew bei, meldet crewNachmelden() sie nach.
   if (!crew.code) { await gestempelt; zeigeToast("✓ Du bist dabei – steht bei deinen Favoriten"); return; }
   const ok = await crewMelden(ev, "dabei"); await gestempelt;
@@ -3541,20 +3578,44 @@ async function partyQuer(ev, o = {}) {
 }
 function tageText(tage) { return tage <= 0 ? tr("HEUTE NACHT") : tage === 1 ? tr("MORGEN") : `${tr("IN")} ${tage} ${tr("TAGEN")}`; }
 // Party läuft: «Ich bin grad hier» – LIVE-Szene, ohne Countdown
-async function hierBinIchTeilen(ev) {
-  liveMelden(ev);
-  const c = await partyStory(ev, { klein: "📍 ICH BIN GRAD HIER", gross: "● LIVE", grossFarbe: FARBE.laser, pose: "dj", blase: "KOMM VORBEI! 🔊",
+function hierBild(ev) {
+  return partyStory(ev, { klein: "📍 ICH BIN GRAD HIER", gross: "● LIVE", grossFarbe: FARBE.laser, pose: "dj", blase: "KOMM VORBEI! 🔊",
     ticket: { unten1: "LÄUFT GERADE", unten2: "🔊 LET'S RAVE", stempel: "● LIVE", stempelFarbe: FARBE.laser } });
-  statusTeilen(c, "ich-bin-hier.png", eventLink(ev));
+}
+async function hierBinIchTeilen(ev) { liveMelden(ev); statusTeilen(await hierBild(ev), "ich-bin-hier.png", eventLink(ev)); }
+// «Dabei · teilen»: In den Chat gehört der Link zum Antippen, im Status nimmt WhatsApp mit Text nur den Text. Darum kurz fragen.
+// Beide Bilder entstehen schon beim Öffnen: Der Teilen-Dialog muss direkt auf den Tipp folgen, sonst blockt ihn Safari.
+function dabeiTeilen(ev) {
+  const live = laeuftJetzt(ev), name = live ? "ich-bin-hier.png" : "ich-bin-dabei.png";
+  const chatBild = partyQuer(ev, live ? { blase: "KOMM VORBEI! 🔊", ticket: { unten1: "LÄUFT GERADE", unten2: "🔊 LET'S RAVE", stempel: "● LIVE", stempelFarbe: FARBE.laser } }
+    : { blase: "KOMMST DU AUCH? 🔥", ticket: { unten1: tageText(tageBis(ev)), unten2: "DU + DEINE CREW", stempel: "✓ DABEI" } });
+  const statusBild = chatBild.catch(() => {}).then(() => live ? hierBild(ev) : partyStory(ev, { klein: "🙋 ICH BIN", gross: "DABEI!", grossFarbe: FARBE.acid, blase: "KOMMST DU AUCH? 🔥",
+    ticket: { unten1: tageText(tageBis(ev)), unten2: "DU + DEINE CREW", stempel: "✓ DABEI" } }));
+  statusBild.catch(() => {});   // Fehler kommt beim Tippen dran
+  const f = el("div", "teil-wahl"); let zu;
+  const knopf = (titel, text, bild, los) => {
+    const b = el("button"); b.type = "button"; b.append(el("b", "", titel), el("span", "", text));
+    b.onclick = async () => {
+      b.disabled = true; if (live) liveMelden(ev);
+      let c = null; try { c = await bild; } catch (e) {}
+      zu(); los(c);
+    };
+    f.append(b);
+  };
+  knopf("💬 In den Chat", "Bild mit Link: Deine Leute tippen drauf und sagen zu.", chatBild, c => {
+    const text = waText(dabeiLink(ev));
+    if (!c) { location.href = waApp(dabeiLink(ev)); return; }
+    try { navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}   // falls eine App beim Bild den Text weglässt
+    zeigeToast("📋 Link auch kopiert – falls er im Chat fehlt: einfügen");
+    bildTeilen(c, name, text);
+  });
+  knopf("📸 Als Status oder Story", "Nur das Bild, der Link ist kopiert.", statusBild, c => { if (c) statusTeilen(c, name, eventLink(ev)); });
+  zu = popup("Wo teilst du es?", f);
 }
 async function storyTeilen(ev, dabei) {
+  if (dabei) return dabeiTeilen(ev);
   if (laeuftJetzt(ev)) return hierBinIchTeilen(ev);   // während der Party: «Ich bin grad hier» statt Countdown
   const tage = tageBis(ev);
-  if (dabei) {   // Nur das Bild schicken: mit Text daneben macht WhatsApp beim Status einen reinen Text-Status. Link liegt in der Zwischenablage.
-    const c = await partyStory(ev, { klein: "🙋 ICH BIN", gross: "DABEI!", grossFarbe: FARBE.acid, blase: "KOMMST DU AUCH? 🔥",
-      ticket: { unten1: tageText(tage), unten2: "DU + DEINE CREW", stempel: "✓ DABEI" } });
-    statusTeilen(c, "ich-bin-dabei.png", eventLink(ev)); return;
-  }
   const c = await partyStory(ev, tage <= 0 ? { klein: "🔥 ES GEHT LOS", gross: "HEUTE NACHT", blase: "WER KOMMT MIT? 🔥" }
     : tage === 1 ? { klein: "⏳ NUR NOCH 1 NACHT SCHLAFEN", gross: "MORGEN!", blase: "WER KOMMT MIT? 🔥" }
     : { klein: tr("NUR NOCH"), gross: `${tage} ${tr("TAGE")}`, blase: "WER KOMMT MIT? 🔥" });
@@ -3907,7 +3968,7 @@ function lineupEl(namen, cls) {
   m.onclick = (e) => { e.stopPropagation(); d.textContent = namen.join(" · "); };
   d.append(m); return d;
 }
-// Gerade zugesagt: Der Stempel knallt aufs Poster, erst danach wird neu gezeichnet (die Karte wandert zu den Favoriten)
+// Gerade zugesagt: Der Stempel knallt aufs Poster, erst danach wird neu gezeichnet (die Party steht dann auch bei den Favoriten)
 function stempeln(ev) {
   for (const k of document.querySelectorAll("[data-key]")) if (k.dataset.key === evKey(ev)) { const c = k.querySelector(".cover.poster"); if (c && !c.querySelector(".dabei-stempel")) c.append(el("div", "dabei-stempel frisch", "DABEI ✓")); }
   return new Promise(ok => setTimeout(ok, ruhig ? 300 : 1000));
@@ -5709,7 +5770,7 @@ function listeZeigen() {
     return;
   }
   if (!evs.length) { liste.append(el("div", "leer", filter.merk ? "Noch nichts gemerkt – tipp auf ☆ bei einem Event." : "Keine Events mit diesen Filtern – grösseren Umkreis wählen?")); weHinweis(liste); return; }
-  evs.forEach(e => liste.append(!filter.merk && merkliste.has(evKey(e)) ? favZeile(e) : eventKarte(e)));
+  evs.forEach(e => liste.append(!filter.merk && merkliste.has(evKey(e)) && !frischDabei.has(evKey(e)) ? favZeile(e) : eventKarte(e)));
   weHinweis(liste);   // Favorit steht schon oben gross – hier nur kurz
   ampelLegende(evs.length > 0);
 }
@@ -5824,7 +5885,7 @@ function ausblickZeigen() {
     { const m = startDatum(a).toLocaleDateString(EN ? "en-GB" : "de-CH", { month: "long", year: "numeric" }); if (m !== monat) { monat = m; liste.append(el("div", "aus-monat", m)); } }
     // Eine Karte pro Event: Poster mit Datum + Stern, darunter alles Wichtige und die Knöpfe – ohne erst merken zu müssen
     const d = startDatum(a);
-    const z = el("div", "aus" + (merkliste.has(evKey(a)) ? " gemerkt" : ""));
+    const z = el("div", "aus" + (merkliste.has(evKey(a)) ? " gemerkt" : "")); z.dataset.key = evKey(a);
     const kopf = el("div", "aus-kopf");
     { const pz = poster(a, false, BANNER()); pz.classList.add("poster-aus"); kopf.append(pz); }
     const bis = festivalBis(a), b = bis ? new Date(bis + "T12:00") : null;
@@ -5858,7 +5919,7 @@ function ausblickZeigen() {
     z.append(k);
     // Zusagen, Crew und Mitfahren wie bei den Wochenend-Partys – man plant ja oft Monate im Voraus
     { const ak = aktionen(a), teil = el("div", "aus-crew");
-      ak.querySelectorAll(".party-zahl, .crew-zeile, .dabei-zeile, .fahrt-zeile, .aktionen > .btn.dabei").forEach(x => teil.append(x));
+      ak.querySelectorAll(".party-zahl, .crew-zeile, .dabei-zeile, .fahrt-zeile, .aktionen > .btn.dabei, .aktionen > .btn.antwort").forEach(x => teil.append(x));
       if (teil.childNodes.length) z.append(teil); }
     liste.append(z);
   }
@@ -6370,6 +6431,7 @@ function zumGeteiltenEvent() {
   if (!key) return;
   if (!key.includes("@")) { const ev = [...wePool(), ...favoriten].find(e => passtKey(e, key)); if (ev) key = evKey(ev); }
   history.replaceState(null, "", location.pathname);
+  geteiltKey = key; if (zusagen.has(key)) allesNeuZeichnen();   // schon zugesagt: Antwort-Knopf zeigen
   setTimeout(async () => {
     if (!karteZeigen(key, "geteilt", 4000)) {
       // vielleicht in der anderen Region (z. B. München-Event, geteilt an jemanden in der Schweiz)

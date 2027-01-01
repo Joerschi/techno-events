@@ -1,5 +1,8 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.0.16 – 01.01.2027
+- Crew: Zusagen ohne Spitzname heissen jetzt kurz «Crewmate» (bei mehreren «2 Crewmates»).
+
 ## v2.0.15 – 01.01.2027
 - Crew: Wer ohne Spitzname zusagt, heisst jetzt «Überraschungsgast» (bei mehreren «2 Überraschungsgäste») statt «jemand ohne Namen».
 

@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.2.3 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.3.0 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -545,6 +545,8 @@
   .aus-datum small { font: 700 .7rem/1.2 "Space Mono", monospace; color: #e6dcd2; }
   .aus-datum.festival { border-color: var(--gelb, #f4ff00); } .aus-datum.festival b { color: #f4ff00; text-shadow: 0 0 8px rgba(244,255,0,.6); }
   .chip.festival-chip, .karte .chip.klein.festival-chip, .ticket .chip.klein.festival-chip { color: #f4ff00 !important; border-color: rgba(244,255,0,.55) !important; font-weight: 800; }   /* gelb wie das Festival-Datum – sonst so ruhig wie die anderen Chips */
+  .chip.motto-chip, .karte .chip.klein.motto-chip, .ticket .chip.klein.motto-chip { color: #ff8ae2 !important; border-color: rgba(255,43,214,.6) !important; font-weight: 800; text-transform: none; letter-spacing: 0; }   /* pink: fällt auf, weil man es vor dem Umziehen wissen muss */
+  .tonight .tags { margin: 8px 0 0; }
   .festival-reihe { margin: 0 0 10px; }
   .aus-stern { position: absolute !important; right: 10px; top: 10px; background: rgba(0,0,0,.6) !important; }
   .aus-text { padding: 10px 12px 4px; }
@@ -1654,7 +1656,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.2.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.3.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1741,7 +1743,7 @@ const DICT = {
   "Die App in 1 Minute erklärt.": "The app explained in 1 minute.", "Favoriten": "Favourites", "Neu hier?": "New here?", "Nur Morgenzug": "Morning train only",
   "ÖV hin & zurück": "Public transport both ways", "Standort": "Location", "Standort freigeben:": "Allow location:", "TAGE": "DAYS", "STD": "HRS", "SEK": "SEC",
   "via SomaFM · werbefrei & hörerfinanziert": "via SomaFM · ad-free & listener-supported", "via NTS Radio · werbefrei": "via NTS Radio · ad-free", "↓ ZIEHEN ZUM AKTUALISIEREN": "↓ PULL TO REFRESH",
-  "📣 App empfehlen": "📣 Recommend the app", "📣 MEIN APP-TIPP FÜR DICH": "📣 MY APP TIP FOR YOU", "HOL SIE DIR! 🔥": "GET IT! 🔥", "ALLE PARTYS": "ALL PARTIES", "AN EINEM ORT": "IN ONE PLACE", "▲ DIE PARTY-APP": "▲ THE PARTY APP", "🎧 Techno · House · Trance · Drum & Bass": "🎧 Techno · House · Trance · Drum & Bass", "📍 Schweiz & Deutschland": "📍 Switzerland & Germany", "👥 Crew, Zusagen & Treffpunkt": "👥 Crew, RSVPs & meeting point", "⏰ Vorverkauf-Erinnerungen": "⏰ Presale reminders", "EINTRITT": "ADMISSION", "GRATIS · OHNE KONTO": "FREE · NO ACCOUNT", "✓ EMPFOHLEN": "✓ RECOMMENDED",
+  "📣 App empfehlen": "📣 Recommend the app", "📣 MEIN APP-TIPP FÜR DICH": "📣 MY APP TIP FOR YOU", "HOL SIE DIR! 🔥": "GET IT! 🔥", "▲ ALLE PARTYS AN EINEM ORT": "▲ ALL PARTIES IN ONE PLACE", "🎧 Techno · House · Trance · Drum & Bass": "🎧 Techno · House · Trance · Drum & Bass", "📍 Schweiz & Deutschland": "📍 Switzerland & Germany", "👥 Crew, Zusagen & Treffpunkt": "👥 Crew, RSVPs & meeting point", "⏰ Vorverkauf-Erinnerungen": "⏰ Presale reminders", "EINTRITT": "ADMISSION", "GRATIS · OHNE KONTO": "FREE · NO ACCOUNT", "✓ EMPFOHLEN": "✓ RECOMMENDED",
   "⚠️ Effekte reduzieren": "⚠️ Reduce effects", "✨ Effekte an": "✨ Effects on", "❓ Anleitung": "❓ Guide", "🎆 Party-Jahr": "🎆 Party year", "🎖 Party-Pass": "🎖 Party pass",
   "👥 Crew beitreten": "👥 Join a crew", "📸 Als Story teilen": "📸 Share as story", "🔒 Datenschutz": "🔒 Privacy", [`🔗 ${APP_NAME} an die Crew – Link kopieren`]: `🔗 Send ${APP_NAME} to your crew – copy link`,
   "Made by Party People – for Party People 🎧": "Made by Party People – for Party People 🎧",
@@ -2019,6 +2021,7 @@ function kalenderLink(ev) {
     ev.lineup && ev.lineup.length ? "Lineup: " + ev.lineup.join(", ") : "",
     ev.genre && ev.genre.length ? "Genre: " + ev.genre.join(", ") : "",
     ev.preis ? "Preis: " + ev.preis : "",
+    ...mottoTexte(ev),
     ev.link ? "Tickets/Infos: " + ev.link : "",
     "", APP_NAME + ": " + eventLink(ev)
   ].filter((z, i, a) => z !== "" || (i > 0 && a[i - 1] !== "")).join("\n");
@@ -2037,7 +2040,7 @@ function icsEvent(ev) {
   return ["BEGIN:VEVENT", "UID:" + evKey(ev).replace(/[^a-z0-9@.-]/gi, "") + "@techno.howeverto.me", "DTSTAMP:" + icsStempel(new Date()),
     "DTSTART:" + icsStempel(startDatum(ev)), "DTEND:" + icsStempel(endDatum(ev)), "SUMMARY:" + icsText("🎧 " + ev.name),
     "LOCATION:" + icsText([ev.club, ev.adresse].filter(Boolean).join(", ")),
-    "DESCRIPTION:" + icsText([ev.lineup && ev.lineup.length ? "Lineup: " + ev.lineup.join(", ") : "", ev.link ? "Tickets: " + ev.link : "", eventLink(ev)].filter(Boolean).join("\n")),
+    "DESCRIPTION:" + icsText([ev.lineup && ev.lineup.length ? "Lineup: " + ev.lineup.join(", ") : "", ...mottoTexte(ev), ev.link ? "Tickets: " + ev.link : "", eventLink(ev)].filter(Boolean).join("\n")),
     "END:VEVENT"].join("\r\n");
 }
 function icsLaden(evs, name) {
@@ -2082,6 +2085,7 @@ function whatsappLink(ev) {
     `🔊 *${ev.name}*`,
     `🗓️ ${kurzDatum(ev)}${ev.start ? " ab " + ev.start : ""}${ev.club ? " · " + ev.club : ""}${ev.stadt ? ", " + ev.stadt : ""}`,
     ev.lineup && ev.lineup.length ? "🎧 " + ev.lineup.slice(0, 5).join(" · ") : "",
+    ...mottoTexte(ev),
     "",
     "Wer kommt mit? 🔥",
     "",
@@ -3628,7 +3632,7 @@ async function storyTeilen(ev, dabei) {
 function appTicketBauen(F) {
   const W = 940, P = 54, c = document.createElement("canvas"), g = c.getContext("2d"), lf = leuchtFarbe(F), r = zufall(F.h ^ 0xa99);
   const punkte = ["🎧 Techno · House · Trance · Drum & Bass", "📍 Schweiz & Deutschland", "👥 Crew, Zusagen & Treffpunkt", "⏰ Vorverkauf-Erinnerungen"].map(tr);
-  const titel = [tr("ALLE PARTYS"), tr("AN EINEM ORT")];
+  const titel = EN ? ["STOP", "SEARCHING,", "GO DANCING."] : ["HÖR AUF", "ZU SUCHEN,", "GEH TANZEN."];
   const yTitel = 128, gr = 84, yPunkte = yTitel + titel.length * gr * 1.08 + 40, yRiss = yPunkte + punkte.length * 66 + 30, H = yRiss + 132;
   c.width = W; c.height = H;
   const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#1a1424"); bg.addColorStop(.55, "#0c0a12"); bg.addColorStop(1, "#14101c");
@@ -3638,11 +3642,11 @@ function appTicketBauen(F) {
   const rand = g.createLinearGradient(0, 0, W, H); rand.addColorStop(0, F.f1); rand.addColorStop(1, F.f2);
   g.strokeStyle = rand; g.lineWidth = 5; g.beginPath(); g.roundRect(4, 4, W - 8, H - 8, 30); g.stroke();
   g.fillStyle = rand; g.fillRect(34, 4, W - 68, 10);
-  g.font = "700 30px 'Space Mono', monospace"; g.textAlign = "left"; g.fillStyle = lf; g.fillText(tr("▲ DIE PARTY-APP"), P, 70);
+  g.font = "700 30px 'Space Mono', monospace"; g.textAlign = "left"; g.fillStyle = lf; g.fillText(tr("▲ ALLE PARTYS AN EINEM ORT"), P, 70);
   g.textAlign = "right"; g.fillStyle = "#8d8698"; g.fillText("№ 0001", W - P, 70); g.textAlign = "left";
   g.font = `900 ${gr}px Unbounded, sans-serif`;
   titel.forEach((z, i) => { let gg = gr; while (g.measureText(z).width > W - 2 * P && gg > 40) { gg -= 4; g.font = `900 ${gg}px Unbounded, sans-serif`; }
-    g.save(); g.shadowColor = F.f1; g.shadowBlur = 22; g.fillStyle = "#fff"; g.fillText(z, P, yTitel + (i + 1) * gr * 1.08 - gr * .2); g.restore(); g.font = `900 ${gr}px Unbounded, sans-serif`; });
+    g.save(); g.shadowColor = F.f1; g.shadowBlur = 22; g.fillStyle = "#fff"; if (i === titel.length - 1) g.fillStyle = g.shadowColor = FARBE.acid; g.fillText(z, P, yTitel + (i + 1) * gr * 1.08 - gr * .2); g.restore(); g.font = `900 ${gr}px Unbounded, sans-serif`; });
   g.font = "700 40px Inter, sans-serif"; g.fillStyle = "#ece4da";
   punkte.forEach((z, i) => g.fillText(z, P, yPunkte + 20 + i * 66));
   g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 3; g.setLineDash([14, 12]);
@@ -3667,8 +3671,8 @@ async function appEmpfehlen(knopf) {
   try {
     const F = eventFarben(null);
     const c = await partyStory(null, { farben: F, klein: "📣 MEIN APP-TIPP FÜR DICH", grossZeilen: APP_ZEILEN, grossFarbe: FARBE.orange, blase: "HOL SIE DIR! 🔥", ticketBild: appTicketBauen(F) });
-    const text = EN ? `🎧 Do you know ${APP_NAME}? All techno, house, trance & drum and bass parties in Switzerland and Germany in one place – free, no account. 👉 ${GUIDE_URL}`
-                    : `🎧 Kennst du schon ${APP_NAME}? Alle Techno-, House-, Trance- & Drum-and-Bass-Partys in der Schweiz und Deutschland an einem Ort – gratis, ohne Konto. 👉 ${GUIDE_URL}`;
+    const text = EN ? `🔊 Stop searching, go dancing. ${APP_NAME}: all techno, house, trance & drum and bass parties in Switzerland and Germany in one place. Free, no account. 👉 ${GUIDE_URL}`
+                    : `🔊 Hör auf zu suchen, geh tanzen. ${APP_NAME}: alle Techno-, House-, Trance- & Drum-and-Bass-Partys in der Schweiz und Deutschland an einem Ort. Gratis, ohne Konto. 👉 ${GUIDE_URL}`;
     try { navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
     await bildTeilen(c, APP_DATEI + "-app.png", text);
   } finally { if (knopf) knopf.disabled = false; }
@@ -4024,6 +4028,7 @@ function eventKarte(ev, rang) {
   if (TS[ev.tickets]) tags.append(el("span", "chip klein ts " + TS[ev.tickets][1], TS[ev.tickets][0]));
   { const vk = vorverkaufKnopf(ev); if (vk) tags.append(vk); }
   if (ev.alter) tags.append(el("span", "chip klein ts", ev.alter));
+  tags.append(...mottoChips(ev));
   rechts.append(tags);
   if (ev.tipp) rechts.append(el("div", "tipp", "→ " + (EN && ev.tipp_en || ev.tipp)));
   k.append(anreiseBlock(ev));
@@ -4220,6 +4225,7 @@ function tonightZeigen(liste) {
   box.append(kopf);
   box.append(el("div", "n", t.name));
   box.append(el("div", "o", `${t.start || ""} · ${[t.club, t.stadt].filter(Boolean).join(", ")}`));
+  { const mc = mottoChips([...daten.events, ...(daten.ausblick || [])].find(e => evKey(e) === evKey(t)) || t); if (mc.length) { const r = el("div", "tags"); r.append(...mc); box.append(r); } }   // letzte Chance vor dem Umziehen
   const gross = el("div", "gross");
   const g1 = el("div"); g1.append(el("b", "", t.losfahren || t.start || "–")); g1.append(el("span", "", t.losfahren ? "🚗 Losfahren" : "Start"));
   const g2 = el("div");
@@ -5359,7 +5365,7 @@ function ticketsZeigen() {
     if (wetterMoeglich(t)) { const wz = el("div", ""); b.append(wz); wetterInKarte(t, wz); }
     if (t.lineup && t.lineup.length) b.append(lineupEl(t.lineup, "tl"));
     { const quelle = [...daten.events, ...(daten.ausblick || [])].find(e => evKey(e) === evKey(t)) || t;   // Favorit kann älter sein als die Ausgabe
-      const vk = vorverkaufKnopf({ ...t, vorverkauf: quelle.vorverkauf || t.vorverkauf, link: quelle.link || t.link }); if (vk) { const r = el("div", "tags"); r.append(vk); b.append(r); } }
+      const vk = vorverkaufKnopf({ ...t, vorverkauf: quelle.vorverkauf || t.vorverkauf, link: quelle.link || t.link }), teile = [...(vk ? [vk] : []), ...mottoChips(quelle)]; if (teile.length) { const r = el("div", "tags"); r.append(...teile); b.append(r); } }
     const an = [];
     if (istLive(t)) an.push(`🚗 ${autoKm(t)} km · ca. ${fmtMin(autoMin(t))}`);   // ab wo, steht oben beim 📍
     else if (t.anreise === "auto" && t.losfahren) an.push(`🚗 Losfahren ca. ${t.losfahren} · ${t.auto_km} km · ${fmtMin(t.auto_min)}`);
@@ -5861,6 +5867,13 @@ function festivalChip(ev) {
   c.title = EN ? "Festival – tickets often sell out early" : "Festival – Tickets sind oft früh weg";
   return c;
 }
+// Motto und Dresscode: nur wenn der Veranstalter wirklich etwas vorgibt (Felder «motto» / «dresscode», englisch mit «_en»)
+function mottoTexte(ev) {
+  return [["motto", "👕 Motto: "], ["dresscode", "👕 Dresscode: "]].filter(([f]) => ev[f]).map(([f, vor]) => vor + (EN && ev[f + "_en"] || ev[f]));
+}
+function mottoChips(ev) {
+  return mottoTexte(ev).map(t => { const c = el("span", "chip klein motto-chip", t); c.title = EN ? "Set by the organiser" : "Vorgabe vom Veranstalter"; return c; });
+}
 let nurFestivals = false;
 function ausblickZeigen() {
   const liste = document.getElementById("ausblick-liste");
@@ -5907,6 +5920,7 @@ function ausblickZeigen() {
     if (TS[a.tickets]) tags.append(el("span", "chip klein ts", TS[a.tickets]));
     { const vk = vorverkaufKnopf(a); if (vk) tags.append(vk); }
     if (a.alter) tags.append(el("span", "chip klein ts", a.alter));
+    tags.append(...mottoChips(a));
     if (tags.childNodes.length) n.append(tags);
     if (a.tipp) n.append(el("div", "tipp", "→ " + (EN && a.tipp_en ? a.tipp_en : a.tipp)));
     z.append(n);

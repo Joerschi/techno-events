@@ -1,5 +1,10 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.3.0 – 01.01.2027
+- Motto und Dresscode: Gibt der Veranstalter etwas vor, steht es in Pink auf der Karte, zum Beispiel «👕 Motto: Schlafanzug». Auch im Ausblick, bei den Favoriten, in der Übersicht am Party-Tag, im Kalender und in der WhatsApp-Einladung. Ohne Vorgabe bleibt alles wie bisher.
+- Neue Felder in den Event-Daten: `motto`, `dresscode` (kurz), dazu `motto_en` und `dresscode_en`. Der tägliche Eventfrog-Job merkt sich neu die passende Textstelle (`dresscode_stelle`).
+- «App empfehlen» hat einen neuen Spruch: «Hör auf zu suchen, geh tanzen.» Auf dem Bild und im Text.
+
 ## v2.2.3 – 01.01.2027
 - Geteilte Links: Wer über einen Link kommt und zusagt, kann mit «💬 Antworten: Bin auch dabei!» direkt in den Chat zurückschreiben. Ohne Server und ohne Konto.
 - Nach «Ich bin dabei» bleibt die Party im Bild, mit Stempel. Vorher schrumpfte sie zu einer Zeile, und man sah plötzlich eine andere Party.

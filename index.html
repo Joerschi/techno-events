@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.12 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.13 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -607,6 +607,8 @@
   .vote-box { border: 1px solid rgba(0,240,255,.45); background: var(--panel); padding: 10px 12px; margin: 0 0 12px; font-size: .88rem; }
   .vote-box b { color: var(--cyan); font: 800 .78rem "Space Mono", monospace; letter-spacing: .06em; display: block; margin-bottom: 4px; }
   .vote-box ol { margin: 0; padding-left: 20px; } .vote-box small { color: var(--muted); }
+  .vote-we { color: var(--muted); font: 700 .74rem "Space Mono", monospace; margin-top: 6px; }
+  .vote-zeile { background: none; border: 0; padding: 7px 0; margin: 0; width: 100%; color: inherit; font: inherit; text-align: left; cursor: pointer; } .vote-hin { color: var(--cyan); }
   .vote-knopf { grid-column: 1 / -1; font: 700 .78rem "Space Mono", monospace; padding: 8px; background: none; color: var(--cyan); border: 1px dashed rgba(0,240,255,.5); cursor: pointer; }
   .vote-knopf.an { background: rgba(0,240,255,.12); border-style: solid; color: #fff; }
   /* Party-Banner oben: Weekend-Countdown bzw. «Heute Nacht» */
@@ -1565,7 +1567,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.0.12<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.0.13<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -4631,18 +4633,30 @@ function voteKnopf(ev) {
   b.onclick = (e) => { e.stopPropagation(); abstimmen(ev); };
   return b;
 }
+// Alle laufenden Abstimmungen, nach Weekend sortiert – unabhängig vom gewählten Weekend und von den Filtern.
+// (Früher nur die des gewählten Weekends: Stimmen für eine spätere Party sah man erst nach dem Umschalten.)
 function voteBox() {
   if (!crew.code) return null;
-  const we = weAktiv() || (daten.events[0] && weKey(daten.events[0])); if (!we) return null;
-  const v = votesVon(we); if (!v.length) return null;
-  const zaehl = {}; for (const x of v) (zaehl[x.key] = zaehl[x.key] || []).push(x.wer === ichVote ? tr("du") : x.name);
-  const box = el("div", "vote-box"); box.append(el("b", "", "🗳 CREW-ABSTIMMUNG"));
-  const ol = el("ol");
-  for (const [k, namen] of Object.entries(zaehl).sort((a, b) => b[1].length - a[1].length).slice(0, 3)) {
-    const ev = wePool().find(e => evKey(e) === k); if (!ev) continue;
-    const li = el("li"); li.append(el("strong", "", ev.name), document.createTextNode(` · ${namen.length} `), el("small", "", "(" + namen.join(", ") + ")")); ol.append(li);
+  const jetzt = new Date(), proWe = {};
+  for (const ev of wePool()) {
+    if (endDatum(ev) <= jetzt) continue;
+    const we = weKey(ev), k = evKey(ev), namen = votesVon(we).filter(v => v.key === k).map(v => v.wer === ichVote ? tr("du") : v.name);
+    if (namen.length) (proWe[we] = proWe[we] || []).push({ ev, k, namen });
   }
-  box.append(ol); return box;
+  const wes = Object.keys(proWe).sort(); if (!wes.length) return null;
+  const box = el("div", "vote-box"); box.append(el("b", "", "🗳 CREW-ABSTIMMUNG"));
+  for (const we of wes) {
+    box.append(el("div", "vote-we", weLabel(we)));
+    const ol = el("ol");
+    for (const { ev, k, namen } of proWe[we].sort((a, b) => b.namen.length - a.namen.length).slice(0, 3)) {
+      const z = el("button", "vote-zeile"); z.type = "button";
+      z.append(el("strong", "", ev.name), document.createTextNode(` · ${namen.length} `), el("small", "", "(" + namen.join(", ") + ")"), el("span", "vote-hin", " →"));
+      z.onclick = () => karteZeigen(k);
+      const li = el("li"); li.append(z); ol.append(li);
+    }
+    box.append(ol);
+  }
+  return box;
 }
 
 // ======================= PARTY-BANNER: Weekend-Countdown & «Heute Nacht» =======================

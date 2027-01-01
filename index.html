@@ -1792,7 +1792,7 @@ const DICT = {
   "Wetter": "Weather", "Für die Vorhersage gehen nur die Koordinaten des Events an Open-Meteo – nie dein Standort.": "For the forecast only the event's coordinates go to Open-Meteo – never your location.",
   "Nutzerzähler": "User counter", "Einmal pro Tag meldet die App anonym «ein Gerät war da» (gehashte Zufallsnummer und ob App oder Browser) an howeverto.me – keine IP, kein Standort, kein Name.": "Once a day the app anonymously reports “a device was here” (hashed random number and app or browser) to howeverto.me – no IP, no location, no name.",
   "Schriften": "Fonts", "Liegen direkt bei der App – es wird keine Verbindung zu Google Fonts aufgebaut.": "Hosted with the app – no connection to Google Fonts.", "Links": "Links",
-  "Google Maps, Kalender, SBB, WhatsApp und Ticketseiten öffnen fremde Dienste – dort gelten deren Regeln.": "Google Maps, calendar, SBB, WhatsApp and ticket sites are third-party services – their rules apply there.", "Fragen? howeverto.me": "Questions? howeverto.me",
+  "Google Maps, Kalender, SBB, WhatsApp und Ticketseiten öffnen fremde Dienste – dort gelten deren Regeln.": "Google Maps, calendar, SBB, WhatsApp and ticket sites are third-party services – their rules apply there.",
   "❓ So funktioniert's": "❓ How it works", "Alle elektronischen Partys fürs Wochenende – mit Fahrzeit, Tickets und deiner Crew. So geht's:": "All electronic music parties for the weekend – with drive time, tickets and your crew. Here's how:",
   "⭐ Favoriten": "⭐ Favourites", "Stern ☆": "Star ☆", "bei einem Event antippen – es erscheint ganz oben unter «Meine Favoriten» mit Countdown.": "tap it on an event – it appears at the top under “My favourites” with a countdown.",
   "Nochmals tippen": "Tap again", "nimmt es wieder raus. Gespeichert nur auf deinem Handy.": "to remove it. Saved only on your phone.", "Vorbei?": "Over?", "Erlebte Events landen unter «Schon erlebt».": "Past events move to “Been there”.",
@@ -2583,7 +2583,6 @@ function datenschutzZeigen() {
     ["Links", "Google Maps, Kalender, SBB, WhatsApp und Ticketseiten öffnen fremde Dienste – dort gelten deren Regeln."]
   ];
   for (const [t, x] of punkte) { const p = el("p", ""); p.append(el("b", "", t + ": "), document.createTextNode(x)); f.append(p); }
-  f.append(el("p", "ds-klein", "Fragen? howeverto.me"));
   popup("🔒 Datenschutz", f);
 }
 function kiHinweisZeigen() {

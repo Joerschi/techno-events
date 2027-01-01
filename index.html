@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.2.1 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.2.2 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -452,6 +452,10 @@
   .fahrt-zeile { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .fahrt-knopf { padding: 6px 9px; border: 1px solid var(--line); background: #0c0705; color: #fff; font: 700 .74rem Inter, sans-serif; cursor: pointer; }
   /* Crew-Knöpfe wie die Aktions-Knöpfe: Symbol oben, Wort darunter, alle in EINER Reihe */
+  .crew-solo { grid-column: 1 / -1; display: flex; border: 1px dashed var(--line); }
+  .crew-solo button { min-height: 44px; background: none; border: 0; color: var(--muted); font: 700 .8rem Inter, sans-serif; cursor: pointer; }
+  .crew-solo .auf { flex: 1; min-width: 0; color: var(--acid); }
+  .crew-solo .zu { flex: none; width: 46px; }
   .crew-knoepfe { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; margin-top: 7px; }
   .crew-knoepfe > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; min-width: 0; margin: 0 !important; padding: 5px 2px !important; font: 700 .7rem Inter, sans-serif !important; letter-spacing: 0 !important; }
   .crew-knoepfe > * span:not(.i) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1642,7 +1646,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.2.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.2.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1761,10 +1765,10 @@ const DICT = {
   "📍 Für den Umkreis zuerst einen Startort wählen": "📍 Choose a start location first to use the radius",
   "👥 Deine Crew": "👥 Your crew", "👥 Crew-Einladung": "👥 Crew invite", "Sag deiner Crew direkt in der App, dass du dabei bist. Alle mit demselben Crew-Code sehen deinen Spitznamen bei den Events, für die du zusagst.": "Tell your crew right in the app that you're in. Everyone with the same crew code sees your nickname on the events you're going to.",
   "Spitzname": "Nickname", "Spitzname (z. B. Bassi)": "Nickname (e.g. Bassi)", "Crew-Code – gleicher Code = gleiche Crew": "Crew code – same code = same crew", "Crew-Code (z. B. 7K3Q-X9TP)": "Crew code (e.g. 7K3Q-X9TP)",
-  "Speichern": "Save", "Speichern & zusagen": "Save & I'm in", "Crew beitreten": "Join crew", "✨ Neue Crew gründen – Code erzeugen": "✨ Start a new crew – create code", "📨 Freunde in die Crew einladen": "📨 Invite friends to your crew",
-  "Crew verlassen": "Leave crew", "🔒 Was wird gespeichert?": "🔒 What is stored?", "Lieber nur per WhatsApp sagen": "Just tell them on WhatsApp", "Crew-Code: mind. 3 Zeichen, nur Buchstaben, Zahlen und -": "Crew code: at least 3 characters, letters, numbers and - only",
+  "Speichern": "Save", "Crew beitreten": "Join crew", "✨ Neue Crew gründen – Code erzeugen": "✨ Start a new crew – create code", "📨 Freunde in die Crew einladen": "📨 Invite friends to your crew",
+  "Crew verlassen": "Leave crew", "🔒 Was wird gespeichert?": "🔒 What is stored?", "Crew-Code: mind. 3 Zeichen, nur Buchstaben, Zahlen und -": "Crew code: at least 3 characters, letters, numbers and - only",
   "Neuer Code erzeugt – speichern und dann Freunde einladen.": "New code created – save, then invite friends.", "👥 Du bist schon in dieser Crew": "👥 You're already in this crew", "Crew verlassen ": "Leave crew",
-  "✓ Zugesagt – deine Crew sieht's": "✓ You're in – your crew can see it", "Zusage gemerkt – Server gerade nicht erreichbar": "Saved – server not reachable right now", "Zusage zurückgezogen": "Withdrawn", "Server gerade nicht erreichbar": "Server not reachable right now",
+  "👥 Wer kommt mit? Crew gründen": "👥 Who's coming? Start a crew", "Nicht mehr zeigen": "Don't show again", "✓ Du bist dabei – steht bei deinen Favoriten": "✓ You're in – saved to your favourites", "Partys, für die du schon zugesagt hast, sieht deine Crew dann auch.": "Your crew will also see the parties you've already said yes to.", "✓ Zugesagt – deine Crew sieht's": "✓ You're in – your crew can see it", "Zusage gemerkt – Server gerade nicht erreichbar": "Saved – server not reachable right now", "Zusage zurückgezogen": "Withdrawn", "Server gerade nicht erreichbar": "Server not reachable right now",
   "Mitfahr-Angabe entfernt": "Ride info removed", "🙋 Deine Crew sieht, dass du eine Mitfahrt suchst": "🙋 Your crew can see you need a ride", "🚗 Ich fahre ": "🚗 I'm driving", "Wie viele Plätze hast du frei?": "How many free seats do you have?",
   "Bitte nur fahren, wenn du fit bist – sonst lieber ÖV oder Taxi. 🙏": "Only drive if you're fit – otherwise take public transport or a taxi. 🙏",
   "🔒 Datenschutz – was wird gespeichert?": "🔒 Privacy – what is stored?", "Kein Konto, kein Tracking": "No account, no tracking", "Keine Anmeldung, keine Cookies, keine Werbung, kein Tracking über andere Seiten.": "No sign-up, no cookies, no ads, no cross-site tracking.",
@@ -1787,7 +1791,7 @@ const DICT = {
   "🎟 Die Event-Karte": "🎟 The event card", "trägt das Event mit allen Infos in deinen Kalender ein.": "adds the event to your calendar.", "öffnet die Route in Google Maps.": "opens the route in Google Maps.",
   "teilt das Event per WhatsApp – mit Link direkt zur Karte.": "shares the event on WhatsApp – with a link straight to the card.", "Farbbalken links": "Colour bar on the left", "grün = ÖV hin & zurück · orange = zurück nur Morgenzug · grau = besser Auto.": "green = public transport both ways · orange = way back only by morning train · grey = better by car.",
   "👥 Crew & Zusagen": "👥 Crew & RSVPs", "Crew gründen": "Start a crew", "unten auf «👥 Crew» → «Neue Crew gründen» → Freunde per WhatsApp einladen.": "tap “👥 Crew” at the bottom → “Start a new crew” → invite friends on WhatsApp.",
-  "Beitreten": "Join", "Einladungslink antippen, Spitzname eingeben – fertig.": "tap the invite link, enter a nickname – done.", "deine Crew sieht beim Event «🔥 3 dabei: …». Mit ✕ ziehst du zurück.": "your crew sees “🔥 3 going: …” on the event. Tap ✕ to withdraw.",
+  "Beitreten": "Join", "Einladungslink antippen, Spitzname eingeben – fertig.": "tap the invite link, enter a nickname – done.", "geht auch ohne Crew, dann nur für dich. Mit Crew sehen alle «🔥 3 dabei: …». Mit ✕ ziehst du zurück.": "works without a crew too, just for you. With a crew, everyone sees “🔥 3 going: …”. Tap ✕ to withdraw.",
   "🎉 Party-Extras": "🎉 Party extras", "📸 Story": "📸 Story", "beim Countdown: Bild «Noch X Tage» für WhatsApp-Status oder Instagram-Story.": "on the countdown: a “X days to go” image for your WhatsApp status or Instagram story.",
   "unter «Meine Favoriten»: Stempel für jede erlebte Party und Abzeichen zum Sammeln.": "under “My favourites”: a stamp for every party and badges to collect.", "dein Jahresrückblick – Events, Stunden, Kilometer, Lieblingssound. Auch als Bild.": "your year in review – events, hours, kilometres, favourite sound. Also as an image.",
   "🌙 Nacht-Modus": "🌙 Night mode", "am Event-Tag: dunkle Ansicht mit grosser Schrift, letztem Zug und Navi heim.": "on the event day: dark view with big text, last train and navi home.",
@@ -2146,8 +2150,20 @@ function aktionen(ev, mitTicket) {
       kr.prepend(fahre, suche);
     }
   }
+  if (ja && !crew.code) crewBox = crewEinladung(ev);
   if (crewBox) box.append(crewBox);
   return huelle;
+}
+// Solo zugesagt: freiwilliger Anstoss für eine eigene Crew. Mit ✕ ist er für immer weg, die Zusage gilt so oder so.
+function crewEinladung(ev) {
+  let aus = null; try { aus = localStorage.getItem("te-solo"); } catch (e) {}
+  if (aus || endDatum(ev) < new Date()) return null;
+  const z = el("div", "crew-solo");
+  const b = el("button", "auf", "👥 Wer kommt mit? Crew gründen"); b.type = "button";
+  b.onclick = (e) => { e.stopPropagation(); crewDialog(); };
+  const x = el("button", "zu", "✕"); x.type = "button"; x.title = "Nicht mehr zeigen"; x.setAttribute("aria-label", "Nicht mehr zeigen");
+  x.onclick = (e) => { e.stopPropagation(); try { localStorage.setItem("te-solo", "1"); } catch (e) {} document.querySelectorAll(".crew-solo").forEach(s => s.remove()); };
+  z.append(b, x); return z;
 }
 
 // ======================= CREW-ZUSAGEN =======================
@@ -2297,20 +2313,14 @@ function plaetzeWaehlen(ev) {
   zu = popup("🚗 Ich fahre", f);
 }
 async function zusageStarten(ev) {
-  if (!crew.code) { crewDialog(ev); return; }
   if (zusagen.has(evKey(ev))) return;   // doppelt getippt, während der Stempel fällt
   zusagen.add(evKey(ev)); setSpeichern("te-dabei", zusagen); partyMelden(ev, true); favHinzu(ev); kick(1.2); konfetti();
-  const gestempelt = stempeln(ev).then(allesNeuZeichnen), ok = await crewMelden(ev, "dabei"); await gestempelt;
+  const gestempelt = stempeln(ev).then(allesNeuZeichnen);
+  // Ohne Crew gilt die Zusage nur für dich. Trittst du später einer Crew bei, meldet crewNachmelden() sie nach.
+  if (!crew.code) { await gestempelt; zeigeToast("✓ Du bist dabei – steht bei deinen Favoriten"); return; }
+  const ok = await crewMelden(ev, "dabei"); await gestempelt;
   zeigeToast(ok ? "✓ Zugesagt – deine Crew sieht's" : "Zusage gemerkt – Server gerade nicht erreichbar");
   crewLaden();
-}
-function nurWhatsApp(ev) {
-  zusagen.add(evKey(ev)); setSpeichern("te-dabei", zusagen); partyMelden(ev, true); favHinzu(ev); konfetti(); const gestempelt = stempeln(ev);
-  const l = dabeiLink(ev);
-  if (bildTeilenMoeglich()) { storyTeilen(ev, true); gestempelt.then(allesNeuZeichnen); return; }   // Bild passt in Chat UND Status
-  try { navigator.clipboard.writeText(waText(l)).catch(() => {}); } catch (e) {}
-  location.href = waApp(l);
-  setTimeout(allesNeuZeichnen, 400);
 }
 // ---- Popup (eigenes Fenster statt alert) ----
 function popup(titel, inhalt) {
@@ -2443,14 +2453,15 @@ function einladenLink() {
   ].join("\n");
   return "https://wa.me/?text=" + encodeURIComponent(trText(text));
 }
-function crewDialog(ev, vorgabeCode) {
+function crewDialog(vorgabeCode) {
   const f = el("div", "");
   f.append(el("p", "", "Sag deiner Crew direkt in der App, dass du dabei bist. Alle mit demselben Crew-Code sehen deinen Spitznamen bei den Events, für die du zusagst."));
+  if (!crew.code && zusagen.size) f.append(el("p", "ds-klein", "Partys, für die du schon zugesagt hast, sieht deine Crew dann auch."));
   const n = el("input"); n.placeholder = "Spitzname (z. B. Bassi)"; n.maxLength = 30; n.value = crew.name || "";
   const c = el("input"); c.placeholder = "Crew-Code (z. B. 7K3Q-X9TP)"; c.maxLength = 40; c.value = vorgabeCode || crew.code || ""; c.autocapitalize = "characters";
   f.append(el("label", "", "Spitzname"), n, el("label", "", "Crew-Code – gleicher Code = gleiche Crew"), c);
   const fehler = el("div", "popup-fehler", ""); f.append(fehler);
-  const ok = el("button", "btn dabei", ev ? "Speichern & zusagen" : vorgabeCode ? "Crew beitreten" : "Speichern");
+  const ok = el("button", "btn dabei", vorgabeCode ? "Crew beitreten" : "Speichern");
   f.append(ok);
   if (!vorgabeCode) {
     const neu = el("button", "popup-link popup-neu", "✨ Neue Crew gründen – Code erzeugen");
@@ -2496,14 +2507,8 @@ function crewDialog(ev, vorgabeCode) {
     try { localStorage.removeItem("te-mitglied"); } catch (e) {} mitgliedPruefen();
     schliessen();
     crewFussZeigen();
-    if (ev) await zusageStarten(ev);
-    else { zeigeToast("👥 Crew " + code + " gespeichert"); crewLaden(); if (!vorgabeCode) crewDialog(null); }
+    zeigeToast("👥 Crew " + code + " gespeichert"); crewLaden(); if (!vorgabeCode) crewDialog();
   };
-  if (ev) {
-    const wa = el("button", "popup-link", "Lieber nur per WhatsApp sagen");
-    wa.onclick = () => { schliessen(); nurWhatsApp(ev); };
-    f.append(wa);
-  }
   if (crew.code) {
     const raus = el("button", "popup-link", "Crew verlassen");
     raus.onclick = () => { mitgliedMelden(true); crew = {}; try { localStorage.removeItem("te-crew"); } catch (e) {} crewZusagen = {}; schliessen(); zeigeToast("Crew verlassen"); allesNeuZeichnen(); crewFussZeigen(); };
@@ -3775,7 +3780,7 @@ function guideZeigen() {
     ["👥 Crew & Zusagen", [
       ["Crew gründen", "unten auf «👥 Crew» → «Neue Crew gründen» → Freunde per WhatsApp einladen."],
       ["Beitreten", "Einladungslink antippen, Spitzname eingeben – fertig."],
-      ["🙋 Ich bin dabei", "deine Crew sieht beim Event «🔥 3 dabei: …». Mit ✕ ziehst du zurück."]]],
+      ["🙋 Ich bin dabei", "geht auch ohne Crew, dann nur für dich. Mit Crew sehen alle «🔥 3 dabei: …». Mit ✕ ziehst du zurück."]]],
     ["🎉 Party-Extras", [
       ["📸 Story", "beim Countdown: Bild «Noch X Tage» für WhatsApp-Status oder Instagram-Story."],
       ["🎖 Party-Pass", "unter «Meine Favoriten»: Stempel für jede erlebte Party und Abzeichen zum Sammeln."],
@@ -3825,7 +3830,7 @@ function halloZeigen() {
   if (!crew.name) { h.hidden = true; return; }
   const gruss = el("span"); gruss.append(document.createTextNode("Hey "), el("b", "", crew.name), document.createTextNode(" 👋"));
   h.append(gruss);
-  if (crew.code) { const anz = crewMitglieder().length; const c = el("button", "", "👥 " + crew.code + (anz > 1 ? " · " + anz : "")); c.type = "button"; c.title = "Crew"; c.onclick = () => crewDialog(null); h.append(c);
+  if (crew.code) { const anz = crewMitglieder().length; const c = el("button", "", "👥 " + crew.code + (anz > 1 ? " · " + anz : "")); c.type = "button"; c.title = "Crew"; c.onclick = () => crewDialog(); h.append(c);
     const tk = el("button", "", "🎶"); tk.type = "button"; tk.title = "Track mit der Crew teilen"; tk.onclick = crewTrackDialog; h.append(tk); }
   h.hidden = false;
   let ct = document.getElementById("crew-track");
@@ -6150,7 +6155,7 @@ async function start() {
   ticketsZeigen(); topZeigen(); filterZeigen(); listeZeigen(); ausblickZeigen(); saferZeigen();
   freshDropPruefen(); morgenDanach(); partyLaden(); partyNachmelden();
 }
-document.getElementById("crew-fuss").onclick = () => crewDialog(null);
+document.getElementById("crew-fuss").onclick = () => crewDialog();
 document.getElementById("ds-link").onclick = () => datenschutzZeigen();
 document.getElementById("guide-link").onclick = () => guideZeigen();
 document.getElementById("pass-knopf").onclick = () => passZeigen();
@@ -6357,7 +6362,7 @@ function crewEinladungPruefen() {
   const p = new URLSearchParams(location.search); p.delete("crew");
   history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
   if (crew.code === EINLADUNG) { zeigeToast("👥 Du bist schon in dieser Crew"); return; }
-  crewDialog(null, EINLADUNG);
+  crewDialog(EINLADUNG);
 }
 const geteilterLink = new URLSearchParams(location.search).has("e");
 function zumGeteiltenEvent() {

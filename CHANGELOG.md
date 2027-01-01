@@ -1,5 +1,11 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.1.0 – 01.01.2027
+- Startbild «Wo feierst du?»: Aus den Strichfiguren wurde eine richtige Bühne. Lichtkegel über das ganze Bild, der Name zündet wie eine Neonröhre, das Maskottchen steht hinter dem DJ-Pult und die echte Crowd aus dem Radio-Club tanzt davor. Nach der Wahl springen alle, und die Bühne zoomt auf dich zu.
+- Event-Poster leben: Das Poster in der Bildschirmmitte (am PC auch unter der Maus) geht an. Der Titel zündet, ein Lichtstreif zieht drüber, das Motiv bewegt sich. Die anderen warten gedimmt.
+- Vier neue Poster-Motive: Discokugel und leuchtender Tanzboden (House, Tech House), Lichttunnel und Boxenwand (Techno). Vorher hatten alle House-Partys die gleiche orange Sonne.
+- Akku und Ruhe: Es bewegt sich immer nur ein Poster. Im Spar-Modus und bei «Effekte reduzieren» bleiben die Motive still.
+
 ## v2.0.16 – 01.01.2027
 - Crew: Zusagen ohne Spitzname heissen jetzt kurz «Crewmate» (bei mehreren «2 Crewmates»).
 

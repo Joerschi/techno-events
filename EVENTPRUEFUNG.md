@@ -31,11 +31,11 @@ Datum, Startzeit und Club stimmten bei allen sechs.
 | --- | --- | --- |
 | Kobosil, 1.1. | ab 20, Ende 06:00 | https://ra.co/events/2586992 |
 | GameBoys, 2.1. | ab 23, CHF 15, Ende 05:00 | https://weekendly.ch/event/gameboys-all-players-welcome-02-01-2027 |
-| Fly on Acid, 2.1. | Line-up | https://www.technoairlines.com/event/acid-town-supermarket-2026-11-06 |
-| Kinker Loves Techno, 2.1. | Line-up | https://eventfrog.ch/de/p/partys/house-techno/kinker-loves-techno-muenchenstein-7541222608571744003.html |
+| Fly on Acid, 2.1. | Line-up (6 Acts), ab 18, CHF 20–25, Link zur Club-Seite | https://www.supermarket.li/tickets/fly-on-acid-02-01-2027 |
+| Kinker Loves Techno, 2.1. | Line-up, ab 18 | https://www.kinker.ch/ |
 | Schranz is Back, 9.1. | Zuchwilerstrasse 23, Koordinaten, Navi-Link | https://www.swissactivities.com/en-ch/events/solothurn/schranz-is-back/ |
 | Umkippen, 16.1. | Sedelhof 2, Navi-Link | https://www.guidle.com/de/veranstaltungen/alternativ/emmenbruecke/rummelsnuff_AwMaCPW |
 
 Geprüft und unverändert:
 - Kobosil: Portale nennen MARCISM als Support, die Nordstern-Seite NHU und Megix. Die Club-Seite gilt.
-- Fly on Acid: Der Link enthält ein Datum vom November, die Seite zeigt richtig den 2. Januar.
+- Fly on Acid: Techno Airlines nennt nur drei der sechs Acts. Die Club-Seite gilt.

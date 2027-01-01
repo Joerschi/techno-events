@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.2.0 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.2.1 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -1642,7 +1642,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.2.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.2.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1706,8 +1706,7 @@
 
 <script>
 // ======================================================================
-// SEE YOU ON THE FLOOR – Daten kommen aus zwei Dateien neben dieser Seite:
-//   tickets.json = deine Tickets (pflegt Claude, wenn du «Ticket für …» schreibst)
+// SEE YOU ON THE FLOOR – Daten kommen aus Dateien neben dieser Seite (je Region eine):
 //   events.json  = das Wochenende + Ausblick (erstellt jeden Donnerstag)
 // ======================================================================
 // Name der App: hier ändern gilt für alle Texte, Teilen-Bilder und Dateinamen im Skript
@@ -1810,7 +1809,7 @@ const DICT = {
   "Hör dir vorher an, wer spielt – und tipp auf 🤍, um einem DJ zu folgen:": "Listen to who's playing – and tap 🤍 to follow a DJ:", "Kurze Notiz (z. B. bestes Set ever!)": "Short note (e.g. best set ever!)",
   "🌙 Letzter Zug heim": "🌙 Last train home", "🌅 Erster Zug am Morgen": "🌅 First train in the morning", "🚇 ÖV": "🚇 Public transport", "🏁 Ende": "🏁 End", "👥 Crew": "👥 Crew", "🏠 Navi nach Hause": "🏠 Navi home",
   "🚆 Verbindung im SBB-Fahrplan": "🚆 Connection in the SBB timetable", "🚆 ÖV-Verbindung nach Hause": "🚆 Public transport home", "🏠 Heimweg planen – Startort festlegen": "🏠 Plan the way home – set your start point", "🚕 Taxi in der Nähe": "🚕 Taxi nearby", "🚘 Uber öffnen": "🚘 Open Uber", "✕ Party-Modus beenden": "✕ Exit party mode", "✕ Beenden": "✕ Exit", "Party-Modus beenden": "Exit party mode",
-  "★ Favorit – nur auf deinem Handy gespeichert": "★ Favourite – saved only on your phone", "Aus den Favoriten entfernt": "Removed from favourites", "★ Deine Tickets sind jetzt deine Favoriten": "★ Your tickets are now your favourites",
+  "★ Favorit – nur auf deinem Handy gespeichert": "★ Favourite – saved only on your phone", "Aus den Favoriten entfernt": "Removed from favourites", 
   "✓ Aktualisiert": "✓ Updated", "Keine Verbindung – zeige gespeicherte Daten": "No connection – showing saved data", "✓ Link kopiert – ab in den Crew-Chat!": "✓ Link copied – off to the crew chat!",
   "✓ Text kopiert – falls WhatsApp nicht aufgeht: öffnen & einfügen": "✓ Text copied – if WhatsApp doesn't open: open it & paste", "WhatsApp öffnet sich …": "Opening WhatsApp …",
   "Radio gerade nicht erreichbar": "Radio not reachable right now", "Radio konnte nicht starten": "Radio couldn't start", "verbindet … Edge braucht ca. 1 Min.": "connecting … Edge needs about 1 min", "⚠ Keine Daten vom Sender": "⚠ No data from station", "⚠ Daten da, Ton startet nicht": "⚠ Data ok, audio won't start", "⚠ Browser blockiert den Start": "⚠ Browser blocks playback", "Sender antwortet nicht – mit ⏭ zum nächsten": "Station not responding – tap ⏭ for the next one", "verbindet …": "connecting …", "📣 Sound ist aus – oben 🔊 einschalten": "📣 Sound is off – turn on 🔊 at the top",
@@ -5488,35 +5487,6 @@ function favAbgleichen() {
   }
   favSpeichern();
 }
-// Favoriten, die aus tickets.json stammen, mit den neuesten Angaben auffrischen (z. B. wenn Zeit & Ort nachgetragen wurden)
-async function ticketsAbgleichen() {
-  const t = await laden("tickets.json"); if (!Array.isArray(t)) return;
-  let geaendert = false;
-  for (const ev of t) {
-    const k = evKey(ev);
-    let i = favoriten.findIndex(f => f.fav_key === k);
-    // auch Favoriten finden, die unter einem anderen Schlüssel gespeichert sind (gleicher Name bzw. gleicher Tag & Ort)
-    if (i < 0) i = favoriten.findIndex(f => f.datum === ev.datum && ((f.name || "").toLowerCase() === (ev.name || "").toLowerCase() || (hatKoordinaten(f) && hatKoordinaten(ev) && km(f.lat, f.lon, ev.lat, ev.lon) < 3)));
-    if (i < 0) continue;
-    const neu = Object.assign({}, favoriten[i], favSchnappschuss(ev, favoriten[i].fav_key), { region: favoriten[i].region, id: favoriten[i].id, name: favoriten[i].name || ev.name });
-    if (JSON.stringify(neu) !== JSON.stringify(favoriten[i])) { favoriten[i] = neu; geaendert = true; }
-  }
-  if (geaendert) { favSpeichern(); tickets = favoriten; ticketsZeigen(); }
-}
-// Einmalig in der eigenen Android-App: die alten Tickets (tickets.json) als Favoriten übernehmen
-async function ticketsUebernehmen() {
-  const app = /TechnoEventsApp|; wv\)/.test(navigator.userAgent);
-  let schon = null; try { schon = localStorage.getItem("te-tickets-import"); } catch (e) {}
-  if (!app || schon) return;
-  const t = await laden("tickets.json");
-  if (Array.isArray(t)) for (const tk of t) {
-    const gleich = [...daten.events, ...(daten.ausblick || [])].find(e => e.datum === tk.datum && hatKoordinaten(e) && hatKoordinaten(tk) && km(e.lat, e.lon, tk.lat, tk.lon) < 1);
-    const k = gleich ? evKey(gleich) : evKey(tk);
-    if (!favoriten.some(f => f.fav_key === k)) { merkliste.add(k); favoriten.push(favSchnappschuss(Object.assign({}, gleich || {}, tk), k)); }
-  }
-  try { localStorage.setItem("te-tickets-import", "1"); } catch (e) {}
-  favSpeichern(); zeigeToast("★ Deine Tickets sind jetzt deine Favoriten");
-}
 function evKey(ev) { return String(ev.id || ev.name).replace(/['"<>]/g, "’").slice(0, 100) + "@" + (ev.datum || ""); }   // Server nimmt keine ' " < > (z. B. «New Year's»)
 function sternKnopf(ev) {
   const sk = ev.fav_key || evKey(ev);           // Favoriten behalten ihren eigenen Schlüssel
@@ -6168,8 +6138,7 @@ async function start() {
   // schon vorbei? dann ausblenden (Favoriten behalten ihre eigene Kopie)
   const alleEv = Array.isArray(daten.events) ? daten.events : [];
   daten.events = alleEv.filter(e => endDatum(e) > new Date()); daten.vorbei = alleEv.length - daten.events.length;
-  favAbgleichen(); ticketsAbgleichen();
-  await ticketsUebernehmen();
+  favAbgleichen();
   tickets = favoriten;
   crewLaden();
   regionZeigen();

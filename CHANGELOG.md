@@ -1,5 +1,9 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.2.1 – 01.01.2027
+- Aufgeräumt: Die alte Ticket-Übernahme ist weg. Wer die Android-App neu installiert, bekommt keine fremden alten Tickets mehr als Favoriten. Gespeicherte Favoriten bleiben, wie sie sind.
+- `tickets.json` ist jetzt leer. Die Datei selbst bleibt, weil das Widget der Android-App (bis 4.0.1) sie noch lädt und sich sonst nicht mehr auffrischt.
+
 ## v2.2.0 – 01.01.2027
 - Event-Karten leuchten in den Farben ihres Posters: Rand, Balken, Datum und ein Lichtschein dahinter. Die Karte zum Poster in der Bildschirmmitte leuchtet stärker.
 - Die Uhrzeit steht gross da, der Club fett darunter. Kalender, Navi, Crew und Tickets sind eine ruhige Leiste statt vier Kästchen.

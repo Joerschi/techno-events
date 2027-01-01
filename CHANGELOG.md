@@ -1,5 +1,9 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.1.1 – 01.01.2027
+- Radio: Das Fenster lässt sich verschieben. Mit Maus oder Finger an einer freien Stelle ziehen (oben zeigt ein kleiner Griff, dass es geht), die Knöpfe und der Lautstärke-Regler funktionieren wie bisher.
+- Die App merkt sich den Platz auf dem Gerät, und das Fenster bleibt immer ganz im Bild. Doppelklick oder doppelt antippen bringt es zurück an den alten Platz. Mit der Tastatur: Griff anwählen, Pfeiltasten.
+
 ## v2.1.0 – 01.01.2027
 - Startbild «Wo feierst du?»: Aus den Strichfiguren wurde eine richtige Bühne. Lichtkegel über das ganze Bild, der Name zündet wie eine Neonröhre, das Maskottchen steht hinter dem DJ-Pult und die echte Crowd aus dem Radio-Club tanzt davor. Nach der Wahl springen alle, und die Bühne zoomt auf dich zu.
 - Event-Poster leben: Das Poster in der Bildschirmmitte (am PC auch unter der Maus) geht an. Der Titel zündet, ein Lichtstreif zieht drüber, das Motiv bewegt sich. Die anderen warten gedimmt.

@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.16 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.1.0 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -290,35 +290,49 @@
   body.zeit-nacht:not(.ruhig) .radio:not(.an) .m-zzz text { animation: mNote 2.5s ease-out infinite; } body.zeit-nacht .radio:not(.an) .m-zzz text:nth-child(2) { animation-delay: -1.2s; }
   body.zeit-nacht .radio:not(.an) .m-kopf { animation: none !important; transform: rotate(-12deg); }
   /* Start-Tor: beim ersten Öffnen ohne Standort – kleine Party-Szene + «Wo feierst du?» */
-  .tor { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); background: radial-gradient(ellipse at 50% 30%, #2a0830, #050307 70%); overflow: hidden; text-align: center; animation: torAuf .5s ease-out; }
+  .tor { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: radial-gradient(ellipse 90% 60% at 50% 22%, #3a0b3f, #12040f 55%, #040203 85%); animation: torAuf .5s ease-out; }
   .tor[hidden] { display: none; }
   @keyframes torAuf { from { opacity: 0; } }
-  .tor.weg { animation: torWeg .45s ease-in forwards; }
-  @keyframes torWeg { to { opacity: 0; transform: scale(1.08); } }
-  .tor-buehne { position: relative; width: min(340px, 86vw); height: 220px; flex: none; }
-  .tor-laser { position: absolute; left: 50%; top: 58px; width: 3px; height: 260px; transform-origin: 50% 0; border-radius: 2px; opacity: .8; mix-blend-mode: screen; }
-  .tor-laser:nth-child(1) { background: linear-gradient(#39ff14, transparent); animation: torSweep 3.75s ease-in-out infinite; }
-  .tor-laser:nth-child(2) { background: linear-gradient(#ff10f0, transparent); animation: torSweep 3.75s ease-in-out infinite reverse; }
-  .tor-laser:nth-child(3) { background: linear-gradient(#00f0ff, transparent); animation: torSweep 5.6s ease-in-out -1s infinite; }
-  @keyframes torSweep { 0%, 100% { transform: rotate(-55deg); } 50% { transform: rotate(55deg); } }
-  .tor-m { position: absolute; left: 50%; top: 0; width: 120px; height: 120px; margin-left: -60px; filter: drop-shadow(0 0 12px rgba(255,16,240,.8)) drop-shadow(0 0 22px rgba(255,106,0,.45)); }
-  .tor-m svg { width: 100%; height: 100%; overflow: visible; }
+  /* Auswahl getroffen: Blitz, alle springen, die Bühne kommt auf dich zu – und du stehst auf dem Floor */
+  .tor.weg { animation: torWeg .85s ease-in forwards; pointer-events: none; }
+  @keyframes torWeg { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+  .tor::after { content: ""; position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; }
+  body:not(.ruhig) .tor.weg::after { animation: torBlitz .6s ease-out; }
+  @keyframes torBlitz { 0% { opacity: .5; } 100% { opacity: 0; } }
+  .tor-inhalt { position: relative; z-index: 2; height: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 20px calc(clamp(20px, 13vh, 130px) + env(safe-area-inset-bottom)); text-align: center; }
+  .tor-inhalt::before, .tor-inhalt::after { content: ""; flex: 1 0 0; }   /* mittig, bleibt auf kleinen Handys aber scrollbar */
+  .tor.weg .tor-inhalt { overflow: hidden; }
+  body:not(.ruhig) .tor.weg .tor-inhalt { animation: torZoom .85s cubic-bezier(.6, 0, .9, .4) forwards; transform-origin: 50% 32%; }
+  @keyframes torZoom { to { transform: scale(2.6); } }
+  /* Lichtkegel über das ganze Bild: nur gedreht, das rechnet die Grafikkarte */
+  .tor-licht { position: absolute; z-index: 0; top: -6%; left: calc(var(--x) - 17vmax); width: 34vmax; height: 120%; transform-origin: 50% 0; transform: rotate(var(--w)); clip-path: polygon(49% 0, 51% 0, 100% 100%, 0 100%); background: linear-gradient(var(--f), transparent 78%); opacity: .34; mix-blend-mode: screen; animation: torSchwenk 3.75s ease-in-out infinite alternate, torAn .9s steps(1) both; animation-delay: var(--v), .15s; }
+  @keyframes torSchwenk { from { transform: rotate(calc(var(--w) - 16deg)); } to { transform: rotate(calc(var(--w) + 16deg)); } }
+  @keyframes torAn { 0% { opacity: 0; } 30% { opacity: .5; } 42% { opacity: .05; } 60% { opacity: .6; } 72% { opacity: .15; } 100% { opacity: .34; } }
+  .tor-name { font: 900 clamp(2.1rem, 11vw, 3.6rem)/.95 Unbounded, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 0 0 2px #fff, 0 0 12px rgba(255,106,0,.95), 0 0 34px rgba(255,16,240,.75); }
+  .tor-name small { display: block; margin-top: .25em; font: 600 .42em/1 Unbounded, sans-serif; letter-spacing: .3em; margin-right: -.3em; color: var(--orange); text-shadow: 0 0 10px rgba(255,106,0,.8); }
+  body:not(.ruhig) .tor-name { animation: neonAn 1s steps(1) .35s both; }
+  @keyframes neonAn { 0% { opacity: .15; } 18% { opacity: 1; } 26% { opacity: .2; } 44% { opacity: 1; } 50% { opacity: .35; } 62%, 100% { opacity: 1; } }
+  .tor-buehne { position: relative; width: min(440px, 92vw); flex: none; margin-top: clamp(44px, 14vw, 66px); }
+  .tor-buehne .booth { margin: 0; position: relative; z-index: 1; } .tor-buehne .booth svg { overflow: visible; }
+  .tor-buehne .kugel, .tor-buehne .box-pc { display: none; }
+  .tor-buehne .buehne { transform: translateY(-46px); }   /* Traverse höher: darunter hat das Maskottchen Platz */
+  .tor-buehne .strahl { opacity: 1; animation: schwenk 3.75s ease-in-out infinite alternate; } .tor-buehne .strahl.s2 { animation-duration: 4.7s; animation-direction: alternate-reverse; } .tor-buehne .strahl.s3 { animation-duration: 5.6s; }
+  .tor-buehne .bx-licht { animation: ringPuls .46875s ease-out infinite; }
+  .tor-buehne .utz { animation: utz .9375s ease-out infinite; } .tor-buehne .utz.u2 { animation-delay: -.46875s; }
+  .tor-m { position: absolute; left: 50%; top: -12%; width: 32%; aspect-ratio: 1; margin-left: -16%; }
+  .tor-m::before { content: ""; position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(255,16,240,.6), rgba(255,106,0,.28) 45%, transparent 70%); }
+  .tor-m svg { position: relative; width: 100%; height: 100%; overflow: visible; }
   .tor-m .m-zu { display: inline; } .tor-m .m-augen, .tor-m .m-zzz, .tor-m .m-mund-offen { display: none; } .tor-m .m-noten { opacity: 1; }
   .tor-m .m-arm-l, .tor-m .m-hand-l { transform: rotate(75deg); } .tor-m .m-arm-r, .tor-m .m-hand-r { transform: rotate(-75deg); }
   body:not(.ruhig) .tor-m .m-kopf { animation: mWippen .46875s ease-in-out infinite; }
   body:not(.ruhig) .tor-m .m-arm-l, body:not(.ruhig) .tor-m .m-hand-l { animation: mArmL .46875s ease-in-out infinite; }
   body:not(.ruhig) .tor-m .m-arm-r, body:not(.ruhig) .tor-m .m-hand-r { animation: mArmR .46875s ease-in-out infinite; }
   body:not(.ruhig) .tor-m .m-noten text { animation: mNote 1.875s ease-out infinite; } body:not(.ruhig) .tor-m .m-noten text:nth-child(2) { animation-delay: -.9s; }
-  .tor-pult { position: absolute; left: 50%; top: 112px; width: 170px; height: 26px; margin-left: -85px; border-radius: 4px; background: linear-gradient(180deg, #1c1c24, #08080b); border-top: 2px solid #39ff14; box-shadow: 0 0 16px rgba(57,255,20,.45); }
-  .tor-crowd { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; display: flex; justify-content: space-around; align-items: flex-end; }
-  .tor-crowd i { display: block; width: 30px; height: 56px; position: relative; background: #000; border-radius: 15px 15px 4px 4px; transform-origin: 50% 100%; }
-  .tor-crowd i::before { content: ""; position: absolute; left: 6px; top: -18px; width: 18px; height: 18px; border-radius: 50%; background: #000; }
-  .tor-crowd i::after { content: ""; position: absolute; left: -6px; top: -26px; width: 42px; height: 30px; border: 4px solid #000; border-bottom: 0; border-radius: 50% 50% 0 0; clip-path: inset(0 0 40% 0); opacity: 0; }
-  body:not(.ruhig) .tor-crowd i { animation: torHuepf .46875s ease-in-out infinite; }
-  .tor-crowd i:nth-child(odd) { animation-delay: -.23s !important; height: 48px; }
-  .tor-crowd i:nth-child(3n)::after { opacity: 1; }
-  @keyframes torHuepf { 50% { transform: translateY(-7px); } }
-  .tor-crowd { filter: drop-shadow(0 -2px 6px rgba(255,16,240,.55)); }
+  .tor .crowd { display: block; position: absolute; z-index: 1; }
+  @media (max-height: 700px) { .tor p { display: none; } .tor-buehne { width: min(300px, 84vw); } .tor-inhalt { gap: 9px; padding-top: 12px; } .tor-knoepfe { gap: 8px !important; } .tor-knoepfe button { padding: 11px 10px !important; } }
+  @media (min-width: 701px) and (max-height: 900px) { .tor p { display: none; } .tor-inhalt { gap: 9px; padding-top: 10px; padding-bottom: 24px; } .tor-name { font-size: 2.6rem; } .tor-buehne { width: min(380px, 50vh); margin-top: 46px; } .tor-knoepfe { gap: 8px !important; } .tor-knoepfe button { padding: 11px 10px !important; } }
+  .tor-fehler:empty { display: none; } .tor-knoepfe .tor-ort { justify-self: center; background: rgba(4,2,3,.82) !important; border-radius: 99px; padding: 8px 16px !important; }   /* lesbar, auch wenn die Crowd dahinter tanzt */
+  body.leicht .tor-licht { mix-blend-mode: normal; opacity: .2; } body.leicht .tor-licht:nth-of-type(n+4) { display: none; }
   .tor h2 { margin: 6px 0 0; font: 900 clamp(1.4rem, 6.4vw, 2rem) Unbounded, sans-serif; color: #fff; text-shadow: 0 0 14px rgba(255,16,240,.8); letter-spacing: .02em; }
   .tor p { margin: 0; max-width: 340px; color: #d9cfe0; font-size: .95rem; line-height: 1.45; }
   .tor-knoepfe { display: grid; gap: 10px; width: min(340px, 100%); margin-top: 4px; }
@@ -1075,6 +1089,32 @@
   .karte.kompakt .cover.poster { margin-top: -14px; }
   .cover.poster.gross { height: 150px; }
   .cover.poster svg text { pointer-events: none; }
+  /* Scheinwerfer: Das Poster in der Bildschirmmitte geht an – das Motiv bewegt sich, der Titel zündet wie eine Neonröhre, ein Lichtstreif zieht drüber.
+     Immer nur EIN Poster (spotAuf), die anderen warten gedimmt. Das hält die Seite flüssig. */
+  .cover .pmotiv { opacity: .6; transition: opacity .5s; } .cover.spot .pmotiv { opacity: 1; }
+  .cover.poster::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.38) 50%, transparent 62%); transform: translateX(-101%); }
+  body:not(.ruhig) .cover.spot::after { animation: spotStreif .9s ease-out .1s; }
+  @keyframes spotStreif { to { transform: translateX(101%); } }
+  body:not(.ruhig):not(.beat) .cover.spot .ptitel { animation: neonAn .7s steps(1); }
+  .cover .pa { transform-box: view-box; }
+  body:not(.ruhig):not(.leicht) .cover.spot .pa-dreh { animation: dreh 30s linear infinite; }
+  body:not(.ruhig):not(.leicht) .cover.spot .pa-platte { animation: dreh 3.75s linear infinite; }
+  body:not(.ruhig):not(.leicht) .cover.spot .pa-puls { animation: paPuls .9375s ease-out infinite; }
+  body:not(.ruhig):not(.leicht) .cover.spot .pa-schwenk { animation: paSchwenk 3.75s ease-in-out infinite alternate; }
+  body:not(.ruhig):not(.leicht) .cover.spot .pa-zug { animation: paZug var(--t, 1.875s) linear infinite; }
+  body:not(.ruhig):not(.leicht) .cover.spot .pa-tunnel { animation: paTunnel 1.875s linear infinite; }
+  body:not(.ruhig):not(.leicht) .cover.spot .pa-blink { animation: paBlink 1.875s steps(1) infinite; animation-delay: var(--v); }
+  body:not(.ruhig):not(.leicht) .cover.spot .pa-male { animation: paMale 1.4s ease-out; }
+  body:not(.ruhig):not(.leicht):not(.beat) .cover.spot .pwelle { animation: pwelle .9375s ease-in-out infinite alternate; }
+  body:not(.ruhig):not(.leicht):not(.beat) .cover.spot .pwelle:nth-child(odd) { animation-direction: alternate-reverse; }
+  body:not(.ruhig):not(.leicht):not(.beat) .cover.spot .cbar { animation: cbar .46875s ease-in-out infinite alternate; }
+  body:not(.ruhig):not(.leicht):not(.beat) .cover.spot .cbar:nth-child(3n+1) { animation-delay: -.15s; } body:not(.ruhig):not(.leicht):not(.beat) .cover.spot .cbar:nth-child(3n+2) { animation-delay: -.3s; }
+  @keyframes paPuls { 0% { transform: scale(1.09); } 100% { transform: scale(1); } }
+  @keyframes paSchwenk { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  @keyframes paZug { to { transform: translate(var(--dx, 0), var(--dy, 0)); } }
+  @keyframes paTunnel { to { transform: rotate(9deg) scale(1.34); } }
+  @keyframes paBlink { 0% { opacity: .95; } 50% { opacity: .12; } 75% { opacity: .5; } }
+  @keyframes paMale { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   body:not(.ruhig).beat .cover .pwelle { animation: pwelle .9375s ease-in-out infinite alternate; }
   @keyframes pwelle { to { transform: translateY(5px); } }
   .crew-neu { animation: crewNeu 1.2s ease-in-out 4; }
@@ -1568,7 +1608,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.0.16<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.1.0<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2730,8 +2770,8 @@ const POSTER_STIL = {
   "Hard Dance":     { f: ["#ff10f0", "#ff1e3c"], bg: "#14000c", m: "hard" },
   "Melodic":        { f: ["#b04dff", "#00f0ff"], bg: "#0b0418", m: "wellen" },
   "Minimal":        { f: ["#00f0ff", "#e8fbff"], bg: "#020a0e", m: "punkte" },
-  "Tech House":     { f: ["#ff6a00", "#f4ff00"], bg: "#120700", m: "sonne" },
-  "House":          { f: ["#ff6a00", "#ff10f0"], bg: "#12040a", m: "sonne" },
+  "Tech House":     { f: ["#ff6a00", "#f4ff00"], bg: "#120700", m: "sonne", v: ["boden", "kugel", "sonne"] },
+  "House":          { f: ["#ff6a00", "#ff10f0"], bg: "#12040a", m: "sonne", v: ["sonne", "kugel", "boden"] },
   "Afro House":     { f: ["#ff8c1a", "#ffd166"], bg: "#140800", m: "afro" },
   "Trance & Psy":   { f: ["#39ff14", "#ff10f0"], bg: "#06100a", m: "spirale" },
   "Acid & Electro": { f: ["#f4ff00", "#39ff14"], bg: "#0c0e00", m: "acid" },
@@ -2742,6 +2782,11 @@ function zufall(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) 
 const BREIT = matchMedia("(min-width: 1024px)");   // gleiche Grenze wie im CSS bei .wrap
 const BANNER = () => BREIT.matches ? 600 : 360;   // Titelbild bei Favoriten & Ausblick: am PC flacher, sonst würde es riesig
 { const neu = () => { try { if (daten.events.length) allesNeuZeichnen(); } catch (e) {} }; try { BREIT.addEventListener("change", neu); } catch (e) { BREIT.addListener(neu); } }   // Poster an neue Breite anpassen
+// Scheinwerfer: merkt sich das Poster, das gerade «an» ist (Mitte des Bildschirms oder unter der Maus)
+let spotCover = null;
+function spotAuf(c) { if (c === spotCover) return; if (spotCover) spotCover.classList.remove("spot"); spotCover = c; c.classList.add("spot"); }
+const spotWaechter = "IntersectionObserver" in window ? new IntersectionObserver(liste => { for (const e of liste) if (e.isIntersecting) spotAuf(e.target); }, { rootMargin: "-22% 0px -40% 0px" }) : null;
+document.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return; const k = e.target.closest && e.target.closest(".karte, .ticket, .aus"), c = k && k.querySelector(".cover.poster"); if (c) spotAuf(c); });
 const posterSpeicher = new Map();   // fertige Poster merken – spart Rechenzeit beim Filtern und Umschalten
 function poster(ev, gross, festeBreite) {
   // Breite des Posters passend zur Karte: so bleibt auf breiten Bildschirmen (Tablet, PC) der Titel sichtbar
@@ -2749,8 +2794,9 @@ function poster(ev, gross, festeBreite) {
   const karte = (document.getElementById("event-liste") || {}).clientWidth || 360;
   const W = festeBreite || Math.max(260, Math.floor(H * karte / hPx / 10) * 10);   // nicht breiter als die Karte, sonst schneidet das Handy links/rechts ab
   const pk = (ev.id || ev.name) + "|" + ev.datum + "|" + (gross ? 1 : 0) + "|" + W + "|" + (ev.lineup || []).join(",") + "|" + (ev.start || "") + "|" + SPRACHE;
-  if (posterSpeicher.has(pk)) return posterSpeicher.get(pk).cloneNode(true);
-  const fertig = posterBauen(ev, gross, W, H); posterSpeicher.set(pk, fertig.cloneNode(true)); return fertig;
+  const zeigen = p => { if (spotWaechter) spotWaechter.observe(p); return p; };
+  if (posterSpeicher.has(pk)) return zeigen(posterSpeicher.get(pk).cloneNode(true));
+  const fertig = posterBauen(ev, gross, W, H); posterSpeicher.set(pk, fertig.cloneNode(true)); return zeigen(fertig);
 }
 // Echte Breite eines Poster-Titels (Unbounded 900) – geschätzt, solange die Schrift noch lädt
 let titelMesser = null;
@@ -2767,8 +2813,9 @@ function titelBreite(text, fs) {
 function posterBauen(ev, gross, W, H) {
   const h = hashText((ev.id || ev.name || "") + (ev.datum || "")), r = zufall(h);
   const fam = familien(ev)[0] || "Techno";
-  const stil = POSTER_STIL[fam] || { f: [NEON[h % NEON.length], NEON[(h >>> 4) % NEON.length]], bg: "#07050a", m: ["laser", "gitter", "platte", "eq"][h % 4] };
-  let [f1, f2] = stil.f; if (f1 === f2) f2 = "#ffffff";
+  const stil = POSTER_STIL[fam] || { f: [NEON[h % NEON.length], NEON[(h >>> 4) % NEON.length]], bg: "#07050a", m: ["laser", "gitter", "platte", "eq", "tunnel", "boxen"][h % 6] };
+  const motiv = stil.v ? stil.v[h % stil.v.length] : stil.m;
+  let [f1, f2] = stil.f; if (stil.v && (h >>> 5) % 2) [f1, f2] = [f2, f1];   // gleiche Familie, aber nicht jedes Poster gleich if (f1 === f2) f2 = "#ffffff";
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid slice", "aria-hidden": "true" });
   const id = "p" + h;
   const defs = svgEl("defs", {});
@@ -2780,11 +2827,14 @@ function posterBauen(ev, gross, W, H) {
   svg.append(svgEl("rect", { width: W, height: H, fill: stil.bg }), svgEl("rect", { width: W, height: H, fill: `url(#${id})` }));
   const g = svgEl("g", { fill: "none", "stroke-linecap": "round", class: "pmotiv" });
   const linie = (x1, y1, x2, y2, s, w, o) => g.append(svgEl("line", { x1, y1, x2, y2, stroke: s, "stroke-width": w, opacity: o }));
-  switch (stil.m) {
+  // Gruppe mit Bewegung (.pa-… im CSS), Drehpunkt in Poster-Koordinaten; läuft nur, wenn der Scheinwerfer draufsteht
+  const gruppe = (klasse, x, y, rein) => { const q = svgEl("g", { class: "pa " + klasse, style: `transform-origin:${x}px ${y}px` }); (rein || g).append(q); return q; };
+  switch (motiv) {
     case "hard": {                                   // Warnstreifen + Zacken
-      for (let x = -H; x < W + H; x += 26) g.append(svgEl("path", { d: `M${x} ${H} L${x + H} 0 L${x + H + 11} 0 L${x + 11} ${H} Z`, fill: f1, opacity: .16, stroke: "none" }));
+      const st = gruppe("pa-zug", 0, 0); st.style.setProperty("--dx", "26px");
+      for (let x = -H - 26; x < W + H; x += 26) st.append(svgEl("path", { d: `M${x} ${H} L${x + H} 0 L${x + H + 11} 0 L${x + 11} ${H} Z`, fill: f1, opacity: .16, stroke: "none" }));
       let d = `M0 ${H * .45}`; for (let x = 0; x <= W; x += 20) d += ` L${x} ${H * (.25 + r() * .4)}`;
-      g.append(svgEl("path", { d, stroke: f1, "stroke-width": 2.4, opacity: .9, style: `filter:drop-shadow(0 0 4px ${f1})` }));
+      g.append(svgEl("path", { d, stroke: f1, "stroke-width": 2.4, opacity: .9, pathLength: 1, "stroke-dasharray": 1, class: "pa-male", style: `filter:drop-shadow(0 0 4px ${f1})` }));
       let d2 = `M0 ${H * .6}`; for (let x = 0; x <= W; x += 14) d2 += ` L${x} ${H * (.4 + r() * .35)}`;
       g.append(svgEl("path", { d: d2, stroke: f2, "stroke-width": 1.2, opacity: .6 }));
       break;
@@ -2800,13 +2850,15 @@ function posterBauen(ev, gross, W, H) {
     case "punkte": {                                 // Punktraster + Ringe
       for (let y = 8; y < H; y += 12) for (let x = 6; x < W; x += 12) if (r() > .35) g.append(svgEl("circle", { cx: x, cy: y, r: .9 + r() * 1.3, fill: f1, opacity: .25 + r() * .5, stroke: "none" }));
       const cx = W * (.55 + r() * .35), cy = H * .4;
-      for (let rr = 10; rr < 140; rr += 14) g.append(svgEl("circle", { cx, cy, r: rr, stroke: f2, "stroke-width": .8, opacity: .5 - rr / 400 }));
+      const ri = gruppe("pa-puls", cx, cy);
+      for (let rr = 10; rr < 140; rr += 14) ri.append(svgEl("circle", { cx, cy, r: rr, stroke: f2, "stroke-width": .8, opacity: .5 - rr / 400 }));
       break;
     }
     case "sonne": {                                  // Sonnenuntergang mit Strahlen
       const cx = W * (.6 + r() * .3), cy = H * .62;
-      for (let i = 0; i < 18; i++) { const w = i / 18 * Math.PI; linie(cx, cy, cx - Math.cos(w) * (W + 40), cy - Math.sin(w) * (W + 40), i % 2 ? f1 : f2, 1, .3); }
-      g.append(svgEl("circle", { cx, cy, r: 38, fill: f1, opacity: .85, stroke: "none", style: `filter:drop-shadow(0 0 14px ${f1})` }));
+      const str = gruppe("pa-dreh", cx, cy);
+      for (let i = 0; i < 18; i++) { const w0 = i / 18 * 2 * Math.PI, w1 = w0 + .17, R = W + 40; str.append(svgEl("path", { d: `M${cx} ${cy} L${cx + Math.cos(w0) * R} ${cy + Math.sin(w0) * R} L${cx + Math.cos(w1) * R} ${cy + Math.sin(w1) * R} Z`, fill: i % 2 ? f1 : f2, opacity: .2, stroke: "none" })); }
+      gruppe("pa-puls", cx, cy).append(svgEl("circle", { cx, cy, r: 38, fill: f1, opacity: .85, stroke: "none", style: `filter:drop-shadow(0 0 14px ${f1})` }));
       for (let i = 0; i < 5; i++) g.append(svgEl("rect", { x: cx - 42, y: cy + 4 + i * 7, width: 84, height: 2 + i, fill: stil.bg, stroke: "none" }));
       break;
     }
@@ -2815,15 +2867,16 @@ function posterBauen(ev, gross, W, H) {
         const y = 10 + row * 22;
         g.append(svgEl("path", { d: `M${x} ${y + 18} L${x + 12} ${y} L${x + 24} ${y + 18} Z`, fill: (x / 24 + row) % 2 < 1 ? f1 : f2, opacity: .18 + r() * .25, stroke: "none" }));
       }
-      g.append(svgEl("circle", { cx: W * .85, cy: H * .3, r: 26, stroke: f2, "stroke-width": 3, opacity: .7 }));
+      gruppe("pa-puls", W * .85, H * .3).append(svgEl("circle", { cx: W * .85, cy: H * .3, r: 26, stroke: f2, "stroke-width": 3, opacity: .7 }));
       break;
     }
     case "spirale": {                                // psychedelische Spirale
       const cx = W * (.6 + r() * .3), cy = H * .45;
+      const sp = gruppe("pa-dreh", cx, cy);
       for (let i = 0; i < 12; i++) {
         const s = 8 + i * 13, w = i * .35;
         const pts = [0, 1, 2].map(j => { const a = w + j * 2.094; return `${(cx + Math.cos(a) * s).toFixed(1)},${(cy + Math.sin(a) * s).toFixed(1)}`; }).join(" ");
-        g.append(svgEl("polygon", { points: pts, stroke: i % 2 ? f1 : f2, "stroke-width": 1.4, opacity: .75 - i * .04 }));
+        sp.append(svgEl("polygon", { points: pts, stroke: i % 2 ? f1 : f2, "stroke-width": 1.4, opacity: .75 - i * .04 }));
       }
       break;
     }
@@ -2832,7 +2885,7 @@ function posterBauen(ev, gross, W, H) {
       for (let y = 0; y < H; y += 20) linie(0, y, W, y, f2, .5, .2);
       let d = `M0 ${H * .4}`, y = H * .4;
       for (let x = 0; x <= W; x += 10) { y = r() > .5 ? H * (.2 + r() * .4) : y; d += ` L${x} ${y.toFixed(1)} L${x + 10} ${y.toFixed(1)}`; }
-      g.append(svgEl("path", { d, stroke: f1, "stroke-width": 2.2, opacity: .9, style: `filter:drop-shadow(0 0 4px ${f1})` }));
+      g.append(svgEl("path", { d, stroke: f1, "stroke-width": 2.2, opacity: .9, pathLength: 1, "stroke-dasharray": 1, class: "pa-male", style: `filter:drop-shadow(0 0 4px ${f1})` }));
       break;
     }
     case "bass": {                                   // symmetrische Wellenform
@@ -2841,24 +2894,65 @@ function posterBauen(ev, gross, W, H) {
       break;
     }
     case "gitter": {
-      for (let i = 0; i < 8; i++) linie(0, H * .5 + i * i * 1.4, W, H * .5 + i * i * 1.4, f1, 1, .55);
+      for (let i = 0; i < 8; i++) { const y = H * .5 + i * i * 1.4, q = gruppe("pa-zug", 0, 0); q.style.setProperty("--dy", (2 * i + 1) * 1.4 + "px"); q.style.setProperty("--t", ".9375s"); q.append(svgEl("line", { x1: 0, y1: y, x2: W, y2: y, stroke: f1, "stroke-width": 1, opacity: .55 })); }   // jede Linie rückt auf den Platz der nächsten: Fahrt nach vorn
       for (let i = -Math.ceil(W / 56); i <= Math.ceil(W / 56); i++) linie(W / 2 + i * 14, H * .5, W / 2 + i * 80, H + 10, f1, 1, .55);
-      g.append(svgEl("circle", { cx: W / 2, cy: H * .45, r: 30, fill: f2, opacity: .8, stroke: "none" }));
+      gruppe("pa-puls", W / 2, H * .45).append(svgEl("circle", { cx: W / 2, cy: H * .45, r: 30, fill: f2, opacity: .8, stroke: "none" }));
       break;
     }
     case "platte": {
       const cx = W * (.7 + r() * .2);
-      for (let rr = 14; rr < 160; rr += 8) g.append(svgEl("circle", { cx, cy: H * .45, r: rr, stroke: rr % 16 ? f1 : f2, "stroke-width": 1, opacity: .5 }));
-      g.append(svgEl("circle", { cx, cy: H * .45, r: 12, fill: f2, stroke: "none" }));
+      const pl = gruppe("pa-platte", cx, H * .45);
+      for (let rr = 14; rr < 160; rr += 8) pl.append(svgEl("circle", { cx, cy: H * .45, r: rr, stroke: rr % 16 ? f1 : f2, "stroke-width": 1, opacity: .5 }));
+      for (const w of [0, Math.PI]) for (let j = -2; j < 3; j++) { const a = w + j * .07; pl.append(svgEl("line", { x1: cx, y1: H * .45, x2: cx + Math.cos(a) * 160, y2: H * .45 + Math.sin(a) * 160, stroke: "#fff", "stroke-width": 9, opacity: .07 })); }   // Glanz, damit man das Drehen sieht
+      pl.append(svgEl("circle", { cx, cy: H * .45, r: 12, fill: f2, stroke: "none" }));
       break;
     }
     case "eq": {
       for (let i = 0, nb = Math.ceil(W / 15.2); i < nb; i++) { const hh = 14 + r() * H * .6; g.append(svgEl("rect", { x: 6 + i * 15.2, y: H * .7 - hh, width: 9, height: hh, fill: i % 3 ? f1 : f2, opacity: .55, stroke: "none", class: "cbar" })); }
       break;
     }
+    case "kugel": {                                  // Discokugel mit Lichtflecken
+      const cx = W * (.66 + r() * .2), cy = H * .4, R = 34;
+      const str = gruppe("pa-dreh", cx, cy);
+      for (let i = 0; i < 14; i++) { const w0 = i / 14 * 2 * Math.PI, w1 = w0 + .1 + r() * .12; str.append(svgEl("path", { d: `M${cx} ${cy} L${cx + Math.cos(w0) * W} ${cy + Math.sin(w0) * W} L${cx + Math.cos(w1) * W} ${cy + Math.sin(w1) * W} Z`, fill: i % 2 ? f1 : f2, opacity: .22, stroke: "none" })); }
+      for (let i = 0; i < 46; i++) { const a = r() * 7, d = 48 + r() * W * .8; str.append(svgEl("circle", { cx: cx + Math.cos(a) * d, cy: cy + Math.sin(a) * d, r: 1.2 + r() * 2.6, fill: i % 3 ? f1 : "#fff", opacity: .3 + r() * .5, stroke: "none" })); }
+      linie(cx, 0, cx, cy - R, "#fff", 1, .5);
+      g.append(svgEl("circle", { cx, cy, r: R, fill: "#1a0f1c", stroke: "none", style: `filter:drop-shadow(0 0 12px ${f1})` }));
+      for (let row = -4; row <= 4; row++) {                // Spiegel-Plättchen: Reihen zum Rand hin schmaler
+        const y = row * 7.2, halb = Math.sqrt(Math.max(0, R * R - y * y)), n = 9;
+        for (let i = 0; i < n; i++) { const x0 = -halb * Math.cos(i / n * Math.PI), x1 = -halb * Math.cos((i + 1) / n * Math.PI), q = svgEl("rect", { x: cx + x0 + .5, y: cy + y - 3, width: Math.max(.6, x1 - x0 - 1), height: 6, fill: ["#fff", f1, f2, "#8d8298", "#4b3f55"][Math.floor(r() * 5)], opacity: .35 + r() * .6, stroke: "none", class: "pa-blink" }); q.style.setProperty("--v", -(r() * 1.875).toFixed(2) + "s"); g.append(q); }
+      }
+      break;
+    }
+    case "boden": {                                  // leuchtender Tanzboden
+      const hz = H * .2, cx = W * .5, z = [0, .1, .23, .4, .64, 1].map(t => hz + (H + 6 - hz) * t);
+      for (let row = 0; row < 5; row++) for (let i = -9; i < 9; i++) {
+        const x = (k, y) => (cx + k * (10 + (y - hz) * .62)).toFixed(1), y0 = z[row], y1 = z[row + 1];
+        if (+x(i + 1, y1) < 0 || +x(i, y1) > W) continue;
+        const q = svgEl("path", { d: `M${x(i, y0)} ${y0} L${x(i + 1, y0)} ${y0} L${x(i + 1, y1)} ${y1} L${x(i, y1)} ${y1} Z`, fill: [f1, f2, row < 3 ? "#ffffff" : f2, f1][Math.floor(r() * 4)], opacity: ((.1 + r() * .65) * (row < 3 ? 1 : .6)).toFixed(2), stroke: stil.bg, "stroke-width": 1.6, class: "pa-blink" });
+        q.style.setProperty("--v", -(r() * 1.875).toFixed(2) + "s"); g.append(q);
+      }
+      break;
+    }
+    case "tunnel": {                                 // Lichttunnel: jedes Quadrat wächst genau auf das nächste
+      const cx = W * (.6 + r() * .2), cy = H * .42, q = gruppe("pa-tunnel", cx, cy);
+      for (let i = 0; i < 13; i++) { const s = 7 * Math.pow(1.34, i); q.append(svgEl("rect", { x: cx - s, y: cy - s, width: 2 * s, height: 2 * s, stroke: f1, "stroke-width": Math.min(5, .5 + s * .035), opacity: .7, transform: `rotate(${i * 9} ${cx} ${cy})` })); }
+      gruppe("pa-puls", cx, cy).append(svgEl("circle", { cx, cy, r: 5, fill: f2, stroke: "none" }));
+      break;
+    }
+    case "boxen": {                                  // Boxenwand
+      const n = Math.ceil(W / 58), b = W / n;
+      for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) {
+        const x = i * b, cy = 32 + j * 62, cx = x + b / 2, fa = (i + j) % 2 ? f1 : f2;
+        g.append(svgEl("rect", { x: x + 2, y: cy - 29, width: b - 4, height: 58, rx: 4, fill: "#0b0a0e", stroke: fa, "stroke-width": 1, opacity: .9 }));
+        const q = gruppe("pa-puls", cx, cy);
+        for (const [rr, w, o] of [[22, 2.4, .95], [15, 1, .5], [6, 3, .8]]) q.append(svgEl("circle", { cx, cy, r: rr, stroke: fa, "stroke-width": w, opacity: o }));
+      }
+      break;
+    }
     default: {                                       // Laser
-      const ox = 40 + r() * (W - 80);
-      for (let i = 0, nb = Math.ceil((W + 120) / 52); i < nb; i++) linie(ox, -5, -60 + i * 52, H + 10, i % 2 ? f1 : f2, 1.6, .7);
+      const ox = 40 + r() * (W - 80), q = gruppe("pa-schwenk", ox, -5);
+      for (let i = 0, nb = Math.ceil((W + 120) / 52); i < nb; i++) q.append(svgEl("line", { x1: ox, y1: -5, x2: -60 + i * 52, y2: H + 40, stroke: i % 2 ? f1 : f2, "stroke-width": 1.6, opacity: .7 }));
     }
   }
   svg.append(g);
@@ -2878,7 +2972,7 @@ function posterBauen(ev, gross, W, H) {
   const lang = Math.max(...zeilen.map(z => z.length));
   const fs = zeilen.length > 1 ? (lang <= 15 ? (gross ? 28 : 25) : (gross ? 23 : 20)) : name.length <= 9 ? (gross ? 46 : 40) : name.length <= 15 ? (gross ? 36 : 31) : (gross ? 28 : 25);
   const ty = H - (ev.lineup && ev.lineup.length ? 34 : 18);
-  const titel = svgEl("g", {});
+  const titel = svgEl("g", { class: "ptitel" });
   zeilen.forEach((z, i) => {
     const t = svgEl("text", { x: 14, y: ty - (zeilen.length - 1 - i) * Math.round(fs * 1.05), fill: "#fff", "font-family": "Unbounded, sans-serif", "font-weight": 900, "font-size": fs, stroke: f1, "stroke-width": 1, style: `paint-order:stroke;filter:drop-shadow(0 0 6px ${f1})` });
     t.textContent = z;
@@ -4259,7 +4353,7 @@ function gpsStarten() {
 
 // ======================= START-TOR =======================
 // Erstes Öffnen ohne Standort: nicht einfach Schweizer Events zeigen, sondern fragen, wo gefeiert wird
-let torAktiv = false, torTimer = 0;
+let torAktiv = false, torTimer = 0, crowdSpringt = () => {};   // crowdSpringt: gesetzt in crowdBauen()
 function torVorschlag() {
   let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
   const sp = (navigator.languages || [navigator.language || ""]).join(",");
@@ -4269,18 +4363,20 @@ function torVorschlag() {
 }
 function torZu() {
   const t = document.getElementById("tor"); if (!t || t.hidden) return;
-  torAktiv = false; t.classList.add("weg");
-  torTimer = setTimeout(() => { t.hidden = true; t.classList.remove("weg"); }, 450);
+  torAktiv = false; t.classList.add("weg"); crowdSpringt();
+  torTimer = setTimeout(() => { t.hidden = true; t.classList.remove("weg"); document.body.classList.remove("tor-offen"); const cr = t.querySelector(".crowd"); if (cr) document.body.append(cr); }, ruhig ? 450 : 850);
 }
 function torZeigen(meldung) {
   let t = document.getElementById("tor");
   if (!t) {
     t = el("div", "tor"); t.id = "tor"; t.setAttribute("role", "dialog"); t.setAttribute("aria-modal", "true");
-    const b = el("div", "tor-buehne");
-    for (let i = 0; i < 3; i++) b.append(el("span", "tor-laser"));
+    for (const [x, w, f, v] of [[8, -26, "#ff10f0", 0], [50, 24, "#00e5ff", -1.2], [92, 26, "#ff6a00", -2.1], [50, -24, "#8a5cff", -2.9], [30, 4, "#39ff14", -3.4]]) {
+      const l = el("span", "tor-licht"); l.style.cssText = `--x:${x}%;--w:${w}deg;--f:${f};--v:${v}s`; t.append(l);
+    }
+    const inhalt = el("div", "tor-inhalt"), name = el("div", "tor-name", "See You"); name.append(el("small", "", "on the Floor"));
+    const b = el("div", "tor-buehne"), pult = el("div", "booth"), echt = document.querySelector(".wrap .booth svg"); if (echt) pult.append(echt.cloneNode(true));   // dieselbe Bühne wie im Kopf der App
     const m = el("div", "tor-m"); const svg = document.querySelector("#radio-knopf svg"); if (svg) m.append(svg.cloneNode(true));
-    const crowd = el("div", "tor-crowd"); for (let i = 0; i < 9; i++) crowd.append(el("i"));
-    b.append(m, el("div", "tor-pult"), crowd);
+    b.append(m, pult);
     const knoepfe = el("div", "tor-knoepfe");
     const gps = el("button", "tor-gps", "📍 Meinen Standort verwenden"); gps.type = "button";
     const reg = el("div", "tor-regionen"); const tipp = torVorschlag();
@@ -4301,14 +4397,15 @@ function torZeigen(meldung) {
     }
     const ort = el("button", "tor-ort", "🏠 Wohnort eingeben"); ort.type = "button";
     knoepfe.append(gps, reg, ort);
-    t.append(b, el("h2", "", "Wo feierst du?"), el("p", "", "Sag uns, wo du bist – dann siehst du die Partys in deiner Nähe."), el("div", "tor-fehler", ""), knoepfe);
+    inhalt.append(name, b, el("h2", "", "Wo feierst du?"), el("p", "", "Sag uns, wo du bist – dann siehst du die Partys in deiner Nähe."), el("div", "tor-fehler", ""), knoepfe); t.append(inhalt);
     gps.onclick = () => { torZu(); torGps = true; gpsStarten(); };
     ort.onclick = () => { torZu(); standortDialog(); };
     document.body.append(t);
   }
   clearTimeout(torTimer); t.classList.remove("weg");
   t.querySelector(".tor-fehler").textContent = meldung || "";
-  t.hidden = false; torAktiv = true;
+  const cr = document.querySelector(".crowd"); if (cr) t.append(cr);   // die Crowd aus dem Radio-Club tanzt auch hier
+  t.hidden = false; torAktiv = true; document.body.classList.add("tor-offen");
 }
 let torGps = false;
 async function torRegion(k) {
@@ -4894,13 +4991,15 @@ if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prot
   }
   const phrasenFarbe = () => { const f = document.body.style.getPropertyValue("--fc").trim(); return /^#[0-9a-f]{6}$/i.test(f) ? f : "#ff10f0"; };
   function lichtJetzt(sz, still) {
+    if (imTor()) return [["#ff10f0", "#00e5ff", "#ff6a00", "#39ff14"][Math.floor(schlag / 8) % 4], still ? .7 : .5 + .5 * Math.exp(-(schlag % 1) * 2.2)];
     const [farbe, staerke] = LICHT[sz] || [null, .85];
     if (still || !showEl()) return [farbe || phrasenFarbe(), staerke * .6];
     const raum = +getComputedStyle(lichtEl()).opacity, puls = Math.exp(-(schlag % 1) * 2.2);
     const an = /^(faecher|laser$)/.test(sz) ? .35 + .65 * puls : +getComputedStyle(showEl()).opacity * (/^(blinder|strobo|blitze)$/.test(sz) ? 1 : .75 + .25 * puls);   // Fächer und Laser leuchten ausserhalb der .lichtshow
     return [farbe || phrasenFarbe(), staerke * an * (.35 + .65 * raum)];
   }
-  const sichtbar = () => { const b = document.body.classList; return b.contains("beat") && !b.contains("lounge") && !b.contains("karte-offen"); };
+  const imTor = () => document.body.classList.contains("tor-offen");
+  const sichtbar = () => { const b = document.body.classList; return imTor() || b.contains("beat") && !b.contains("lounge") && !b.contains("karte-offen"); };
   function bild(t) {
     if (!sichtbar() || ruhig) { laeuft = false; if (sichtbar()) standbild(); return; }
     requestAnimationFrame(bild);
@@ -4919,6 +5018,7 @@ if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prot
     licht = ziel > licht ? ziel : Math.max(ziel, licht - dt * 6);   // geht sofort an, klingt kurz nach
     malen(szene, farbe, false);
   }
+  crowdSpringt = () => { dropSeit = schlag; for (const p of leute) { neuerMove(p, "drop"); p.move = "springen"; } };
   function standbild() { const [f, l] = lichtJetzt(szene, true); licht = l; malen(szene, f, true); }   // «Effekte reduziert»: niemand bewegt sich, nur die Farbe der Szene
   function los() {
     if (!sichtbar()) return;

@@ -1,7 +1,7 @@
 // Service Worker: macht See You on the Floor installierbar und offline nutzbar.
 // Daten (JSON) immer zuerst frisch aus dem Netz, sonst aus dem Speicher.
 // Seite (HTML) ebenfalls frisch aus dem Netz; Icons aus dem Speicher.
-const CACHE = "floor-v2.1.1";
+const CACHE = "floor-v2.1.2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fonts/unbounded-latin-900-normal.woff2", "fonts/space-mono-latin-700-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-700-normal.woff2"];
 
 self.addEventListener("install", (e) => {
@@ -21,7 +21,7 @@ self.addEventListener("fetch", (e) => {
 
   // Seite selbst (HTML) und Daten (JSON): Netz zuerst, damit Updates sofort ankommen
   if (url.pathname.endsWith(".json") || e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
-    // Netz zuerst: immer die neuesten Events/Tickets
+    // Netz zuerst: immer die neuesten Events
     // Seitenaufrufe (auch mit ?e=… oder ?crew=…) unter einem Schlüssel speichern, damit der Speicher nicht vollläuft
     const schluessel = e.request.mode === "navigate" ? new Request(new URL("./", location).href) : e.request;
     e.respondWith(

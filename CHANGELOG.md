@@ -1,5 +1,9 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.1.2 – 01.01.2027
+- Aufgeräumt: Die alte Ticket-Übernahme ist weg. Wer die Android-App neu installiert, bekommt keine fremden alten Tickets mehr als Favoriten. Gespeicherte Favoriten bleiben, wie sie sind.
+- `tickets.json` ist jetzt leer. Die Datei selbst bleibt, weil das Widget der Android-App (bis 4.0.1) sie noch lädt und sich sonst nicht mehr auffrischt.
+
 ## v2.1.1 – 01.01.2027
 - Radio: Das Fenster lässt sich verschieben. Mit Maus oder Finger an einer freien Stelle ziehen (oben zeigt ein kleiner Griff, dass es geht), die Knöpfe und der Lautstärke-Regler funktionieren wie bisher.
 - Die App merkt sich den Platz auf dem Gerät, und das Fenster bleibt immer ganz im Bild. Doppelklick oder doppelt antippen bringt es zurück an den alten Platz. Mit der Tastatur: Griff anwählen, Pfeiltasten.

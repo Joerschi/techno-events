@@ -1,5 +1,10 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.2.0 – 01.01.2027
+- Event-Karten leuchten in den Farben ihres Posters: Rand, Balken, Datum und ein Lichtschein dahinter. Die Karte zum Poster in der Bildschirmmitte leuchtet stärker.
+- Die Uhrzeit steht gross da, der Club fett darunter. Kalender, Navi, Crew und Tickets sind eine ruhige Leiste statt vier Kästchen.
+- «Ich bin dabei»: Ein Stempel «DABEI ✓» knallt aufs Poster, danach wandert die Party zu den Favoriten. Dort steht der Stempel auf dem Ticket-Abriss. Englisch heisst er jetzt «I'M IN ✓» statt «THERE ✓».
+
 ## v2.1.1 – 01.01.2027
 - Radio: Das Fenster lässt sich verschieben. Mit Maus oder Finger an einer freien Stelle ziehen (oben zeigt ein kleiner Griff, dass es geht), die Knöpfe und der Lautstärke-Regler funktionieren wie bisher.
 - Die App merkt sich den Platz auf dem Gerät, und das Fenster bleibt immer ganz im Bild. Doppelklick oder doppelt antippen bringt es zurück an den alten Platz. Mit der Tastatur: Griff anwählen, Pfeiltasten.

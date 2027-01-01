@@ -1,5 +1,10 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.2.2 – 01.01.2027
+- «Ich bin dabei» geht jetzt auch ohne Crew: ein Tipp, Stempel drauf, Party steht bei den Favoriten. Vorher öffnete sich zuerst das Crew-Fenster, und ohne Crew-Code ging es nicht weiter.
+- Nach der Zusage lädt eine kleine Zeile auf der Karte dazu ein: «Wer kommt mit? Crew gründen». Freiwillig, mit ✕ verschwindet sie für immer.
+- Mit Crew bleibt alles wie bisher. Wer später einer Crew beitritt, nimmt seine Zusagen mit, das Crew-Fenster sagt das vorher.
+
 ## v2.2.1 – 01.01.2027
 - Aufgeräumt: Die alte Ticket-Übernahme ist weg. Wer die Android-App neu installiert, bekommt keine fremden alten Tickets mehr als Favoriten. Gespeicherte Favoriten bleiben, wie sie sind.
 - `tickets.json` ist jetzt leer. Die Datei selbst bleibt, weil das Widget der Android-App (bis 4.0.1) sie noch lädt und sich sonst nicht mehr auffrischt.

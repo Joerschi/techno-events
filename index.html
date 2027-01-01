@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.13 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.0.14 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -609,6 +609,7 @@
   .vote-box ol { margin: 0; padding-left: 20px; } .vote-box small { color: var(--muted); }
   .vote-we { color: var(--muted); font: 700 .74rem "Space Mono", monospace; margin-top: 6px; }
   .vote-zeile { vertical-align: top; background: none; border: 0; padding: 0 0 12px; margin: 0; width: 100%; color: inherit; font: inherit; text-align: left; cursor: pointer; } .vote-hin { color: var(--cyan); }
+  .vote-zeile small { display: block; margin-top: 2px; } .vote-box .vote-dabei { color: var(--acid); }
   .vote-knopf { grid-column: 1 / -1; font: 700 .78rem "Space Mono", monospace; padding: 8px; background: none; color: var(--cyan); border: 1px dashed rgba(0,240,255,.5); cursor: pointer; }
   .vote-knopf.an { background: rgba(0,240,255,.12); border-style: solid; color: #fff; }
   /* Party-Banner oben: Weekend-Countdown bzw. «Heute Nacht» */
@@ -1567,7 +1568,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.0.13<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.0.14<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -2092,6 +2093,20 @@ async function ichBerechnen() {
   try { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(geraetId())); ichHash = [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 12); } catch (e) {}
   if (crewLaden.letzt) crewNachmelden();
 }
+// Einträge → Personen: gleiches Gerät oder gleicher Spitzname = eine Person (App und Browser zählen nicht doppelt).
+// «+1» und «Jemand» setzt der Server bei Einträgen ohne Spitzname. Kennen wir das Gerät aus der Mitgliederliste, steht der richtige Name da.
+function crewPersonen(liste, ichId, feld = "ich") {
+  const norm = x => String(x || "").trim().toLowerCase(), gname = {}, m = new Map();
+  for (const x of crewInfo.mitglieder || []) if (x.ich) gname[x.ich] = x.name;
+  const gueltig = x => { const t = String(x || "").trim(); return /^(\+1|jemand)$/i.test(t) ? "" : t; };
+  for (const p of liste || []) {
+    const hier = !!ichId && p[feld] === ichId, name = gueltig(p.name) || gueltig(gname[p[feld]]);
+    const ich = hier || (!!name && norm(name) === norm(crew.name)), k = ich ? "ich" : name ? "n:" + norm(name) : "id:" + p[feld], alt = m.get(k);
+    if (alt) { alt.hier = alt.hier || hier; alt.fahrt = alt.fahrt || p.fahrt; } else m.set(k, { k, ich, hier, name, fahrt: p.fahrt });
+  }
+  return [...m.values()].sort((a, b) => b.ich - a.ich);
+}
+function personText(p) { return p.ich ? (p.hier ? (EN ? "you" : "du") : (EN ? "you (other device)" : "du (anderes Gerät)")) : p.name || (EN ? "someone without a name" : "jemand ohne Namen"); }
 function crewZeile(ev) {
   const liste = crew.code && crewZusagen[evKey(ev)];
   const live = crew.code ? crewLive().filter(l => l.key === evKey(ev)) : [];
@@ -2099,12 +2114,13 @@ function crewZeile(ev) {
   const z = el("div", "crew-zeile");
   if (live.length) z.append(el("div", "crew-live", "🔴 " + live.map(l => l.ich === ichHash ? (EN ? "you" : "du") : l.name).join(", ") + (EN ? (live.length === 1 && live[0].ich !== ichHash ? " is here" : " here") : (live.length === 1 && live[0].ich !== ichHash ? " ist hier" : " hier"))));
   if (!liste || !liste.length) return z;
-  z.append(el("b", "", `🔥 ${liste.length} dabei`));
+  const leute = crewPersonen(liste, ichHash);
+  z.append(el("b", "", `🔥 ${leute.length} dabei`));
   const nameVon = p => p.ich === ichHash ? (EN ? "you" : "du") : p.name;
   const fahrer = liste.filter(p => p.fahrt && p.fahrt.startsWith("fahre:")), sucher = liste.filter(p => p.fahrt === "suche");
   const mitfahrer = d => liste.filter(p => p.fahrt === "mit:" + d.ich.slice(0, 6));
   const fahrtIcon = p => p.fahrt && p.fahrt.startsWith("fahre:") ? " 🚗" : p.fahrt === "suche" ? " 🙋" : "";
-  z.append(document.createTextNode(" " + liste.map(p => nameVon(p) + fahrtIcon(p)).join(" · ")));
+  z.append(document.createTextNode(" " + leute.map(p => personText(p) + fahrtIcon(p)).join(" · ")));
   // Autos: wer fährt, wer sitzt schon drin, freie Plätze – und «Mitfahren»
   const ichDabei = zusagen.has(evKey(ev)), ichSelbst = liste.find(p => p.ich === ichHash), meineF = (ichSelbst && ichSelbst.fahrt) || "";
   for (const d of fahrer) {
@@ -2139,7 +2155,9 @@ async function crewLaden() {
   crewInfoLaden(); mitgliedPruefen();
   if (!crew.code) { crewZusagen = {}; crewLaden.letzt = null; return; }
   // Schlüssel mit Anführungszeichen (z. B. «New Year's …») lehnt der Server ab – und dann die ganze Abfrage. Darum aussortieren.
-  const keys = [...new Set([...zusagen, ...[...favoriten, ...daten.events, ...(daten.ausblick || [])].map(evKey)])].filter(k => !/[<>"']/.test(k) && k.length <= 120).slice(0, 80);
+  const vw = new Set((crewInfo.votes || []).map(v => v.we)), voteKeys = wePool().filter(e => vw.has(weKey(e))).map(evKey);   // Abstimmungs-Weekends zuerst, sonst fehlen dort Zusagen (höchstens 80 pro Abfrage)
+  crewLaden.voteKeys = voteKeys.join();
+  const keys = [...new Set([...zusagen, ...voteKeys, ...[...favoriten, ...daten.events, ...(daten.ausblick || [])].map(evKey)])].filter(k => !/[<>"']/.test(k) && k.length <= 120).slice(0, 80);
   try {
     const r = await fetch(`${API_URL}?crew=${encodeURIComponent(crew.code)}&keys=${encodeURIComponent(keys.join(","))}`, { cache: "no-store" });
     crewLaden.status = r.ok ? "ok" : "fehler " + r.status;
@@ -2959,7 +2977,7 @@ function nachtModus(t) {
   if (!t.oev_letzte && !t.oev_erste && t.oev_hinweis) block("🚇 ÖV", t.oev_hinweis);
   if (t.ende) block("🏁 Ende", t.ende);
   const liste = crew.code && crewZusagen[evKey(t)];
-  if (liste && liste.length) block("👥 Crew", `${liste.length} dabei`, liste.map(p => p.ich === ichHash ? "du" : p.name).join(" · "));
+  if (liste && liste.length) block("👥 Crew", `${crewPersonen(liste, ichHash).length} dabei`, crewPersonen(liste, ichHash).map(personText).join(" · "));
   if (standort.aktiv) n.append(link("", `https://www.google.com/maps/dir/?api=1&destination=${standort.name ? encodeURIComponent(standort.name) : standort.lat + "," + standort.lon}&travelmode=driving`, "🏠 Navi nach Hause"));
   if (startBeiBasis() && t.oev_letzte && t.oev_letzte.sbb) n.append(link("", t.oev_letzte.sbb, "🚆 Verbindung im SBB-Fahrplan"));
   else if (standort.aktiv) n.append(link("", `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent([t.club, t.adresse || t.stadt].filter(Boolean).join(", "))}&destination=${standort.lat},${standort.lon}&travelmode=transit`, "🚆 ÖV-Verbindung nach Hause"));
@@ -4482,6 +4500,7 @@ async function crewInfoLaden() {
     if (Array.isArray(j.mitglieder) && j.mitglieder.length) neueMitgliederMelden(j.mitglieder);
     if (JSON.stringify(neu) === JSON.stringify(crewInfo)) return;
     crewInfo = neu; halloZeigen(); crewRadioZeigen(); allesNeuZeichnen();
+    const vw = new Set(neu.votes.map(v => v.we)); if (wePool().filter(e => vw.has(weKey(e))).map(evKey).join() !== crewLaden.voteKeys) crewLaden();   // neue Abstimmung: Zusagen dazu holen
   } catch (e) {}
 }
 async function crewInfoSenden(daten_) {
@@ -4539,7 +4558,7 @@ function tracksDialog(ev) {
 // ======================= ERINNERUNGSBILD «Wir waren dabei» =======================
 async function erinnerungsBild(t) {
   const liste = crew.code && crewZusagen[evKey(t)];
-  const namen = liste && liste.length ? liste.map(p => p.ich === ichHash ? (crew.name || tr("ich")) : p.name) : (crew.name ? [crew.name] : []);   // Crew-Code nie aufs Bild – sonst könnte jeder beitreten
+  const namen = liste && liste.length ? crewPersonen(liste, ichHash).map(p => p.ich ? (crew.name || tr("ich")) : p.name).filter(Boolean) : (crew.name ? [crew.name] : []);   // Crew-Code nie aufs Bild – sonst könnte jeder beitreten
   const c = await partyStory(t, { klein: "🔥 " + tr("WIR WAREN"), gross: "DABEI!", grossFarbe: FARBE.laser, pose: "dj", blase: "WAS FÜR EINE NACHT! 🤯",
     ticket: { unten1: namen.length ? "👥 " + tr("MIT DER CREW") : "ENTWERTET", unten2: namen.length ? namen.join(" · ") : "BIS ZUM NÄCHSTEN MAL",
       stempel: t.bewertung ? "★".repeat(t.bewertung) : "✓ ERLEBT", stempelFarbe: t.bewertung ? FARBE.gelb : FARBE.laser } });
@@ -4628,29 +4647,35 @@ async function abstimmen(ev) {
 }
 function voteKnopf(ev) {
   if (!crew.code) return null;
-  const we = weKey(ev), n = votesVon(we).filter(v => v.key === evKey(ev)).length, mein = meinVote(we) === evKey(ev);
+  const we = weKey(ev), n = crewPersonen(votesVon(we).filter(v => v.key === evKey(ev)), ichVote, "wer").length, mein = meinVote(we) === evKey(ev);
   const b = el("button", "vote-knopf" + (mein ? " an" : ""), mein ? `🗳 Hier will ich hin ✓${n > 1 ? ` · ${n}` : ""}` : `🗳 Hier will ich hin${n ? ` · ${n}` : ""}`); b.type = "button";
   b.onclick = (e) => { e.stopPropagation(); abstimmen(ev); };
   return b;
 }
 // Alle laufenden Abstimmungen, nach Weekend sortiert – unabhängig vom gewählten Weekend und von den Filtern.
 // (Früher nur die des gewählten Weekends: Stimmen für eine spätere Party sah man erst nach dem Umschalten.)
+// «Ich bin dabei» zählt hier mit: Wer fest zusagt, will auch hin. Sonst widersprechen sich Box und Karte.
 function voteBox() {
   if (!crew.code) return null;
-  const jetzt = new Date(), proWe = {};
+  const jetzt = new Date(), proWe = {}, mitStimmen = new Set();
   for (const ev of wePool()) {
     if (endDatum(ev) <= jetzt) continue;
-    const we = weKey(ev), k = evKey(ev), namen = votesVon(we).filter(v => v.key === k).map(v => v.wer === ichVote ? tr("du") : v.name);
-    if (namen.length) (proWe[we] = proWe[we] || []).push({ ev, k, namen });
+    const we = weKey(ev), k = evKey(ev), dabei = crewPersonen(crewZusagen[k], ichHash);
+    if (zusagen.has(k) && !dabei.some(p => p.hier)) { const i = dabei.find(p => p.ich); if (i) i.hier = true; else dabei.unshift({ k: "ich", ich: true, hier: true }); }
+    const stimmen = crewPersonen(votesVon(we).filter(v => v.key === k), ichVote, "wer"), dafuer = stimmen.filter(p => !dabei.some(d => d.k === p.k));
+    if (stimmen.length) mitStimmen.add(we);
+    if (dabei.length + dafuer.length) (proWe[we] = proWe[we] || []).push({ ev, k, dabei, dafuer, n: dabei.length + dafuer.length });
   }
-  const wes = Object.keys(proWe).sort(); if (!wes.length) return null;
-  const box = el("div", "vote-box"); box.append(el("b", "", "🗳 CREW-ABSTIMMUNG"));
+  const wes = Object.keys(proWe).filter(we => mitStimmen.has(we)).sort(); if (!wes.length) return null;
+  const box = el("div", "vote-box"); box.append(el("b", "", "🗳 CREW-ABSTIMMUNG"), el("small", "", EN ? "✓ going = firm yes · 🗳 up for it = would like to go" : "✓ dabei = fest zugesagt · 🗳 dafür = möchte hin"));
   for (const we of wes) {
     box.append(el("div", "vote-we", weLabel(we)));
     const ol = el("ol");
-    for (const { ev, k, namen } of proWe[we].sort((a, b) => b.namen.length - a.namen.length).slice(0, 3)) {
+    for (const { ev, k, dabei, dafuer, n } of proWe[we].sort((a, b) => b.n - a.n || b.dabei.length - a.dabei.length).slice(0, 3)) {
       const z = el("button", "vote-zeile"); z.type = "button";
-      z.append(el("strong", "", ev.name), document.createTextNode(` · ${namen.length} `), el("small", "", "(" + namen.join(", ") + ")"), el("span", "vote-hin", " →"));
+      z.append(el("strong", "", ev.name), document.createTextNode(` · ${n}`), el("span", "vote-hin", " →"));
+      if (dabei.length) z.append(el("small", "vote-dabei", `✓ ${EN ? "going" : "dabei"}: ${dabei.map(personText).join(", ")}`));
+      if (dafuer.length) z.append(el("small", "", `🗳 ${EN ? "up for it" : "dafür"}: ${dafuer.map(personText).join(", ")}`));
       z.onclick = () => karteZeigen(k);
       const li = el("li"); li.append(z); ol.append(li);
     }

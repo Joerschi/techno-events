@@ -3,6 +3,7 @@
 ## v2.3.1 – 01.01.2027
 - Neuer Link «🤖 KI-Hinweis» im Fuss, neben «🔒 Datenschutz» (Englisch: «🤖 AI notice»). Das Fenster sagt, dass eine KI (Claude) die Partys zusammenstellt und beim Bauen der App mitgearbeitet hat, und dass Angaben falsch sein können.
 - Datenschutz-Fenster: Die Zeile «Fragen? howeverto.me» ist weg, weil es dort kein Kontaktformular gibt.
+- Datenschutz-Fenster auf Englisch: Sieben Abschnitte waren noch deutsch, jetzt ist alles übersetzt.
 
 ## v2.3.0 – 01.01.2027
 - Motto und Dresscode: Gibt der Veranstalter etwas vor, steht es in Pink auf der Karte, zum Beispiel «👕 Motto: Schlafanzug». Auch im Ausblick, bei den Favoriten, in der Übersicht am Party-Tag, im Kalender und in der WhatsApp-Einladung. Ohne Vorgabe bleibt alles wie bisher.

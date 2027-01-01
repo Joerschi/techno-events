@@ -10,7 +10,7 @@ Die wöchentliche Claude-Aufgabe nutzt sie als Grundlage für `events.json`.
 
 Felder pro Event: `name`, `datum`, `start`, `ende`, `location`, `adresse`, `plz`, `ort`, `lat`, `lon`,
 `preis_min`/`preis_max`, `vorverkauf_ab`, `ausverkauft`, `abgesagt`, `veranstalter`, `rubrik`,
-`beschreibung`, `link` sowie
+`beschreibung`, `dresscode_stelle` (Textstelle zu Motto oder Dresscode, sonst leer), `link` sowie
 
 - `in_ausgabe`: steht schon in `events.json` (gleiche Eventfrog-ID, oder gleiches Datum mit gleichem Club bzw. Namen)
 - `neu_seit_gestern`: war beim letzten Lauf noch nicht dabei

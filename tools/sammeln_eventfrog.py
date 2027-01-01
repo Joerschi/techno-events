@@ -65,6 +65,17 @@ LINK_RE = re.compile(r'href="(/de/p/[^"?#]+\.html)"')
 EF_ID_RE = re.compile(r"(\d{16,20})")
 
 
+# Motto/Dresscode: Die Beschreibung wird gekürzt gespeichert, der Hinweis steht oft weiter unten.
+# Darum hier die Textstelle aus der ganzen Beschreibung holen, als Tipp für die Wochen-Aufgabe.
+DRESS_RE = re.compile(r"dress\s?-?code|\bmotto\b|\boutfits?\b|verkleid|kostüm|schlafanzug|py[jd]ama|streetwear", re.I)
+
+
+def dresscode_stelle(text: str) -> str:
+    text = re.sub(r"\s+", " ", html.unescape(text or "")).strip()
+    m = DRESS_RE.search(text)
+    return text[max(0, m.start() - 60): m.end() + 240].strip() if m else ""
+
+
 # ---------------------------------------------------------------- Netzwerk
 
 # Festivals und Grossanlässe (Street Parade, Lake Parade, Planet Love …) – in der App eigene Kategorie
@@ -182,6 +193,7 @@ def event_aus_detail(seite: str, url: str, rubrik: str) -> dict | None:
         "festival": bool(FESTIVAL_RE.search(ev.get("name", "") or ""))
                     or bool(ende and (ende.date() - start.date()).days >= 2),
         "beschreibung": _kurz(ev.get("description", "")),
+        "dresscode_stelle": dresscode_stelle(ev.get("description", "")),
         "bild": bilder[0] if bilder else "",
         "link": url,
     }
@@ -263,7 +275,7 @@ def sammeln(alt: dict[str, dict], heute: datetime, rubriken: dict[str, str],
                 if link in events:
                     continue
                 vorher = alt.get(link)
-                if vorher and vorher["datum"] > frisch_bis:
+                if vorher and vorher["datum"] > frisch_bis and "dresscode_stelle" in vorher:   # neues Feld einmal nachholen
                     ev = dict(vorher, rubrik=vorher.get("rubrik") or rubrik)
                     stats["aus_cache"] += 1
                 else:

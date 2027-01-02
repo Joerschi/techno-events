@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.3.3 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.3.4 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -624,10 +624,6 @@
   .treff { margin-top: 6px; font-size: .85rem; color: #fff; } .treff b { color: var(--cyan); }
   .treff-knopf { margin-top: 6px; font: 700 .72rem "Space Mono", monospace; color: var(--cyan); background: none; border: 1px dashed rgba(0,240,255,.5); padding: 4px 9px; cursor: pointer; }
   .eingabe-gross { width: 100%; box-sizing: border-box; padding: 12px; font: 600 1rem Inter, sans-serif; background: #0d0a12; color: #fff; border: 1px solid var(--line); margin: 6px 0 10px; }
-  .archiv-knoepfe { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-  .archiv-knoepfe button.nicht-dabei { color: var(--muted); border-color: var(--line); }
-  .archiv-knoepfe button.nicht-dabei.sicher { color: #fff; background: var(--laser); border-color: var(--laser); }
-  .archiv-knoepfe button { font: 700 .72rem "Space Mono", monospace; padding: 5px 9px; background: none; color: var(--cyan); border: 1px solid rgba(0,240,255,.4); cursor: pointer; }
   .track-zeile { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
   .track-zeile a { color: var(--cyan); font-size: .82rem; }
   .sonnenaufgang { position: fixed; inset: 0 0 auto 0; height: 55vh; pointer-events: none; z-index: 1; display: none; background: linear-gradient(180deg, rgba(255,120,50,.30), rgba(255,60,140,.14) 45%, transparent); }
@@ -1412,6 +1408,26 @@
   .we-wahl .we-spaeter { border-color: var(--cyan); }
   .we-wahl .we-fern { padding: 6px; border: 1px dashed var(--line); }
   @media (max-width: 430px) { .filter .reihe.tag-reihe .chip.sort { padding-left: 2px !important; padding-right: 2px !important; letter-spacing: 0 !important; font-size: 11px !important; } }   /* «↕ Drive» wurde abgeschnitten */
+  /* ===== v2.3.4 «Schon erlebt»: links Name und Sterne, rechts der Stempel, darunter eine Knopfreihe ===== */
+  details.archiv .zeile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42%); align-items: center; gap: 10px 12px; padding: 14px 14px 10px; border-left: 3px solid var(--hell); background: linear-gradient(100deg, color-mix(in srgb, var(--hell) 16%, transparent), transparent 55%); }
+  details.archiv .e-name { font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  details.archiv .e-info > span { margin-top: 2px; }
+  details.archiv .bewerten { display: flex; flex-wrap: wrap; align-items: center; column-gap: 7px; margin: 4px 0 0; padding: 6px 0; border: 0; font: 700 .8rem Inter, sans-serif; text-align: left; }
+  details.archiv .bewerten b { font-size: 1.15rem; letter-spacing: .08em; text-shadow: 0 0 8px rgba(244,255,0,.5); }
+  details.archiv .bewerten.offen b { font-size: .92rem; letter-spacing: 0; }
+  details.archiv .bewerten span { white-space: nowrap; }
+  details.archiv .bewerten i { font-style: normal; color: var(--muted); opacity: .6; text-shadow: none; }
+  details.archiv .stempel { justify-self: center; width: calc(100% - 10px); max-width: 230px; margin: 8px 0; padding: 8px 6px 6px; text-align: center; line-height: 1.25; transform: rotate(-6deg); border-color: var(--hell); color: var(--hell); text-shadow: none; box-shadow: 0 0 12px color-mix(in srgb, var(--hell) 45%, transparent), inset 0 0 10px color-mix(in srgb, var(--hell) 25%, transparent); overflow-wrap: break-word;
+    font-size: clamp(.44rem, calc((42vw - 50px) / var(--wort) / 1.05), .78rem) !important; letter-spacing: .01em; }   /* längstes Wort bestimmt die Grösse, damit nichts mitten im Wort bricht */
+  details.archiv .stempel small { margin-top: 3px; letter-spacing: .04em; white-space: nowrap; }
+  .archiv-knoepfe { grid-column: 1 / -1; display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center; }
+  .archiv-knoepfe button { font: 700 .72rem "Space Mono", monospace; min-height: 36px; padding: 5px 10px; white-space: nowrap; background: none; color: var(--cyan); border: 1px solid rgba(0,240,255,.4); cursor: pointer; }
+  .archiv-knoepfe button.nicht-dabei { margin-left: auto; padding: 5px 0 5px 6px; color: var(--muted); border-color: transparent; }
+  .archiv-knoepfe button.nicht-dabei.sicher { padding: 5px 10px; color: #000; background: var(--gelb); border-color: var(--gelb); }
+  @media (max-width: 359px) { details.archiv .stempel small { font-size: .6rem; letter-spacing: 0; } .archiv-knoepfe { column-gap: 4px; } .archiv-knoepfe button { font-size: .66rem; padding: 5px 7px; } }
+  @media (min-width: 1024px) { details.archiv .zeile { grid-template-columns: minmax(0, 1fr) 260px; padding: 16px 20px 12px; } }
+  @media (prefers-reduced-motion: no-preference) { body:not(.ruhig) details.archiv.frisch .stempel { animation: archiv-stempel .4s cubic-bezier(.2, .9, .3, 1) calc(.08s + var(--nr) * .09s) both; } }
+  @keyframes archiv-stempel { 0% { opacity: 0; transform: rotate(12deg) scale(2.4); } 50% { opacity: 1; transform: rotate(-8deg) scale(.92); } 100% { transform: rotate(-6deg) scale(1); } }
 </style>
 </head>
 <body>
@@ -1661,7 +1677,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.3.3<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="ki-link">🤖 KI-Hinweis</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.3.4<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="ki-link">🤖 KI-Hinweis</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -1766,7 +1782,7 @@ const DICT = {
   "Spätere Partys kommen mit der nächsten Ausgabe.": "Later parties arrive with the next edition.", "Die Top 3 kommen mit der nächsten Ausgabe.": "The top 3 arrive with the next edition.",
   "Jeden Donnerstag früh erscheinen hier alle Partys der nächsten drei Wochenenden.": "Every Thursday morning, all parties for the next three weekends appear here.",
   "Noch keine Favoriten": "No favourites yet", "Tippe bei einem Event auf ☆ – dann erscheint es hier mit Countdown. Gespeichert nur auf deinem Handy.": "Tap ☆ on an event – it shows up here with a countdown. Saved only on your phone.",
-  "✓ WAR DABEI": "✓ BEEN THERE", "⭐ Wie war's?": "⭐ How was it?", "Ort folgt": "Venue TBA", "HEUTE!": "TODAY!", "MORGEN!": "TOMORROW!", "● LÄUFT GERADE": "● HAPPENING NOW", "● LIVE": "● LIVE",
+  "✓ WAR DABEI": "✓ BEEN THERE", "⭐ Wie war's?": "⭐ How was it?", "Wie war's?": "How was it?", "Ort folgt": "Venue TBA", "HEUTE!": "TODAY!", "MORGEN!": "TOMORROW!", "● LÄUFT GERADE": "● HAPPENING NOW", "● LIVE": "● LIVE",
   "🚗 Losfahren": "🚗 Leave", "Start": "Start", "JETZT": "NOW", "Party läuft": "Party's on", "bis Abfahrt": "until departure", "bis Start": "until start", "🚀 Let's go": "🚀 Let's go",
   "🌙 Nacht-Modus – fürs Handy im Club": "🌙 Night mode – for your phone in the club", "kein Nachtanschluss": "no night connection",
   "📍 Startort wählen – dann siehst du Fahrzeit & Verbindungen": "📍 Choose a start location – then you'll see drive time & connections", "🚆 ÖV ab hier:": "🚆 Public transport from here:", "🌙 Heimweg:": "🌙 Way home:", "Verbindung ↗": "Connection ↗", "Route ↗": "Route ↗",
@@ -1800,7 +1816,7 @@ const DICT = {
   "Google Maps, Kalender, SBB, WhatsApp und Ticketseiten öffnen fremde Dienste – dort gelten deren Regeln.": "Google Maps, calendar, SBB, WhatsApp and ticket sites are third-party services – their rules apply there.",
   "❓ So funktioniert's": "❓ How it works", "Alle elektronischen Partys fürs Wochenende – mit Fahrzeit, Tickets und deiner Crew. So geht's:": "All electronic music parties for the weekend – with drive time, tickets and your crew. Here's how:",
   "⭐ Favoriten": "⭐ Favourites", "Stern ☆": "Star ☆", "bei einem Event antippen – es erscheint ganz oben unter «Meine Favoriten» mit Countdown.": "tap it on an event – it appears at the top under “My favourites” with a countdown.",
-  "Nochmals tippen": "Tap again", "nimmt es wieder raus. Gespeichert nur auf deinem Handy.": "to remove it. Saved only on your phone.", "Vorbei?": "Over?", "Erlebte Events landen unter «Schon erlebt». Doch nicht dort gewesen? Mit «✕ War nicht dabei» nimmst du sie raus.": "Past events move to “Been there”. Didn't go after all? “✕ Wasn't there” removes them.", "✕ War nicht dabei": "✕ Wasn't there", "✕ Sicher? Nochmals tippen": "✕ Sure? Tap again", "Aus «Schon erlebt» entfernt": "Removed from “Been there”",
+  "Nochmals tippen": "Tap again", "nimmt es wieder raus. Gespeichert nur auf deinem Handy.": "to remove it. Saved only on your phone.", "Vorbei?": "Over?", "Erlebte Events landen unter «Schon erlebt». Doch nicht dort gewesen? Mit «✕ War nicht dabei» nimmst du sie raus.": "Past events move to “Been there”. Didn't go after all? “✕ Wasn't there” removes them.", "✕ War nicht dabei": "✕ Wasn't there", "✕ Nochmals tippen": "✕ Sure? Tap again", "Aus «Schon erlebt» entfernt": "Removed from “Been there”",
   "Beim Countdown und bei Favoriten (bis ca. 2 Wochen vorher) – bei Open-Airs mit Tipp, was du einpacken solltest.": "On the countdown and favourites (up to about 2 weeks ahead) – for open-airs with a tip on what to pack.",
   "🔎 Filter": "🔎 Filter", "Tag": "Day", "Alle · Fr · Sa · So – und ★ zeigt nur deine Favoriten.": "All · Fri · Sat · Sun – and ★ shows only your favourites.", "Umkreis": "Radius", "10 · 25 · 50 · 100 km Luftlinie ab deinem Standort.": "10 · 25 · 50 · 100 km as the crow flies from your location.",
   "aufklappen und Sound oder Stadt wählen.": "open it and choose a sound or city.", "↕ Fahrt / Start": "↕ Drive / Start", "sortiert nach Fahrzeit oder Startzeit.": "sorts by drive time or start time.", "↕ Fahrt": "↕ Drive", "↕ Start": "↕ Start",
@@ -5405,16 +5421,21 @@ function ticketsZeigen() {
   }
   if (vorbei.length) {
     const det = el("details", "archiv"); det.open = archivOffen;   // nach dem Neuzeichnen nicht zuklappen
-    det.append(el("summary", "", `✓ Schon erlebt (${vorbei.length})`));
-    for (const t of vorbei) {
-      const z = el("div", "zeile");
-      const info = el("div", "", t.name);
-      info.append(el("span", "", "  " + kurzDatum(t)));
+    const auf = el("summary", "", `✓ Schon erlebt (${vorbei.length})`);
+    auf.onclick = () => det.classList.toggle("frisch", !det.open);   // beim Aufklappen knallen die Stempel drauf, beim Neuzeichnen nicht
+    det.append(auf);
+    for (const [nr, t] of vorbei.entries()) {
+      const z = el("div", "zeile"), F = eventFarben(t);   // gleiche Farben wie das Poster der Party
+      z.style.setProperty("--hell", leuchtFarbe(F)); z.style.setProperty("--nr", Math.min(nr, 6));
+      const info = el("div", "e-info"); info.append(el("div", "e-name", t.name));
+      info.append(el("span", "", kurzDatum(t)));
       z.append(info);
-      const st = el("div", "stempel", t.club || t.stadt || "Rave");
+      const ort = t.club || t.stadt || "Rave", wort = Math.max(6, ...ort.split(/[\s-]+/).map(w => w.length));
+      const st = el("div", "stempel", ort); st.style.setProperty("--wort", wort); if (wort > 14) { st.lang = "de"; st.style.hyphens = "auto"; }
       st.append(el("small", "", "✓ WAR DABEI"));
       z.append(st);
-      const bw = el("button", "bewerten", t.bewertung ? "★".repeat(t.bewertung) : "⭐ Wie war's?"); bw.type = "button";
+      const bw = el("button", "bewerten"); bw.type = "button"; { const n = t.bewertung || 0, sterne = el("b", "", "★".repeat(n)); sterne.append(el("i", "", (n ? "★" : "☆").repeat(5 - n))); bw.append(sterne); bw.setAttribute("aria-label", n ? `${n}/5 ★` : tr("Wie war's?")); }
+      if (!t.bewertung) bw.classList.add("offen"), bw.append(el("span", "", "Wie war's?"));
       bw.onclick = () => bewertenDialog(t);
       info.append(bw);
       const ak = el("div", "archiv-knoepfe");
@@ -5424,14 +5445,14 @@ function ticketsZeigen() {
       const nd = el("button", "nicht-dabei", "✕ War nicht dabei"); nd.type = "button";
       nd.onclick = () => {
         if (!nd.classList.contains("sicher")) {
-          nd.classList.add("sicher"); nd.textContent = "✕ Sicher? Nochmals tippen";
+          nd.classList.add("sicher"); nd.textContent = "✕ Nochmals tippen";
           setTimeout(() => { nd.classList.remove("sicher"); nd.textContent = "✕ War nicht dabei"; }, 4000);
           return;
         }
         erlebtesWeg(t);
       };
       ak.append(nd);
-      info.append(ak);
+      z.append(ak);
       det.append(z);
     }
     liste.append(det);

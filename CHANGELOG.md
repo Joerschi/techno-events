@@ -1,5 +1,10 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.3.4 – 02.01.2027
+- «Schon erlebt» aufgeräumt: links Name, Datum und fünf Sterne zum Antippen, rechts der Stempel, darunter alle Knöpfe in einer Reihe. Alle Einträge sind gleich aufgebaut und meist niedriger.
+- Jede Party leuchtet in den Farben ihres Posters, und beim Aufklappen knallen die Stempel nacheinander drauf (nicht bei «Effekte reduzieren»).
+- «War nicht dabei» ist jetzt dezent und wird erst beim ersten Tippen auffällig.
+
 ## v2.3.3 – 02.01.2027
 - «Schon erlebt»: Neuer Knopf «✕ War nicht dabei» bei jeder vergangenen Party. Zweimal tippen, dann ist sie weg, auch aus Party-Pass und Party-Jahr. Vorher liess sich eine Party nach ihrem Ende nicht mehr entfernen.
 - War bei der Party eine Zusage gespeichert, wird sie mit zurückgezogen, auch bei der Crew.

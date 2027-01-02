@@ -1,5 +1,10 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.3.3 – 02.01.2027
+- «Schon erlebt»: Neuer Knopf «✕ War nicht dabei» bei jeder vergangenen Party. Zweimal tippen, dann ist sie weg, auch aus Party-Pass und Party-Jahr. Vorher liess sich eine Party nach ihrem Ende nicht mehr entfernen.
+- War bei der Party eine Zusage gespeichert, wird sie mit zurückgezogen, auch bei der Crew.
+- «Schon erlebt» bleibt nach dem Bewerten oder Entfernen aufgeklappt.
+
 ## v2.3.2 – 02.01.2027
 - Wochen-Check (320–1280 px, DE/EN): Auf schmalen Handys (320 px) steht die grosse Uhrzeit «22:00–04:00» wieder auf einer Zeile statt «22:00–» / «04:00».
 - Spätere Partys: Die Fahrzeit «🚗 1:14 Std.» bricht nicht mehr mitten durch, und kein «·» steht mehr am Zeilenanfang.

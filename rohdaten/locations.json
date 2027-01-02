@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01 13:49",
+ "stand": "2027-01-02 12:34",
  "quelle": "Programme der Locations aus neue-locations.json",
  "anzahl": 5,
  "nicht_in_ausgabe": 1,
@@ -33,6 +33,7 @@
    "rubrik": "Location-Programm",
    "festival": false,
    "beschreibung": "LINE UP A-Z - 09.01.2027PRINTHOUSE: ALTINBASCECILIA TOSH GLASKINMARRØNPAPER WAREHOUSE:COSMO LENA WILLIKENS VLADIMIR IVKOVIC",
+   "dresscode_stelle": "",
    "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/89be6326-b7aa-4764-9319-771a602698f9.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0006-9xg0fl",
    "lineup": [
@@ -72,6 +73,7 @@
    "rubrik": "Location-Programm",
    "festival": false,
    "beschreibung": "Line Up A-Z - 13.02.2027ANNA WALLBINHBOYAJAKOJAKOKINZUA QUELZA.VRIL & WATA IGARASHI : PHANTOM CIRCUITS LIVE",
+   "dresscode_stelle": "",
    "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/58247d7e-2f99-45a6-87f2-f732395a03ce.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0007-az0buw",
    "lineup": [
@@ -111,6 +113,7 @@
    "rubrik": "Location-Programm",
    "festival": false,
    "beschreibung": "Line Up A-Z - 20.03.27BLAWANEFDEMIN EUPHRATGiGi FMMore to be announced",
+   "dresscode_stelle": "",
    "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/c6b8c8e5-d227-4d40-ae5f-4b0a3f959287.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0008-jpymt1",
    "lineup": [
@@ -147,6 +150,7 @@
    "rubrik": "Location-Programm",
    "festival": false,
    "beschreibung": "Line Up A-Z - 10.04.27FADI MOHEM IGNEZ RENE WISERØDHÅDMore to be announcedLine Up A-Z - 11.04.27More to be announced",
+   "dresscode_stelle": "",
    "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/4cbb757f-06ad-4cb9-9fb5-47318cf98868.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-offset-weekender-edition-0009-mhbjqo",
    "lineup": [
@@ -183,6 +187,7 @@
    "rubrik": "Location-Programm",
    "festival": false,
    "beschreibung": "Line Up A-Z - 08.05.27BEN KLOCK D.DAN PHILIPPA PACHO MARI SAKURAI SHINSUKE GOTO More to be announced",
+   "dresscode_stelle": "",
    "bild": "https://s3.eu-central-1.amazonaws.com/yt-s3/d2c2ee18-8a31-4990-a308-3d5577110535.svg",
    "link": "https://tickets-printhouse.vivenushop.com/events/printhouse-edition-0009-wftmtq",
    "lineup": [

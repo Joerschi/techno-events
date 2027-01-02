@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="The Floor">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.3.1 -->
+<!-- Nicht löschen, bei jeder Version mitziehen (Update-Erkennung, auch für alte Versionen): TECHNO EVENTS · v2.3.2 -->
 <title>See You on the Floor</title>
 <meta property="og:title" content="See You on the Floor 🎧">
 <meta property="og:description" content="Alle elektronischen Partys fürs Wochenende: Techno, House, Trance, Drum &amp; Bass und mehr – mit Fahrzeit, Tickets und Crew.">
@@ -1333,6 +1333,9 @@
     .aus-knoepfe > * { width: 40px; height: 40px; }
     .aus-knoepfe .aus-ticket { font-size: .72rem; letter-spacing: 0; }
   }
+  /* ===== v2.3.2 Wochen-Check ===== */
+  /* 320 px: grosse Uhrzeit «22:00–04:00» auf einer Zeile statt «22:00–» / «04:00» */
+  @media (max-width: 340px) { .karte .zeit.zwei-zeilen .z-uhr { font-size: 18px; } }
   /* ===== Karten: linke Hälfte (wann & wo) und rechte Hälfte (Line-up & Sound). Am Handy unsichtbare Hüllen, am PC zwei Spalten ===== */
   .k-links, .k-rechts { display: contents; }
   @media (min-width: 1024px) {
@@ -1656,7 +1659,7 @@
 <path d="M43.5 59.5 q6.5 7 13 0 z" fill="#000"/><path d="M47 62.6 q3 1.6 6 0" stroke="#ff10f0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <rect x="9" y="44" width="15" height="24" rx="7" fill="#ff10f0"/><rect x="76" y="44" width="15" height="24" rx="7" fill="#ff10f0"/>
 <rect x="12" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/><rect x="79" y="48" width="9" height="16" rx="4.5" fill="#00f0ff" opacity=".85"/>
-</svg></span>SEE YOU ON THE FLOOR · v2.3.1<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="ki-link">🤖 KI-Hinweis</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
+</svg></span>SEE YOU ON THE FLOOR · v2.3.2<span class="motto">Made by Party People – for Party People 🎧</span><span class="approved">✓ DANCE FLOOR APPROVED</span><span class="nutzer" id="nutzer" hidden></span><span class="fuss-links"><button type="button" id="empfehlen-link" class="empfehlen">📣 App empfehlen</button> · <button type="button" id="apk-link" hidden>📲 Android-App</button><span id="apk-trenn" hidden> · </span><button type="button" id="push-link" hidden>🔔 Erinnerungen</button><span id="push-trenn" hidden> · </span><button type="button" id="fehlt-link">➕ Event fehlt?</button> · <button type="button" id="crew-fuss">👥 Crew beitreten</button> · <button type="button" id="ds-link">🔒 Datenschutz</button> · <button type="button" id="ki-link">🤖 KI-Hinweis</button> · <button type="button" id="guide-link">❓ Anleitung</button> · <button type="button" id="ruhig-link">⚠️ Effekte reduzieren</button> · <button type="button" id="sichern-link">💾 Sichern / Zurückholen</button></span><span class="created">Created with 🖤 by <b>Joerschi</b></span></div>
     </footer>
   </div>
   <div class="pull" id="pull"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 14 100 76">
@@ -5925,7 +5928,11 @@ function ausblickZeigen() {
     z.append(kopf);
     const n = el("div", "aus-text");
     if ((a.name || "").replace(/\s+/g, " ").trim().length > 60) n.append(el("div", "aus-name", a.name));   // sonst steht er ganz im Poster
-    n.append(el("div", "aus-ort", [a.club, a.stadt, autoMin(a) ? "🚗 " + fmtMin(autoMin(a)) : ""].filter(Boolean).join(" · ")));
+    { // Fahrzeit bleibt zusammen («🚗 1:14 Std.» nicht über zwei Zeilen, kein «·» am Zeilenanfang)
+      const o = el("div", "aus-ort", [a.club, a.stadt].filter(Boolean).join(" · "));
+      if (autoMin(a)) { const f = el("span", "", "🚗 " + fmtMin(autoMin(a))); f.style.whiteSpace = "nowrap"; o.append("\u00a0· ", f); }
+      n.append(o);
+    }
     if (a.lineup && a.lineup.length) n.append(el("div", "aus-lineup", a.lineup.join(" · ")));
     const tags = el("div", "tags");
     if (istFestival(a)) tags.append(festivalChip(a));

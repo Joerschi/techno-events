@@ -1,5 +1,9 @@
 # Changelog – See You on the Floor (bis v1.99.1: Techno Events)
 
+## v2.3.2 – 02.01.2027
+- Wochen-Check (320–1280 px, DE/EN): Auf schmalen Handys (320 px) steht die grosse Uhrzeit «22:00–04:00» wieder auf einer Zeile statt «22:00–» / «04:00».
+- Spätere Partys: Die Fahrzeit «🚗 1:14 Std.» bricht nicht mehr mitten durch, und kein «·» steht mehr am Zeilenanfang.
+
 ## v2.3.1 – 01.01.2027
 - Neuer Link «🤖 KI-Hinweis» im Fuss, neben «🔒 Datenschutz» (Englisch: «🤖 AI notice»). Das Fenster sagt, dass eine KI (Claude) die Partys zusammenstellt und beim Bauen der App mitgearbeitet hat, und dass Angaben falsch sein können.
 - Datenschutz-Fenster: Die Zeile «Fragen? howeverto.me» ist weg, weil es dort kein Kontaktformular gibt.
